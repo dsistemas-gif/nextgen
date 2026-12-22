@@ -1,0 +1,41 @@
+(() => {
+  const { iniciar, cuestionario, clasificar, ordenar, simulador, tabla, barra } = INSUCO;
+  /* [nombre, minutos, interacción, sincrónica] */
+  const A = { pdf: ['Veinte archivos PDF', 90, 'contenido', 0], video: ['Video de 6 minutos con pregunta', 10, 'contenido', 0], lectura: ['Lectura de una página', 10, 'contenido', 0], practica: ['Práctica guiada con lista de pasos', 20, 'contenido', 0], foro: ['Foro para comparar resultados', 15, 'pares', 0], equipo: ['Reto en equipos por videollamada', 25, 'pares', 1], comenta: ['Tarea breve con comentarios', 15, 'docente', 0], vivo: ['Sesión de dudas en vivo', 20, 'docente', 1], clase: ['Videoconferencia de 90 minutos', 90, 'docente', 1] };
+  const TIPO = { contenido: 'Con el contenido', pares: 'Entre estudiantes', docente: 'Con docente' };
+  const modulo = (t, nota, max, req, sol, e) => ({
+    t, nota, e, sol: { a: sol },
+    grupos: [{ id: 'a', n: 'Actividades del módulo', multi: true, ops: Object.entries(A).map(([k, v]) => ({ k, n: v[0], d: `${v[1]} min, ${v[3] ? 'en vivo' : 'a tu ritmo'}` })) }],
+    evaluar({ a }) {
+      const min = a.reduce((s, k) => s + A[k][1], 0), n = i => a.filter(k => A[k][2] === i).length, vivo = a.some(k => A[k][3]);
+      const vista = barra('Tiempo de estudio', min, max, `${min} de ${max} min`, min > max) + tabla([...Object.entries(TIPO).map(([k, v]) => [v, n(k) ? `${n(k)} ${n(k) === 1 ? 'actividad' : 'actividades'}` : 'Falta', n(k) > 0]), ...(req === 'asinc' ? [['Sin horario fijo', vivo ? 'No se cumple' : 'Sí', !vivo]] : req === 'practica' ? [['Incluye práctica', a.includes('practica') ? 'Sí' : 'Falta', a.includes('practica')]] : [['Momento en vivo', vivo ? 'Sí' : 'Falta', vivo]])]);
+      const falta = Object.keys(TIPO).find(k => !n(k));
+      const msg = min > max ? 'El módulo rebasa el tiempo disponible.' : falta ? `Falta la interacción «${TIPO[falta].toLowerCase()}».` : req === 'asinc' && vivo ? 'Este grupo no puede coincidir en un horario.' : req === 'practica' && !a.includes('practica') ? 'Una habilidad se aprende practicando.' : req === 'vivo' && !vivo ? 'El grupo pidió un momento en vivo.' : '';
+      return { vista, ok: !msg, msg };
+    }
+  });
+  iniciar({
+    id: '3.5', unidad: 'Unidad III. Herramientas básicas', tema: 'Aula virtual', titulo: 'Aula en construcción',
+    intro: 'Te piden crear tres módulos en línea. Equilibra tiempo e interacción, y mantén la convivencia en tu aula.',
+    logro: 'Diseñas un aula que enseña y no solo guarda archivos. Completaste la Unidad III.',
+    niveles: [
+      { nombre: 'En vivo o a tu ritmo', insignia: 'Buen compás', resumen: 'Clasifica diez actividades.', guia: 'Sincrónico significa que todas las personas participan al mismo tiempo.', montar: clasificar([{ n: 'Sincrónica', d: 'Al mismo tiempo' }, { n: 'Asincrónica', d: 'Cada quien en su momento' }], [
+        { t: 'Videollamada de dudas a las 18:00', g: 0, e: 'Todas las personas coinciden.' }, { t: 'Foro abierto durante una semana', g: 1, e: 'Cada quien escribe cuando puede.' }, { t: 'Video grabado de 6 minutos', g: 1, e: 'Se ve y se repite cuando haga falta.' }, { t: 'Debate por chat en el momento', g: 0, e: 'Exige coincidir.' }, { t: 'Tarea con entrega el viernes', g: 1, e: 'Hay fecha límite, pero no una hora común de trabajo.' }, { t: 'Examen oral en línea', g: 0, e: 'Docente y estudiante participan juntos.' }, { t: 'Documento compartido que el equipo edita durante tres días', g: 1, e: 'Permite coincidir, aunque no lo exige.' }, { t: 'Cuestionario disponible todo el fin de semana', g: 1, e: 'Se contesta en cualquier momento del plazo.' }]) },
+      { nombre: 'Construye tres módulos', insignia: 'Arquitectura del aula', resumen: 'Combina actividades sin rebasar el tiempo.', guia: 'Cada módulo necesita las tres interacciones. Observa el tiempo y la tabla.', montar: simulador([
+        modulo('Contraseñas seguras, para personas que trabajan en horarios distintos', 'Tienen 50 minutos a la semana y no pueden coincidir.', 50, 'asinc', ['video', 'foro', 'comenta'], 'Todo es asincrónico y aun así hay diálogo y comentarios.'),
+        modulo('Fórmulas básicas de Excel, para un grupo principiante', 'Tienen 70 minutos. Quieren aprender haciéndolo.', 70, 'practica', ['video', 'practica', 'foro', 'comenta'], 'El video explica, la práctica enseña, el foro compara y los comentarios corrigen.'),
+        modulo('Presentar en público, para un grupo que se siente aislado', 'Tienen 60 minutos y piden verse al menos una vez.', 60, 'vivo', ['video', 'equipo', 'comenta'], 'El reto en vivo crea cercanía y la tarea con comentarios orienta la mejora.')], { boton: 'Abrir el módulo' }) },
+      { nombre: 'Semana bajo control', insignia: 'Autonomía', resumen: 'Ordena tu semana y la creación de una clase.', guia: 'Elige el paso que sigue.', montar: ordenar([
+        { t: 'Se publicó una tarea para el viernes', inicio: 'Lees el aviso', fin: 'Entrega registrada', pista: 'Primero se anota y se entiende. Adjuntar no es lo mismo que entregar.', pasos: [{ n: 'Anotar la fecha y fijar la tuya dos días antes', e: 'El margen absorbe imprevistos.' }, { n: 'Leer la rúbrica completa', e: 'Ahí está lo que se evaluará.' }, { n: 'Preguntar las dudas en el foro', e: 'Otra persona quizá tenga la misma.' }, { n: 'Elaborar y revisar el trabajo', e: 'Compáralo con la rúbrica.' }, { n: 'Adjuntar el archivo y pulsar Entregar', e: 'Son dos acciones distintas.' }, { n: 'Comprobar que la plataforma diga Entregado', e: 'Es tu evidencia.' }] },
+        { t: 'Crea una clase en Google Classroom', inicio: 'Entras con tu cuenta', fin: 'El grupo aprende', pista: 'Se organiza la clase antes de invitar.', pasos: [{ n: 'Crear la clase con nombre y sección', e: 'Usa un nombre que el grupo reconozca.' }, { n: 'Definir los temas o módulos', e: 'Ordenan el trabajo de clase.' }, { n: 'Agregar materiales y tareas con rúbrica', e: 'Con instrucciones y fechas.' }, { n: 'Compartir el código de la clase', e: 'Solo con el grupo.' }, { n: 'Comentar las entregas', e: 'Diciendo qué mejorar y cómo.' }] }]) },
+      { nombre: 'Convivencia digital', insignia: 'Netiqueta', resumen: 'Ocho situaciones de trato, privacidad e integridad.', guia: 'Elige la respuesta que construye confianza.', montar: cuestionario([
+        { q: '¿Cuál es el mejor mensaje para tu docente?', o: ['Buenas tardes. En la tarea 3, ¿el índice cuenta como página? Gracias. Rosa, grupo 102', 'q hago en la 3', 'URGENTE!!! CONTESTE', 'Hola'], e: 'Saluda, identifica y pregunta algo concreto.' },
+        { caso: 'Un compañero publica en el foro una idea con la que no estás de acuerdo.', q: '¿Qué escribes?', o: ['Veo el tema distinto: el dato de la lectura indica otra cosa', 'Eso es una tontería', 'Nada, y lo criticas en otro chat', 'Un emoji de burla'], e: 'Se discuten las ideas con evidencia.' },
+        { q: 'Quieres grabar la videollamada de tu equipo. ¿Qué haces primero?', o: ['Pedir permiso y decir para qué', 'Grabar en secreto', 'Publicarla para que todos la vean', 'Avisar al terminar'], e: 'La voz y la imagen son datos personales.' },
+        { q: 'Vas a compartir pantalla. ¿Qué opción es más segura?', o: ['Compartir solo la ventana necesaria', 'Compartir toda la pantalla', 'Dejar el correo abierto', 'Dar el control a cualquiera'], e: 'Evitas mostrar mensajes o archivos privados.' },
+        { caso: 'La actividad es individual. Una amiga te pide tu archivo «solo para ver el formato».', q: '¿Qué le ofreces?', o: ['Explicarle el formato en una llamada', 'Enviarle el archivo', 'Venderle el archivo', 'Hacerlo por ella'], e: 'Ayudas sin comprometer la integridad de ambas.' },
+        { q: 'En un curso se inscribieron 60 personas y terminaron 27. ¿Cuál es la tasa de finalización?', o: ['45%', '27%', '33%', '60%'], e: '27 entre 60 es 0.45.' },
+        { q: '¿Qué distingue al aprendizaje en línea de la enseñanza remota de emergencia?', o: ['Se diseña desde el inicio para ese medio', 'Usa más archivos', 'No tiene docente', 'Siempre es gratuito'], e: 'Es la distinción de Hodges et al. (2020).' },
+        { caso: 'Usaste un asistente de IA para obtener ideas en un trabajo.', q: '¿Qué corresponde?', o: ['Revisar las reglas y declarar cómo lo usaste', 'Callarlo', 'Entregar su respuesta sin cambios', 'Culpar al asistente si hay errores'], e: 'La transparencia forma parte de la integridad académica.' }]) }]
+  });
+})();
