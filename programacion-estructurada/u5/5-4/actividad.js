@@ -1,0 +1,19 @@
+(() => {
+const { actividad, clasificar, cuestionario, programa } = DIN;
+actividad({ id: '5.4', unidad: 'Unidad V. Arreglos y estructuras', tema: 'Datos estructurados', titulo: 'El registro del grupo',
+  intro: 'Nombre, edad y promedio van juntos. Una estructura los mantiene así.',
+  logro: 'Eliges la estructura de datos adecuada y usas struct.',
+  niveles: [
+    ['¿Dónde lo guardo?', 'Arquitectura de datos', 'Elige la estructura.', '¿Qué conviene para cada problema?', clasificar(['Variable|Un dato', 'Arreglo|Muchos del mismo tipo', 'Matriz|Filas y columnas', 'Arreglo de struct|Muchos registros'], [
+      ['La temperatura actual', 0, 'Es un solo valor.'], ['Las 30 notas de un grupo', 1, 'Una lista del mismo tipo.'], ['Notas de 30 alumnos en 5 materias', 2, 'Alumnos por materias.'], ['Clave, nombre y precio de 100 productos', 3, 'Cada producto reúne datos distintos.'],
+      ['Un tablero de gato', 2, 'Son 3 filas y 3 columnas.'], ['Agenda con nombre y teléfono', 3, 'Cada contacto es un registro.'], ['Lluvia de cada día del mes', 1, 'Una lista de números.'], ['El total de una compra', 0, 'Es un acumulador.']])],
+    ['Inventario', 'Almacenista', 'Programa con struct.', 'La estructura Producto ya está definida.', programa([
+      { t: 'Valor del inventario', guia: 'Escribe double valor(Producto p[], int n), que suma existencia por precio de todos los productos.', ini: 'typedef struct {\n    char nombre[20];\n    int existencia;\n    double precio;\n} Producto;\n\ndouble valor(Producto p[], int n)\n{\n\n}', sol: 'typedef struct {\n    char nombre[20];\n    int existencia;\n    double precio;\n} Producto;\n\ndouble valor(Producto p[], int n)\n{\n    double t = 0;\n    for (int i = 0; i < n; i++) t += p[i].existencia * p[i].precio;\n    return t;\n}', main: 'int main(void) { Producto p[3] = {{"Lapiz", 10, 5.5}, {"Goma", 4, 8}, {"Regla", 0, 12}}; printf("%.2f\\n", valor(p, 3)); printf("%.2f\\n", valor(p, 1)); return 0; }', pista: 'El campo se escribe p[i].precio.', e: 'Índice para elegir el registro y punto para elegir el campo.' },
+      { t: 'Por agotarse', guia: 'Escribe void agotados(Producto p[], int n), que muestra el nombre de los productos con existencia menor que 5, uno por línea.', ini: 'typedef struct {\n    char nombre[20];\n    int existencia;\n    double precio;\n} Producto;\n\nvoid agotados(Producto p[], int n)\n{\n    for (int i = 0; i < n; i++)\n        printf("%s\\n", p[i].nombre);\n}', sol: 'typedef struct {\n    char nombre[20];\n    int existencia;\n    double precio;\n} Producto;\n\nvoid agotados(Producto p[], int n)\n{\n    for (int i = 0; i < n; i++)\n        if (p[i].existencia < 5) printf("%s\\n", p[i].nombre);\n}', main: 'int main(void) { Producto p[3] = {{"Lapiz", 10, 5.5}, {"Goma", 4, 8}, {"Regla", 5, 12}}; agotados(p, 3); return 0; }', pista: 'Falta una condición sobre p[i].existencia.', e: 'Es el recorrido de siempre con un filtro sobre un campo.' }])],
+    ['Reto final', 'Registro completo', 'Cinco preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['¿Con qué se accede a un campo?', 'Con un punto', 'Con una coma', 'Con corchetes', 'Con dos puntos', 'Por ejemplo, alumno.edad.'],
+      ['¿Qué ventaja tiene struct sobre tres arreglos paralelos?', 'Los datos de cada registro no se separan', 'Es más corto siempre', 'No usa memoria', 'Se ordena solo', 'Al ordenar arreglos paralelos es fácil mezclar datos.'],
+      ['¿Qué es grupo[3].nombre?', 'El nombre del cuarto registro', 'El nombre del tercero', 'Todos los nombres', 'La letra 3 del nombre', 'Los índices empiezan en 0.'],
+      ['¿Qué lleva al final una definición de struct?', 'Punto y coma', 'Nada', 'Una coma', 'Dos puntos', 'Olvidarlo produce errores raros en la línea siguiente.'],
+      ['¿Cómo se copia un registro completo?', 'b = a;', 'b == a;', 'strcpy(b, a);', 'No se puede', 'La asignación copia todos los campos.']])]] });
+})();

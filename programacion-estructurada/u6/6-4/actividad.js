@@ -1,0 +1,19 @@
+(() => {
+const { actividad, clasificar, cuestionario, programa } = DIN;
+actividad({ id: '6.4', unidad: 'Unidad VI. Cadenas y archivos', tema: 'Errores en archivos', titulo: 'Cuando el archivo falla',
+  intro: 'El archivo no está, está vacío o tiene basura. Tu programa debe seguir de pie.',
+  logro: 'Detectas fallas de archivos y te recuperas de ellas.',
+  niveles: [
+    ['Diagnóstico', 'Primeros auxilios', 'Diagnostica ocho síntomas.', '¿Cuál es la causa más probable?', clasificar(['No se abrió|fopen devolvió NULL', 'Dato dañado|El contenido no es el esperado', 'Falta fclose|O se cerró mal', 'Modo equivocado|r, w o a'], [
+      ['El nombre está mal escrito', 0, 'No encuentra el archivo.'], ['La lista anterior desapareció', 3, 'Se abrió con "w".'], ['Dice «doce» donde va un número', 1, 'fscanf con %d no puede leerlo.'], ['Faltan los últimos renglones escritos', 2, 'Quedaron en el búfer.'],
+      ['No hay permiso para esa carpeta', 0, 'fopen no puede abrirlo.'], ['Se escribe y el archivo no cambia: estaba abierto con "r"', 3, 'r es solo lectura.'], ['Un renglón tiene dos datos en vez de tres', 1, 'fscanf devuelve menos de lo esperado.'], ['Tras abrir cientos de archivos ya no se puede abrir otro', 2, 'Cada archivo abierto ocupa un recurso.']])],
+    ['Lector resistente', 'Todo terreno', 'Programa dos lectores.', 'No deben cerrarse de golpe.', programa([
+      { t: 'Avisa y termina', guia: 'Intenta abrir notas.txt, que no existe. Si no se abre, muestra «No se pudo abrir notas.txt».', ini: 'FILE *f = fopen("notas.txt", "r");\nint x;\nfscanf(f, "%d", &x);\nprintf("%d\\n", x);\nfclose(f);', sol: 'FILE *f = fopen("notas.txt", "r");\nint x;\nif (f == NULL) {\n    printf("No se pudo abrir notas.txt\\n");\n    return 1;\n}\nfscanf(f, "%d", &x);\nprintf("%d\\n", x);\nfclose(f);', pista: 'Compara f con NULL antes de usarlo y termina con return 1;', e: 'Usar un archivo que no se abrió cierra el programa de golpe.' },
+      { t: 'Salta la basura', inc: 'stdlib.h', arch: { 'edades.txt': '19\nhola\n21\n\n20\n' }, guia: 'Lee edades.txt renglón por renglón. Muestra cuántas edades válidas hay y su suma, separadas por un espacio.', ini: 'FILE *f = fopen("edades.txt", "r");\nchar linea[50];\nint n = 0, s = 0, x;\nif (f == NULL) return 1;\nwhile (fscanf(f, "%d", &x) == 1) {\n    n++;\n    s += x;\n}\nfclose(f);\nprintf("%d %d\\n", n, s);', sol: 'FILE *f = fopen("edades.txt", "r");\nchar linea[50];\nint n = 0, s = 0, x;\nif (f == NULL) return 1;\nwhile (fgets(linea, 50, f) != NULL) {\n    if (sscanf(linea, "%d", &x) == 1) {\n        n++;\n        s += x;\n    }\n}\nfclose(f);\nprintf("%d %d\\n", n, s);', pista: 'Lee con fgets y revisa cada renglón con sscanf(linea, "%d", &x) == 1.', e: 'Un renglón dañado ya no detiene la lectura de los demás.' }])],
+    ['Reto final', 'A prueba de fallas', 'Cinco preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['¿Qué se comprueba justo después de fopen?', 'Que no sea NULL', 'Que tenga datos', 'Que termine en .txt', 'Nada', 'Es la falla más frecuente.'],
+      ['¿Qué hace perror("ventas.txt")?', 'Muestra la causa de la última falla', 'Borra el archivo', 'Crea el archivo', 'Cierra el programa', 'Por ejemplo: No such file or directory.'],
+      ['¿Qué problema tiene while (!feof(f)) con fscanf?', 'Suele procesar el último dato dos veces', 'No compila', 'Es muy lento', 'Borra datos', 'feof solo es verdadero después de una lectura fallida.'],
+      ['El archivo de configuración no existe. ¿Cuál es una buena recuperación?', 'Usar valores iniciales y avisar', 'Cerrar sin decir nada', 'Seguir con basura', 'Repetir sin fin', 'El programa sigue siendo útil.'],
+      ['Antes de sobrescribir datos importantes conviene…', 'Hacer una copia de respaldo', 'Borrar el original', 'Usar "r"', 'No cerrar el archivo', 'Si algo falla a la mitad, quedará la copia.']])]] });
+})();
