@@ -1,0 +1,22 @@
+(() => {
+const { actividad, clasificar, cuestionario, encontrar, lineas } = DIN;
+actividad({ id: '4.5', unidad: 'Unidad IV. Sistemas de entrada y salida', tema: 'Controladores de E/S', titulo: 'Traductores en acción',
+  intro: 'La CPU no sabe imprimir ni mover discos. Conoce a los intermediarios y descubre por qué a veces fallan.',
+  logro: 'Distingues el controlador de hardware del driver y diagnosticas sus problemas.',
+  niveles: [
+    ['¿Quién se encarga?', 'Buen intérprete', 'Clasifica nueve tareas.', 'Sigue las capas desde el programa hasta el aparato.', clasificar(['Sistema operativo|Organiza y da permisos', 'Driver|Traduce órdenes', 'Controlador de hardware|Maneja señales'], [
+      ['Es un circuito dentro del SSD', 2, 'Es físico.'], ['Se actualiza al descargar un programa del fabricante', 1, 'Es software para un modelo concreto.'], ['Revisa si el usuario puede abrir el archivo', 0, 'Controla los permisos.'], ['Tiene registros de control, estado y datos', 2, 'La CPU los lee y escribe.'], ['Convierte una lectura general en órdenes para un modelo', 1, 'Conoce los detalles del aparato.'],
+      ['Ofrece abrir, leer, escribir y cerrar a todos los programas', 0, 'Son operaciones iguales para todos.'], ['Contiene un búfer entre el bus y el aparato', 2, 'Compensa la diferencia de velocidad.'], ['Debe tener firma digital para instalarse', 1, 'Trabaja con privilegios altos.'], ['Forma la cola de impresión de varios programas', 0, 'Organiza el uso compartido.']])],
+    ['Dos diagnósticos', 'Detective de drivers', 'Encuentra siete fallas.', 'Toca las líneas que tienen un problema.', encontrar([
+      { t: 'Programa que imprime en MINI', bien: 'Esa línea está bien.', html: '<p class="nota" style="margin:0 0 8px">Estado en 254 y datos en 255. Un estado de 0 significa ocupado.</p>' + lineas(['CARGA R1, #65 ; letra A', 'a:espera: CARGA R0, [255] ; lee el estado', 'SUMA R0, #0 ; actualiza Z', 'b:SALTACERO fin ; ocupado: pregunta otra vez', 'c:GUARDA R0, [255] ; envía la letra', 'fin: ALTO']),
+        fallas: { a: { n: 'Dirección equivocada', e: 'El estado está en 254. La 255 es de datos.' }, b: { n: 'Salto equivocado', e: 'Si está ocupado debe regresar a espera, no terminar.' }, c: { n: 'Registro equivocado', e: 'La letra está en R1. R0 contiene el estado.' } } },
+      { t: 'Bitácora de una papelería', bien: 'Esa decisión es correcta.', html: lineas(['1. Se anotó el modelo del plóter y la versión del sistema.', 'a:2. Se instaló un actualizador gratuito encontrado en un anuncio.', 'b:3. Se desactivó la revisión de firmas digitales.', '4. Se descargó el driver del sitio del fabricante.', 'c:5. El empleado usó siempre una cuenta de administrador.', 'd:6. Se instaló en las doce computadoras sin probarlo.', '7. Se guardó la versión anterior por si hace falta volver.']),
+        fallas: { a: { n: 'Origen no confiable', e: 'Los drivers vienen del fabricante o del sistema operativo.' }, b: { n: 'Protección desactivada', e: 'La firma permite comprobar quién hizo el driver.' }, c: { n: 'Demasiados permisos', e: 'Una cuenta normal habría impedido la instalación.' }, d: { n: 'Falta una prueba', e: 'Primero se instala en un solo equipo.' } } }])],
+    ['Reto final', 'Todo conectado', 'Seis preguntas del subtema.', 'Distingue el circuito del programa.', cuestionario([
+      ['¿Qué registro indica si el dispositivo está listo?', 'Estado', 'Datos', 'PC', 'MAR', 'La CPU lo lee antes de enviar otra orden.'],
+      ['Tras actualizar el sistema, la impresora no funciona. ¿Qué es más probable?', 'Un driver incompatible', 'Se acabó la RAM', 'La impresora cambió de forma', 'La CPU es nueva', 'El aparato no cambió, pero el programa que lo maneja sí.'],
+      ['¿Qué es la E/S mapeada en memoria?', 'Cada registro del dispositivo tiene una dirección', 'Un mapa del edificio', 'Guardar archivos en RAM', 'Una red', 'Se usan las instrucciones normales de carga y guardado.'],
+      ['¿Qué usan los x86 para la E/S aislada?', 'Las instrucciones IN y OUT', 'Solo el ratón', 'La instrucción ALTO', 'El refresco', 'Trabajan en un espacio aparte.'],
+      ['¿Por qué un ratón nuevo funciona sin instalar nada?', 'El sistema incluye un driver genérico', 'No necesita driver', 'Lo hace la pantalla', 'Trae su propia CPU principal', 'Sirve para toda una clase de dispositivos.'],
+      ['¿Por qué un driver defectuoso puede detener el equipo?', 'Trabaja con privilegios altos', 'Pesa mucho', 'Es un cable', 'Usa colores', 'Tiene acceso a partes delicadas del sistema.']])]] });
+})();
