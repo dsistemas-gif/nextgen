@@ -1,0 +1,24 @@
+(() => {
+const { actividad, clasificar, cuestionario, simular } = BD;
+actividad({ id: '6.3', unidad: 'Unidad VI. Diseño físico e implementación', tema: 'Usuarios y permisos', titulo: 'Quién puede qué',
+  intro: 'Hoy administras la base de la escuela. Da a cada puesto lo necesario para trabajar, y nada más.',
+  logro: 'Aplicas el mínimo privilegio y revisas solicitudes con criterio.',
+  niveles: [
+    ['Reparte permisos', 'Mínimo privilegio', 'Configura tres roles.', 'Activa los permisos de cada rol. Se comprueba que pueda trabajar y que no pueda hacer daño.', (() => {
+      const N = { sa: 'SELECT en alumno', si: 'SELECT en inscripcion', uc: 'UPDATE (calificacion) en inscripcion', di: 'DELETE en inscripcion', sp: 'SELECT en pago', ip: 'INSERT en pago', sv: 'SELECT en la vista alumno_caja', all: 'ALL en toda la base' };
+      const caso = (t, nota, ops, bien, e, msg = {}) => ({ t, nota, e, sol: { p: bien }, g: [['p', 'Permisos', ops.map(k => [k, N[k], '']), true]], ver: ({ p }) => { const falta = bien.filter(k => !p.includes(k)), sobra = p.filter(k => !bien.includes(k)); return { filas: [['Puede hacer su trabajo', falta.length ? 'Falta: ' + falta.map(k => N[k]).join(', ') : 'Sí', !falta.length, 'Le falta un permiso para trabajar.'], ['Permisos de más', sobra.length ? sobra.map(k => N[k]).join(', ') : 'Ninguno', !sobra.length, msg[sobra[0]] || 'Tiene un permiso que no necesita.']] }; } });
+      return simular([
+        caso('Rol docente', 'Consulta a sus alumnos y captura calificaciones. No da de baja a nadie ni ve pagos.', ['sa', 'si', 'uc', 'di', 'sp', 'all'], ['sa', 'si', 'uc'], 'UPDATE solo en la columna calificacion limita cualquier error.', { di: 'Las bajas corresponden a control escolar.', all: 'ALL le permitiría borrar la base completa.' }),
+        caso('Rol caja', 'Busca al alumno por nombre, consulta pagos y registra nuevos. No debe ver correos ni calificaciones.', ['sa', 'sv', 'si', 'sp', 'ip', 'all'], ['sv', 'sp', 'ip'], 'La vista muestra solo lo necesario. No puede borrar ni cambiar pagos.', { sa: 'La tabla alumno contiene correos. Para eso existe la vista.', si: 'La caja no necesita calificaciones.' }),
+        caso('Rol dirección', 'Revisa reportes de alumnos, inscripciones y pagos. No modifica nada.', ['sa', 'si', 'sp', 'uc', 'ip', 'all'], ['sa', 'si', 'sp'], 'Tener un puesto alto no significa necesitar todos los permisos.', { all: 'La jerarquía no justifica privilegios que no se usan.' })]); })()],
+    ['Bandeja de solicitudes', 'Buen criterio', 'Resuelve nueve peticiones.', 'Decide como administrador.', clasificar(['Aprobar|Es necesario y seguro', 'Ajustar|Dar algo más limitado', 'Rechazar|Es un riesgo'], [
+      ['Una docente nueva necesita capturar calificaciones', 0, 'Se le asigna el rol docente.'], ['Los cinco cajeros piden un usuario compartido', 2, 'No se sabría quién hizo cada cambio.'], ['Un analista pide ALL para hacer un reporte', 1, 'Basta SELECT en las tablas del reporte.'], ['Bloquear hoy la cuenta de quien dejó la escuela', 0, 'Debe hacerse el mismo día.'], ['Un proveedor pide la contraseña de root por correo', 2, 'Nunca se comparte, y menos por correo.'],
+      ['Una app móvil pide UPDATE en todas las tablas', 1, 'Solo las tablas y columnas que modifica.'], ['La cuenta de respaldos pide permiso de lectura', 0, 'Necesita leer, no modificar.'], ['Un practicante pide borrar en producción para probar', 2, 'Se prueba en el entorno de pruebas.'], ['Mercadotecnia pide la tabla de alumnos para contar por carrera', 1, 'Una vista con totales evita mostrar datos personales.']])],
+    ['Reto final', 'Accesos en orden', 'Seis preguntas del subtema.', 'Distingue autenticar de autorizar.', cuestionario([
+      ['¿Qué hace REVOKE?', 'Retira un permiso', 'Crea un usuario', 'Borra una tabla', 'Cambia la contraseña', 'GRANT otorga y REVOKE retira.'],
+      ['¿Qué es autenticar?', 'Comprobar quién eres', 'Decidir qué puedes hacer', 'Registrar acciones', 'Cifrar datos', 'Autorizar es decidir qué puedes hacer.'],
+      ['Treinta docentes necesitan un permiso nuevo. ¿Qué haces?', 'Lo agrego al rol docente', 'Lo doy uno por uno', 'Les doy root', 'Creo treinta tablas', 'Un solo cambio llega a todos.'],
+      ['¿Qué instrucción permite solo consultar pago al rol direccion?', "GRANT SELECT ON escuela.pago TO 'direccion'", "GRANT ALL ON escuela.pago TO 'direccion'", "REVOKE SELECT ON escuela.pago FROM 'direccion'", 'SELECT * FROM pago', 'Se otorga un solo permiso sobre una sola tabla.'],
+      ['Con una cuenta compartida cambió un precio. ¿Quién fue?', 'No se puede saber', 'El último en salir', 'El administrador', 'El SGBD', 'Las cuentas deben ser individuales.'],
+      ['¿Cómo ocultas los correos a la caja?', 'Con una vista sin esa columna', 'Pidiéndoles que no miren', 'Borrando los correos', 'Con un índice', 'La vista limita las columnas visibles.']])]] });
+})();

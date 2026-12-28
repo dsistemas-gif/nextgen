@@ -1,0 +1,22 @@
+(() => {
+const { actividad, cuestionario, sql } = BD;
+actividad({ id: '5.4', unidad: 'Unidad V. Lenguaje SQL', tema: 'Consultas con SELECT', titulo: 'Detective SQL',
+  intro: 'Las respuestas están repartidas en cuatro tablas. Únelas y resuelve los casos de la escuela.',
+  logro: 'Combinas tablas con JOIN y comparas con subconsultas.',
+  niveles: [
+    ['Une las pistas', 'Conexión lograda', 'Escribe tres reuniones.', 'Usa alias cortos, como a para alumno e i para inscripcion.', sql([
+      { t: 'Muestra el nombre de cada alumno y el nombre de su carrera', guia: 'Solo quienes tienen carrera. Columnas: alumno, carrera.', sol: 'SELECT a.nombre, c.nombre\nFROM alumno a\nJOIN carrera c ON c.id_carrera = a.id_carrera;', pista: 'JOIN carrera c ON c.id_carrera = a.id_carrera', e: 'Son cinco filas. Diego no aparece porque su carrera es nula.' },
+      { t: 'Muestra nombre del alumno, nombre de la materia y calificación de BD1', guia: "Necesitas tres tablas. Filtra id_materia = 'BD1'.", sol: "SELECT a.nombre, m.nombre, i.calificacion\nFROM alumno a\nJOIN inscripcion i ON i.id_alumno = a.id_alumno\nJOIN materia m ON m.id_materia = i.id_materia\nWHERE m.id_materia = 'BD1';", pista: 'Une alumno con inscripcion y después con materia.', e: 'Cuatro filas. La de Sofía tiene calificación pendiente.' },
+      { t: 'Muestra a todos los alumnos con el nombre de su carrera, aunque no tengan', guia: 'Diego debe aparecer con un nulo.', sol: 'SELECT a.nombre, c.nombre\nFROM alumno a\nLEFT JOIN carrera c ON c.id_carrera = a.id_carrera;', pista: 'LEFT JOIN conserva todas las filas de la tabla que está a la izquierda.', e: 'Seis filas. LEFT JOIN no pierde a nadie.' }])],
+    ['Casos difíciles', 'Caso resuelto', 'Encuentra lo que falta y lo que destaca.', 'Hay más de una forma correcta. Se compara el resultado.', sql([
+      { t: 'Muestra el nombre de las carreras sin alumnos', guia: 'Usa LEFT JOIN con IS NULL, o NOT EXISTS.', sol: 'SELECT c.nombre\nFROM carrera c\nLEFT JOIN alumno a ON a.id_carrera = c.id_carrera\nWHERE a.id_alumno IS NULL;', pista: 'Empieza desde carrera y busca dónde quedó nulo el alumno.', e: 'Arquitectura. La ausencia también es información.' },
+      { t: 'Muestra nombre y calificación de las notas superiores al promedio general', guia: 'Calcula el promedio con una subconsulta. No escribas el número a mano.', sol: 'SELECT a.nombre, i.calificacion\nFROM alumno a\nJOIN inscripcion i ON i.id_alumno = a.id_alumno\nWHERE i.calificacion > (SELECT AVG(calificacion) FROM inscripcion);', usa: [[/\(\s*select/i, 'El resultado es correcto. Obtén el promedio con una subconsulta para que siempre esté actualizado.']], pista: 'WHERE i.calificacion > (SELECT AVG(calificacion) FROM inscripcion)', e: 'El promedio es 7.94 y cinco notas lo superan.' },
+      { t: 'Muestra, sin repetir, los nombres de quienes comparten alguna materia con Ana (id 1)', guia: 'Ana no debe aparecer en la lista.', sol: 'SELECT DISTINCT a.nombre\nFROM alumno a\nJOIN inscripcion i ON i.id_alumno = a.id_alumno\nWHERE i.id_materia IN (SELECT id_materia FROM inscripcion WHERE id_alumno = 1)\n  AND a.id_alumno <> 1;', pista: 'La subconsulta obtiene las materias de Ana. Después busca quién más está en ellas.', e: 'Luis, Iván y Sofía coinciden con Ana en Bases de datos.' }])],
+    ['Reto final', 'Placa de detective', 'Seis preguntas del subtema.', 'Cuenta filas mentalmente.', cuestionario([
+      ['¿Qué reunión muestra también las sucursales sin ventas?', 'LEFT JOIN desde sucursal', 'INNER JOIN', 'CROSS JOIN', 'Ninguna', 'Conserva todas las filas de la izquierda.'],
+      ['Olvidas la condición ON entre 6 alumnos y 4 materias. ¿Cuántas filas salen?', '24', '10', '6', '4', 'Es un producto cartesiano accidental.'],
+      ['La tabla venta tiene 1 000 filas y tu reporte 1 340. ¿Qué sospechas?', 'Una reunión multiplica filas', 'Hubo más ventas', 'El servidor es rápido', 'Falta un índice', 'Se unió por una columna que se repite en ambos lados.'],
+      ['¿Qué hace DISTINCT?', 'Quita filas repetidas del resultado', 'Ordena', 'Une tablas', 'Borra duplicados de la tabla', 'No modifica los datos guardados.'],
+      ['¿Qué comprueba EXISTS?', 'Si la subconsulta devuelve al menos una fila', 'Si la tabla está vacía', 'Si hay índice', 'Si el usuario existe', 'Es útil para buscar relacionados o faltantes.'],
+      ['¿Cuál se evalúa primero en el orden lógico?', 'FROM y JOIN', 'SELECT', 'ORDER BY', 'HAVING', 'Primero se reúnen las tablas y al final se ordena.']])]] });
+})();

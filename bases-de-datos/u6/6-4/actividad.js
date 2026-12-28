@@ -1,0 +1,25 @@
+(() => {
+const { actividad, cuestionario, ordenar, simular } = BD;
+actividad({ id: '6.4', unidad: 'Unidad VI. Diseño físico e implementación', tema: 'Respaldo y recuperación', titulo: 'Simulacro de desastre',
+  intro: 'El servidor va a fallar. Decide hoy cada cuándo copias, dónde guardas y cómo restauras.',
+  logro: 'Diseñas planes de respaldo que cumplen el RPO y el RTO.',
+  niveles: [
+    ['Que falle lo que tenga que fallar', 'Plan a prueba', 'Diseña tres planes.', 'Elige frecuencia, lugar y prueba. El simulador calcula la pérdida máxima y el tiempo de regreso.', (() => {
+      const f = [['1440', 'Cada noche', '10 pesos al día'], ['60', 'Cada hora', '40 pesos al día'], ['5', 'Cada 5 minutos', '200 pesos al día']], l = [['mismo', 'Disco en el mismo servidor', ''], ['nube', 'Copia fuera del sitio', ''], ['aire', 'Fuera del sitio y desconectada', '']], p = [['no', 'No se prueba', 'Tiempo de regreso incierto'], ['si', 'Restauración mensual', 'Regreso en 3 horas']];
+      const C = { 1440: 10, 60: 40, 5: 200 }, h = m => m >= 60 ? m / 60 + ' h' : m + ' min';
+      const caso = (t, nota, rpo, rto, max, malware, sol, e) => ({ t, nota, e, sol, g: [['f', 'Frecuencia', f], ['l', 'Lugar', l], ['p', 'Prueba', p]], ver: s => ({ filas: [['Pérdida máxima', `${h(+s.f)} (RPO ${h(rpo)})`, +s.f <= rpo, 'Se perderían más datos de los que el negocio acepta.'], ['Regreso', `${s.p === 'si' ? '3 h' : 'Desconocido'} (RTO ${rto} h)`, s.p === 'si', 'Sin pruebas, nadie sabe cuánto tarda ni si funciona.'], [malware ? 'Resiste un programa que cifra todo lo conectado' : 'Resiste un incendio', s.l === 'mismo' || (malware && s.l !== 'aire') ? 'No' : 'Sí', !(s.l === 'mismo' || (malware && s.l !== 'aire')), malware ? 'El atacante también cifra las copias que alcanza.' : 'La copia se pierde junto con el servidor.'], ['Costo diario', `${C[s.f]} pesos (máximo ${max})`, C[s.f] <= max, 'Copia con más frecuencia de la que el negocio necesita pagar.']] }) });
+      return simular([
+        caso('Biblioteca escolar', 'Puede volver a capturar un día de préstamos. Tolera un día sin sistema.', 1440, 24, 20, false, { f: '1440', l: 'nube', p: 'si' }, 'Una copia nocturna fuera del sitio basta, siempre que se pruebe.'),
+        caso('Tienda de abarrotes El Faro', 'Acepta perder una hora de ventas y esperar cuatro horas.', 60, 4, 60, false, { f: '60', l: 'nube', p: 'si' }, 'Cada hora cumple el RPO sin gastar de más.'),
+        caso('Despacho contable, después de un ataque', 'Un programa malicioso cifró el servidor y todo lo conectado. Acepta perder 10 minutos en temporada fiscal.', 10, 4, 250, true, { f: '5', l: 'aire', p: 'si' }, 'Una copia desconectada o inmodificable es la que sobrevive a un ataque.')]); })()],
+    ['¿Qué restauro?', 'Rescate', 'Ordena dos recuperaciones.', 'Las copias incrementales se aplican en orden.', ordenar([
+      ['Falla el jueves por la mañana. Completo el domingo e incrementales cada noche', 'Servidor nuevo y vacío', 'Base recuperada hasta el miércoles', 'Una incremental solo contiene los cambios desde la copia anterior.', [['Completo del domingo', 'Es la base de todo.'], ['Incremental del lunes', 'Cambios desde el domingo.'], ['Incremental del martes', 'Cambios desde el lunes.'], ['Incremental del miércoles', 'Es la última copia disponible.']]],
+      ['Alguien borró la tabla pago a las 11:20', 'Suena el teléfono', 'Servicio normal', 'Restaurar encima de la base dañada puede empeorar el problema.', [['Detener los cambios y anotar la hora', 'Evita perder más.'], ['Restaurar el respaldo en otra base', 'Sin tocar la original.'], ['Repetir el registro binario hasta las 11:19', 'Recupera lo ocurrido después del respaldo.'], ['Comparar cantidades y totales', 'Se verifica antes de usar.'], ['Copiar la tabla recuperada y reabrir', 'Se documenta lo ocurrido.']]]])],
+    ['Reto final', 'Siempre hay regreso', 'Seis preguntas del subtema.', 'Mide en horas.', cuestionario([
+      ['¿Qué indica el RTO?', 'Cuánto se acepta esperar para volver', 'Cuántos datos se pueden perder', 'Cuántas copias hay', 'El tamaño de la base', 'El RPO mide los datos.'],
+      ['Respaldo a las 23:00 y falla a las 18:00 del día siguiente. ¿Cuánto se pierde?', '19 horas', '5 horas', '23 horas', '18 horas', 'De 23:00 a 18:00 hay 19 horas.'],
+      ['¿Qué copia un respaldo diferencial?', 'Lo que cambió desde el último completo', 'Lo que cambió desde el último de cualquier tipo', 'Todo', 'Solo la estructura', 'El incremental parte del último respaldo de cualquier tipo.'],
+      ['¿Qué pide la regla 3-2-1?', 'Tres copias, dos medios y una fuera del sitio', 'Tres servidores y dos personas', 'Tres respaldos al día', 'Tres discos iguales', 'Reduce el riesgo de perder todo a la vez.'],
+      ['¿Una réplica sustituye al respaldo?', 'No, también repite los errores', 'Sí, siempre', 'Sí, si es rápida', 'Solo en Oracle', 'Un DELETE equivocado llega a la réplica en segundos.'],
+      ['¿Cuándo puedes confiar en un respaldo?', 'Cuando ya se restauró y se verificó', 'Cuando el archivo existe', 'Cuando pesa mucho', 'Cuando es de hoy', 'La prueba de restauración es parte del plan.']])]] });
+})();
