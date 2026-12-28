@@ -1,0 +1,23 @@
+(() => {
+const { actividad, clasificar, cuestionario, ordenar, rejilla, N, plano, curva, tramo, punto, seguido, explorar, capturar } = DIN;
+actividad({ id: '4.5', unidad: 'Unidad IV. Transformaciones Lineales', tema: 'Diagonalización', titulo: 'Viaje al largo plazo',
+  intro: 'Con la base correcta, sesenta pasos se calculan en uno.',
+  logro: 'Diagonalizas matrices y predices su comportamiento a largo plazo.',
+  niveles: [
+    ['El procedimiento', 'Ruta clara', 'Ordena los pasos y clasifica seis matrices.', 'Primero ordena. Después decide cuáles se pueden diagonalizar.', seguido(ordenar([
+      ['Diagonaliza una matriz A de 2×2', 'Tienes la matriz A', 'Listo para calcular potencias', 'Sin valores propios no puedes buscar vectores propios.', [['Escribir det(A - λI) = 0', 'Es la ecuación característica.'], ['Resolver para obtener los valores propios', 'Son las raíces.'], ['Resolver (A - λI)v = 0 para cada valor', 'Da los vectores propios.'], ['Colocar los vectores como columnas de P', 'Deben ser independientes.'], ['Colocar los valores en la diagonal de D', 'En el mismo orden que los vectores.'], ['Comprobar que AP = PD', 'Evita calcular la inversa para verificar.']]]]), clasificar(['Diagonalizable', 'No diagonalizable con números reales'], [
+      ['⟦2 7; 0 5⟧', 0, 'Tiene dos valores propios distintos: 2 y 5.'], ['⟦3 1; 0 3⟧', 1, 'El 3 se repite y solo hay una dirección propia.'], ['⟦1 4; 4 -2⟧', 0, 'Es simétrica.'], ['⟦0 -1; 1 0⟧', 1, 'Es un giro de 90°: no tiene valores propios reales.'], ['⟦6 0; 0 6⟧', 0, 'Ya es diagonal.'], ['⟦0 1; 0 0⟧', 1, 'El 0 se repite y solo (1, 0) es propio.']]))],
+    ['Predice el mercado', 'Visión de futuro', 'Explora un mercado y calcula cinco resultados.', 'Cada mes, A conserva una parte de sus clientes y recibe otra de B.', seguido(explorar([
+      { t: 'Encuentra el reparto que ya no cambia', nota: 'A conserva 90% y recibe 20% de los clientes de B. Mueve el porcentaje inicial de A en pasos de 5 hasta quedar lo más cerca posible del estado estable.', c: [['p', 'Clientes de A hoy (%)', 0, 100, 5, 20]], ver: v => { const s = [v.p]; for (let i = 0; i < 12; i++) s.push(.9 * s.at(-1) + .2 * (100 - s.at(-1))); return plano([0, 12, 0, 100], [curva(() => 200 / 3, '#8b8d92', { w: 2, guion: '6 5' }), ...s.slice(1).map((y, i) => tramo([i, s[i]], [i + 1, y])), ...s.map((y, i) => punto([i, y], undefined, { r: 4 }))], { igual: false, paso: [2, 20] }) + rejilla(['Mes', 'A (%)', 'B (%)'], [0, 1, 6, 12].map(k => [String(k), N(Math.round(s[k] * 10) / 10), N(Math.round((100 - s[k]) * 10) / 10)])); }, meta: v => v.p === 65 ? '' : 'La línea todavía se mueve. Acércate a la línea punteada, que marca el estado estable.', sol: { p: 65 }, e: 'El estado estable es 66.7% y 33.3%. Todos los inicios terminan ahí.' }]), capturar([
+      { t: 'D = ⟦2 0; 0 -1⟧. Calcula D^5', col: 2, c: [['Fila 1, columna 1', 32], ['Fila 1, columna 2', 0], ['Fila 2, columna 1', 0], ['Fila 2, columna 2', -1]], pista: 'Eleva cada elemento de la diagonal.', e: '2^5 = 32 y (-1)^5 = -1.' },
+      { t: 'Valores propios de ⟦0.9 0.2; 0.1 0.8⟧', c: [['λ_1 =', 1], ['λ_2 =', .7]], libre: true, pista: 'Suman 1.7 y multiplicados dan 0.7.', e: 'El valor 1 indica que hay un estado estable.' },
+      { t: 'El estado estable es múltiplo de (2, 1). Si hay 900 clientes, ¿cuántos tendrá cada plataforma?', c: [['A', 600], ['B', 300]], pista: 'Divide 900 en tres partes.', e: 'Dos tercios y un tercio.' },
+      { t: 'P = ⟦1 1; 1 -2⟧. Escribe P^{-1}', nota: 'Puedes usar fracciones.', col: 2, c: [['Fila 1, columna 1', 2 / 3], ['Fila 1, columna 2', 1 / 3], ['Fila 2, columna 1', 1 / 3], ['Fila 2, columna 2', -1 / 3]], pista: 'El determinante es -3.', e: '(1/3) ⟦2 1; 1 -1⟧.' }]))],
+    ['Reto final', 'Largo plazo', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['En A = PDP^{-1}, las columnas de P son', 'Vectores propios', 'Valores propios', 'Las filas de A', 'Ceros', 'Los valores van en la diagonal de D.'],
+      ['A^{20} es igual a', 'PD^{20}P^{-1}', 'P^{20}DP^{-1}', '20PDP^{-1}', 'D^{20}', 'Las parejas P^{-1}P se cancelan.'],
+      ['Si todos los |λ| < 1, A^kx', 'Tiende a cero', 'Crece sin límite', 'No cambia', 'Oscila siempre', 'Cada dirección se encoge.'],
+      ['¿Qué matrices siempre son diagonalizables?', 'Las simétricas reales', 'Las triangulares', 'Las invertibles', 'Las singulares', 'Las triangulares con valores repetidos pueden fallar.'],
+      ['¿Qué pasa si cambias el orden de los vectores en P?', 'Cambia el orden de los valores en D', 'Nada en D', 'A cambia', 'Deja de ser invertible', 'Cada valor acompaña a su vector.'],
+      ['El estado estable corresponde al valor propio', '1', '0', '-1', '2', 'Av = v.']])]] });
+})();
