@@ -1,0 +1,20 @@
+(() => {
+const { actividad, clasificar, cuestionario, encontrar, lineas } = DIN;
+actividad({ id: '2.4', unidad: 'Unidad II. Clases y Objetos', tema: 'Encapsulamiento', titulo: 'Guardián de los datos',
+  intro: 'Eres responsable de que nadie deje un objeto en mal estado. Pon los candados correctos.',
+  logro: 'Proteges los datos y ofreces solo las operaciones necesarias.',
+  niveles: [
+    ['El candado correcto', 'Cerrajero', 'Asigna el acceso de ocho miembros.', 'Elige el nivel más cerrado que permita trabajar.', clasificar(['private|Solo la misma clase', 'protected|También las subclases', 'public|Cualquier clase'], [
+      ['El saldo de una tarjeta', 0, 'Solo debe cambiar por medio de operaciones.'], ['El método cobrar(monto), que usa la caja', 2, 'La caja es otra clase y necesita llamarlo.'], ['Un método auxiliar que solo usa esta clase', 0, 'Nadie más necesita conocerlo.'], ['Un paso que cada subclase debe ajustar y que nadie más debe llamar', 1, 'Es para la familia de clases.'],
+      ['La lista interna de movimientos', 0, 'Si se expone, cualquiera puede borrarla.'], ['El método getTitulo(), que usan los reportes', 2, 'Forma parte de la interfaz pública.'], ['El número de intentos fallidos de contraseña', 0, 'Es un detalle interno y delicado.'], ['Un dato que solo leen las subclases de otro paquete', 1, 'private lo impediría y public lo abriría a todos.']])],
+    ['Busca la fuga', 'Auditor', 'Encuentra seis fugas en dos clases.', 'Toca las líneas que permiten dañar el objeto desde fuera.', encontrar([
+      { t: 'Clase Tarjeta', bien: 'Esa línea está bien protegida.', html: lineas(['public class Tarjeta {', 'a:    public double saldo;', '    private final String folio;', '    public Tarjeta(String folio) { this.folio = folio; }', 'b:    public void setSaldo(double s) { saldo = s; }', '    public double getSaldo() { return saldo; }', 'c:    public void abonar(double m) { saldo += m; }', '}']), fallas: { a: { n: 'Atributo público', e: 'Cualquiera puede escribir tarjeta.saldo = 0.' }, b: { n: 'Setter sin reglas', e: 'Equivale a dejar el atributo público.' }, c: { n: 'No valida el monto', e: 'abonar(-500) quitaría dinero.' } } },
+      { t: 'Clase Grupo', bien: 'Esa línea está bien protegida.', html: lineas(['public class Grupo {', '    private List<String> alumnos = new ArrayList<>();', 'a:    public static int cupo = 30;', '    public int cuantos() { return alumnos.size(); }', 'b:    public List<String> getAlumnos() { return alumnos; }', 'c:    public void inscribir(String a) { alumnos.add(a); }', '}']), fallas: { a: { n: 'Cupo modificable', e: 'Si es fijo, debe ser static final. Si varía, private.' }, b: { n: 'Entrega la lista interna', e: 'Quien la reciba puede vaciarla. Conviene devolver List.copyOf(alumnos).' }, c: { n: 'No revisa el cupo', e: 'La regla de los 30 lugares no se cumple.' } } }])],
+    ['Reto final', 'Bóveda segura', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['¿Qué ocurre si otra clase usa un atributo private?', 'El programa no compila', 'Devuelve null', 'Se detiene al ejecutar', 'Funciona con una advertencia', 'El error aparece antes de ejecutar.'],
+      ['¿Qué método conviene más para una tarjeta?', 'cobrar(monto)', 'setSaldo(saldo)', 'saldo()', 'cambiarTodo()', 'Expresa la operación real y puede validar.'],
+      ['¿Qué significa que un atributo sea final?', 'Que no cambia después de asignarse', 'Que es el último de la clase', 'Que es público', 'Que vale cero', 'Es útil para el título o el folio.'],
+      ['Un miembro sin modificador se puede usar desde...', 'Su clase y su paquete', 'Cualquier clase', 'Solo su clase', 'Solo sus subclases', 'Se conoce como acceso de paquete.'],
+      ['¿Qué ventaja da ocultar cómo se guardan los datos?', 'Se puede cambiar sin romper a otras clases', 'El programa se vuelve secreto', 'Se evita compilar', 'Los datos quedan cifrados', 'Encapsular no es cifrar.'],
+      ['¿Qué es un objeto inmutable?', 'Uno cuyo estado no cambia', 'Uno sin métodos', 'Uno que vale null', 'Uno privado', 'String es un ejemplo en Java.']])]] });
+})();

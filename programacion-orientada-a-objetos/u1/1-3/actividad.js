@@ -1,0 +1,21 @@
+(() => {
+const { actividad, clasificar, cuestionario, simular, barra } = DIN;
+actividad({ id: '1.3', unidad: 'Unidad I. Introducción a la POO', tema: 'Ventajas de la POO', titulo: '¿Qué ganaste?',
+  intro: 'Un buen diseño se nota el día del cambio. Descubre qué se gana en cada caso y elige el que resiste.',
+  logro: 'Explicas qué aporta la POO y reconoces cuándo no hace falta.',
+  niveles: [
+    ['Tres ventajas', 'Buen argumento', 'Relaciona ocho situaciones.', 'Decide qué muestra cada situación.', clasificar(['Reutilización|Usar lo ya probado', 'Modularidad|Partes con límites claros', 'Mantenimiento|Cambiar en un solo lugar', 'No aporta|La POO sobra aquí'], [
+      ['La clase Multa del sistema viejo se usa en el nuevo sin copiarla', 0, 'Se aprovecha un componente probado.'], ['Dos personas trabajan a la vez, una en préstamos y otra en pagos', 1, 'Los límites claros permiten repartir el trabajo.'], ['La tarifa subió y se modificó una línea', 2, 'La regla vive en un solo lugar.'], ['Un programa de 20 líneas que se usará una vez', 3, 'El esfuerzo de diseño no se recupera.'],
+      ['La clase Fecha sirve para la escuela y para la clínica', 0, 'Una misma clase en dos sistemas.'], ['La clase Correo se prueba sin abrir el resto del programa', 1, 'Se puede entender y probar por separado.'], ['La falla se encontró rápido porque solo una clase calcula totales', 2, 'Se sabe dónde buscar.'], ['Sumar dos números que escribe una persona', 3, 'Basta una instrucción.']])],
+    ['El día del cambio', 'Previsor', 'Elige el diseño para tres cambios.', 'Observa cuántos archivos habría que modificar con cada diseño.', (() => {
+      const op = [['copia', 'Regla copiada en cada pantalla', 'Rápido de escribir hoy'], ['clase', 'Regla en su propia clase', 'Las pantallas la llaman'], ['todo', 'Una sola clase con todo', '5000 líneas en un archivo']];
+      const caso = (t, nota, n, e) => ({ t, nota, e, g: [['d', 'Diseño', op]], sol: { d: 'clase' }, ver: ({ d }) => ({ html: barra('Lugares por modificar', d === 'copia' ? n : 1, n, String(d === 'copia' ? n : 1), d === 'copia'), filas: [['Lugares por modificar', d === 'copia' ? n : 1, d !== 'copia', `Hay que encontrar y cambiar ${n} copias. Si olvidas una, los resultados no coinciden.`], ['Se puede probar por separado', d === 'todo' ? 'No' : 'Sí', d !== 'todo', 'Para probar la regla hay que cargar toda la clase. Su cohesión es baja.']] }) });
+      return simular([caso('La multa sube de 5 a 6 pesos', 'La usan la caja, el correo de aviso y el reporte.', 3, 'Se cambia una constante y las tres pantallas quedan al día.'), caso('La óptica acepta vales como pago', 'El total se calcula en once pantallas.', 11, 'Con la clase Venta el cambio queda en un punto.'), caso('El IVA se redondea de otra forma', 'Lo aplican ventas, devoluciones, facturas y cotizaciones.', 4, 'Una clase Impuesto evita cuatro correcciones.')]); })()],
+    ['Reto final', 'Buen criterio', 'Seis preguntas del subtema.', 'Piensa en el mantenimiento antes de responder.', cuestionario([
+      ['¿Qué combinación se busca en un diseño?', 'Alta cohesión y bajo acoplamiento', 'Baja cohesión y alto acoplamiento', 'Alta cohesión y alto acoplamiento', 'Ninguna de las dos importa', 'Cada clase con un tema y pocas dependencias.'],
+      ['Una clase calcula multas, envía correos e imprime credenciales. ¿Qué tiene?', 'Baja cohesión', 'Bajo acoplamiento', 'Buena abstracción', 'Alta cohesión', 'Sus tareas no están relacionadas.'],
+      ['Agregar una función nueva es mantenimiento...', 'Perfectivo', 'Correctivo', 'Adaptativo', 'Preventivo', 'El correctivo repara errores.'],
+      ['¿Qué es verdad sobre la POO?', 'Pide diseñar antes de escribir', 'Hace más rápido a cualquier programa', 'Elimina los errores', 'Siempre reduce el número de archivos', 'Ese costo se recupera cuando el programa cambia.'],
+      ['¿Qué indica el acoplamiento?', 'Cuánto depende una clase de otras', 'Cuántas líneas tiene', 'Qué tan rápida es', 'Cuántos comentarios lleva', 'Con mucho acoplamiento, un cambio arrastra a otros.'],
+      ['¿Cuál es el riesgo de copiar y pegar una regla?', 'Que una copia quede sin actualizar', 'Que el teclado se desgaste', 'Que no compile', 'Ninguno', 'Es el origen de muchas cifras que no cuadran.']])]] });
+})();
