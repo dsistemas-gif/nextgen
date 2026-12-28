@@ -1,0 +1,34 @@
+const { iniciar, cuestionario, clasificar, encontrar, deslizador, tabla, barra } = INSUCO;
+const plan = (t, nota, fijo, ini, sol, meta, e) => ({ t, nota, sol, e,
+  ctr: [{ id: 'n', n: 'Personas nuevas', min: 0, max: 8, ini: ini[0] }, { id: 'c', n: 'Tareas que se aplazan', min: 0, max: 40, paso: 5, ini: ini[1], u: v => `${v} de ${fijo.tareas}` }],
+  evaluar(v) {
+    const q = fijo.tareas - v.c, base = 10, baja = Math.max(0, base - .8 * v.n), alta = base + v.n, w = v.n ? (q <= 2 * baja ? q / baja : 2 + (q - 2 * baja) / alta) : q / base;
+    const costo = v.n * fijo.costo, ok = w <= meta + .001 && costo <= fijo.tope && v.c <= fijo.recorte;
+    return { ok, msg: v.c > fijo.recorte ? `El cliente solo acepta aplazar ${fijo.recorte} tareas.` : costo > fijo.tope ? 'El costo de contratar supera el presupuesto.' : `Terminarían en ${w.toFixed(1)} semanas y la meta es ${meta}.`,
+      vista: barra('Avance con capacitación, semanas 1 y 2', v.n ? baja : base, 20, (v.n ? baja : base).toFixed(1) + ' tareas') + barra('Avance después', v.n ? alta : base, 20, (v.n ? alta : base) + ' tareas') + tabla([['Tareas por hacer', q], ['Duración', w.toFixed(1) + ' semanas', w <= meta + .001], ['Costo de contratar', '$' + costo.toLocaleString('es-MX'), costo <= fijo.tope]]) };
+  } });
+iniciar({
+  id: '2.2', unidad: 'Unidad II. Introducción a la ingeniería de software', tema: 'Características y mitos', titulo: '¿Mito o realidad?',
+  intro: 'Separa creencias de hechos, rescata dos proyectos atrasados con números y corrige un correo que promete demasiado.',
+  logro: 'Ya puedes desmentir un mito con datos y con respeto.',
+  niveles: [
+    { nombre: 'Detector de mitos', insignia: 'Cazador de mitos', resumen: 'Clasifica ocho afirmaciones.', guia: 'Una frase popular no siempre es verdadera.', montar: clasificar([{ n: 'Mito', d: 'Suena bien, pero engaña' }, { n: 'Realidad', d: 'Hay razones que la sostienen' }], [
+      { t: 'El software se desgasta con el uso', g: 0, e: 'Se deteriora por los cambios, no por usarlo.' }, { t: 'Un cambio cuesta más cuando el proyecto está avanzado', g: 1, e: 'Hay más trabajo hecho que corregir.' },
+      { t: 'Si algo funciona, el proyecto terminó', g: 0, e: 'Falta mantenerlo.' }, { t: 'Copiar un programa cuesta casi nada; construirlo, mucho', g: 1, e: 'Se desarrolla, no se fabrica.' },
+      { t: 'Con una idea general basta para programar', g: 0, e: 'La ambigüedad produce sistemas equivocados.' }, { t: 'Las revisiones encuentran errores antes de ejecutar', g: 1, e: 'Por eso la calidad no se deja al final.' },
+      { t: 'La IA escribe el código, así que ya no hay que entenderlo', g: 0, e: 'Quien entrega responde por el resultado.' }, { t: 'Ninguna herramienta elimina la complejidad esencial', g: 1, e: 'Es la idea de Brooks: no hay bala de plata.' }]) },
+    { nombre: '¿Contratamos?', insignia: 'Estratega', resumen: 'Rescata dos proyectos atrasados.', guia: 'El equipo hace 10 tareas por semana. Cada persona nueva resta 0.8 durante dos semanas y después suma 1. Son datos supuestos.', montar: deslizador([
+      plan('Faltan 40 tareas y 3 semanas', 'Presupuesto para contratar: $60,000, a $20,000 por persona. El cliente acepta aplazar hasta 10 tareas.', { tareas: 40, costo: 20000, tope: 60000, recorte: 10 }, [5, 0], { n: 0, c: 10 }, 3, 'Al final, contratar frena. Aplazar 10 tareas de menor valor logra la fecha sin gastar.'),
+      plan('Faltan 120 tareas y 9 semanas', 'Presupuesto: $120,000. El cliente acepta aplazar hasta 5 tareas. Aquí hay más tiempo.', { tareas: 120, costo: 20000, tope: 120000, recorte: 5 }, [0, 0], { n: 5, c: 5 }, 9, 'Con tiempo suficiente, la inversión inicial en capacitación se recupera.')]) },
+    { nombre: 'Un correo peligroso', insignia: 'Editor honesto', resumen: 'Encuentra frases que son mitos.', guia: 'Toca las frases que prometen algo falso.', montar: encontrar([
+      { t: 'Correo a un cliente, antes de enviarse', bien: 'Esa frase es razonable.', html: `<h3>Avance del sistema de reservas</h3><p><span data-h="">Hola. El módulo de búsqueda pasó sus pruebas ayer.</span></p><p><span data-h="a">Vamos al 90%, así que solo falta un poco.</span> <span data-h="b">Si nos atrasamos, sumamos cinco programadores la última semana.</span></p><p><span data-h="c">Puede pedir cualquier cambio cuando quiera, porque el software es flexible.</span> <span data-h="">El viernes le mostraremos la reserva completa para recibir comentarios.</span></p><p><span data-h="d">La calidad la revisaremos al final.</span> <span data-h="">Adjuntamos la lista de pendientes.</span></p>`, fallas: { a: { n: 'El 90% no dice nada', e: 'El avance es invisible. Muestra funciones terminadas y probadas.' }, b: { n: 'Ley de Brooks', e: 'Agregar personas al final retrasa más.' }, c: { n: 'Los cambios no son gratis', e: 'Ofrece evaluar cada cambio y su costo.' }, d: { n: 'La calidad se construye', e: 'Las revisiones ocurren durante todo el proyecto.' } } }], { valor: 5 }) },
+    { nombre: 'Reto final', insignia: 'Mente realista', resumen: 'Ocho preguntas del tema.', guia: 'Busca la razón, no la frase bonita.', montar: cuestionario([
+      { q: '¿Por qué se deteriora el software?', o: ['Porque los cambios introducen errores', 'Porque se calienta', 'Porque se copia', 'Porque pesa más cada año'], e: 'Cada modificación puede complicar la siguiente.' },
+      { q: '¿Qué dice la ley de Brooks?', o: ['Agregar personas a un proyecto atrasado lo atrasa más', 'El equipo se duplica cada año', 'Todo proyecto cuesta el doble', 'Nunca hay que contratar'], e: 'La capacitación y la coordinación consumen tiempo.' },
+      { q: 'Adaptar un sistema a una ley nueva muestra su:', o: ['Conformidad', 'Invisibilidad', 'Desgaste', 'Portabilidad'], e: 'El software debe ajustarse a reglas ajenas.' },
+      { caso: 'El equipo avanza 12 tareas por semana y quedan 84.', q: '¿Cuántas semanas faltan?', o: ['7', '6', '8', '12'], e: '84 ÷ 12 = 7.' },
+      { q: '¿Qué significa «no hay bala de plata»?', o: ['Ninguna técnica multiplica por sí sola la productividad', 'Las herramientas son inútiles', 'El software es muy pesado', 'Los errores son invisibles'], e: 'Las herramientas ayudan con lo accidental, no con lo esencial.' },
+      { q: '¿Qué es la deuda técnica?', o: ['Trabajo que se acumula por elegir atajos', 'Un préstamo para comprar equipos', 'La multa por entregar tarde', 'El salario pendiente'], e: 'Como toda deuda, genera intereses: cada cambio cuesta más.' },
+      { q: '¿Cuál software es incrustado?', o: ['El que controla una lavadora', 'Un procesador de texto', 'Una red social', 'Una hoja de cálculo'], e: 'Vive dentro de un aparato.' },
+      { caso: 'Un cliente dice: «Es solo un botón».', q: '¿Cuál es la mejor respuesta?', o: ['Preguntar qué necesita lograr y ofrecer opciones', 'Decir que no entiende', 'Aceptar sin analizar', 'Ignorar el mensaje'], e: 'Muestra lo invisible y conserva la relación.' }]) }]
+});

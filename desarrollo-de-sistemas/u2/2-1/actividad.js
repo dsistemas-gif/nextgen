@@ -1,0 +1,34 @@
+const { iniciar, cuestionario, clasificar, ordenar, decidir, tabla } = INSUCO;
+const canales = n => n * (n - 1) / 2;
+const equipo = (t, nota, n, sol, m, e) => ({ t, nota, sol, m, e,
+  grupos: [{ id: 'eq', n: 'Organización', ops: [['uno', 'Un solo grupo', `${n} personas se coordinan entre sí`], ['tres', 'Tres equipos con un enlace cada uno', 'Los enlaces se coordinan'], ['sol', 'Cada quien por su cuenta', 'Sin acuerdos']] },
+    { id: 've', n: 'Control del código', ops: [['mail', 'Enviar el programa por correo'], ['git', 'Repositorio con versiones y revisión'], ['usb', 'Una memoria compartida']] },
+    { id: 'pr', n: 'Pruebas', ops: [['fin', 'Una semana antes de entregar'], ['aut', 'Automáticas en cada cambio'], ['man', 'Dos personas prueban a mano cada entrega'], ['no', 'Las hacen los clientes']] }],
+  vista(s) { const g = s.eq === 'tres' ? 3 * canales(n / 3) + canales(3) : s.eq === 'uno' ? canales(n) : 0; return `<h3 style="margin-bottom:10px">Equipo de ${n}</h3>` + tabla([['Canales de comunicación', s.eq ? g : 'Pendiente'], ['Historial de cambios', s.ve ? (s.ve === 'git' ? 'Completo' : 'Se pierde') : 'Pendiente', s.ve ? s.ve === 'git' : undefined], ['Errores detectados pronto', s.pr ? ({ aut: 'La mayoría', man: 'Los principales', fin: 'Pocos', no: 'Ninguno' })[s.pr] : 'Pendiente']]); } });
+iniciar({
+  id: '2.1', unidad: 'Unidad II. Introducción a la ingeniería de software', tema: 'Definición e historia', titulo: 'Expedición al origen',
+  intro: 'Viaja por seis décadas, distingue programar de hacer ingeniería y ayuda a tres equipos a crecer sin caer en el caos.',
+  logro: 'Ya puedes explicar por qué el software necesitó una ingeniería.',
+  niveles: [
+    { nombre: 'Línea del tiempo', insignia: 'Viajero del tiempo', resumen: 'Ordena seis momentos.', guia: 'Elige el acontecimiento que sigue, del más antiguo al más reciente.', montar: ordenar([{ t: 'De los primeros lenguajes a la IA', inicio: 'Inicio: programas hechos a mano para una máquina', fin: 'Hoy: verificar importa más que escribir', pista: 'Cada respuesta apareció después del problema que quería resolver.', pasos: [
+      { n: 'Lenguajes de alto nivel: FORTRAN', e: 'IBM lo entregó en 1957.' }, { n: 'Conferencia de Garmisch', e: 'En 1968 se discutió la crisis del software.' }, { n: 'Modelo espiral', e: 'Barry Boehm lo publicó en 1988.' },
+      { n: 'UML como estándar', e: 'Se adoptó en 1997.' }, { n: 'Manifiesto ágil', e: 'Diecisiete personas lo firmaron en 2001.' }, { n: 'Asistentes de IA generativa', e: 'Se popularizaron a partir de 2022.' }] }]) },
+    { nombre: '¿Programar o hacer ingeniería?', insignia: 'Ojo profesional', resumen: 'Clasifica ocho acciones.', guia: 'La ingeniería es sistemática, disciplinada y cuantificable. También piensa en el futuro.', montar: clasificar([{ n: 'Solo programar', d: 'Que funcione hoy' }, { n: 'Hacer ingeniería', d: 'Que dure y se pueda comprobar' }], [
+      { t: '«En mi computadora sí sirve»', g: 0, e: 'Falta evidencia en otros equipos.' }, { t: 'Medir defectos por versión', g: 1, e: 'Es un enfoque cuantificable.' },
+      { t: 'Guardar como final_final2.py', g: 0, e: 'Nadie sabrá qué cambió ni cuándo.' }, { t: 'Acordar reglas para nombrar y revisar código', g: 1, e: 'Es disciplina de equipo.' },
+      { t: 'Copiar código sin saber qué hace', g: 0, e: 'No podrás mantenerlo ni defenderlo.' }, { t: 'Escribir una prueba antes de corregir un error', g: 1, e: 'Evita que el error regrese.' },
+      { t: 'Documentar por qué se eligió una base de datos', g: 1, e: 'Quien llegue después entenderá la decisión.' }, { t: 'Terminar un ejercicio rápido y borrarlo', g: 0, e: 'Está bien: no todo programa necesita ingeniería.' }]) },
+    { nombre: 'Crecer sin caos', insignia: 'Organizador', resumen: 'Organiza tres equipos.', guia: 'Entre n personas hay n × (n − 1) ÷ 2 canales. Observa cómo cambia la comunicación.', montar: decidir([
+      equipo('Tres amigos crean un catálogo escolar', 'Son pocos y se ven a diario. El presupuesto no alcanza para automatizar todavía.', 3, { eq: 'uno', ve: 'git', pr: 'man' }, { eq: 'Con tres personas basta un grupo.', ve: 'Hasta un equipo pequeño necesita historial.', pr: 'Busca algo sencillo que se haga en cada entrega.' }, 'Tres canales se manejan sin estructura extra. El historial es barato y evita perder trabajo.'),
+      equipo('Una tienda en línea con 9 personas publica cada semana', 'Repiten las mismas pruebas y se equivocan por cansancio.', 9, { eq: 'tres', ve: 'git', pr: 'aut' }, { eq: 'Con 36 canales, todos interrumpen a todos.', ve: 'Hay que saber quién cambió qué.', pr: 'Lo repetitivo lo hace mejor la computadora.' }, 'Bajan de 36 a 12 canales y cada cambio se comprueba solo.'),
+      equipo('Un banco une a 30 personas para un nuevo sistema', 'Un error puede afectar dinero real.', 30, { eq: 'tres', ve: 'git', pr: 'aut' }, { eq: 'Calcula 30 × 29 ÷ 2.', ve: 'Una auditoría pedirá el historial.', pr: 'Esperar al final es peligroso.' }, 'De 435 canales pasan a 138. Aún son muchos: después convendrá dividir más.')], { valor: 15 }) },
+    { nombre: 'Reto final', insignia: 'Historiador digital', resumen: 'Ocho preguntas del tema.', guia: 'Relaciona cada época con su problema.', montar: cuestionario([
+      { q: '¿Qué significa que un enfoque sea cuantificable?', o: ['Que se mide', 'Que es barato', 'Que no cambia', 'Que lo hace una sola persona'], e: 'Sin números no se sabe si algo mejora.' },
+      { q: '¿Qué fue la crisis del software?', o: ['Proyectos tardíos, caros y con fallas', 'La falta de teclados', 'El cierre de Internet', 'Una marca de computadoras'], e: 'Los proyectos superaban la capacidad de administrarlos.' },
+      { q: '¿Qué instrucción criticó Dijkstra en 1968?', o: ['go to', 'print', 'if', 'while'], e: 'Su uso libre volvía incomprensibles los programas.' },
+      { q: '¿Con qué tres estructuras se construye un programa estructurado?', o: ['Secuencia, decisión y repetición', 'Entrada, red y pantalla', 'Clase, objeto y herencia', 'Texto, color y sonido'], e: 'Bastan esas tres.' },
+      { q: '¿Cuántos canales hay entre 8 personas?', o: ['28', '16', '56', '8'], e: '8 × 7 ÷ 2 = 28.' },
+      { q: '¿Qué valora el manifiesto ágil?', o: ['Responder ante el cambio más que seguir un plan', 'No planear nunca', 'Eliminar toda la documentación', 'Trabajar sin clientes'], e: 'Reconoce valor en los planes, pero prioriza la respuesta.' },
+      { q: '¿Qué une DevOps?', o: ['Desarrollo y operación', 'Diseño y ventas', 'Hardware y mercadotecnia', 'Docentes y alumnos'], e: 'Busca entregar con frecuencia y seguridad.' },
+      { caso: 'Un asistente de IA genera una función que parece correcta.', q: '¿Qué corresponde hacer?', o: ['Entenderla, probarla y revisarla', 'Publicarla de inmediato', 'Borrar las pruebas', 'Pedir disculpas al cliente'], e: 'Escribir es más rápido. Comprobar sigue siendo tu responsabilidad.' }]) }]
+});

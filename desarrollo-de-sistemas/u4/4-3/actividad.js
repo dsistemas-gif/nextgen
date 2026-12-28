@@ -1,0 +1,32 @@
+const { iniciar, cuestionario, clasificar, calcular, decidir, tabla } = INSUCO;
+const mod = [['cas', 'Cascada'], ['esp', 'Espiral'], ['agi', 'Incremental y ágil'], ['up', 'Proceso unificado'], ['psp', 'PSP']];
+const elige = (t, nota, s, m, e) => ({ t, nota, e, sol: { m: s }, m: { m }, grupos: [{ id: 'm', n: 'Modelo', fila: 1, ops: mod }] });
+iniciar({
+  id: '4.3', unidad: 'Unidad IV. Modelos de procesos de software', tema: 'Proceso unificado y PSP', titulo: 'Bitácora de desarrollo',
+  intro: 'Ubica el trabajo en sus fases, descubre cuánto te equivocas al estimar y recomienda un modelo para cinco proyectos.',
+  logro: 'Ya puedes estimar con datos y justificar un modelo de proceso.',
+  niveles: [
+    { nombre: 'Cuatro fases', insignia: 'Guía de fases', resumen: 'Ubica ocho actividades.', guia: 'Inicio: ¿vale la pena? Elaboración: ¿qué arquitectura? Construcción: ¿está completo? Transición: ¿lo usan?', montar: clasificar([{ n: 'Inicio', d: '¿Vale la pena?' }, { n: 'Elaboración', d: '¿Qué arquitectura?' }, { n: 'Construcción', d: '¿Está completo?' }, { n: 'Transición', d: '¿Lo usan sin ayuda?' }], [
+      { t: 'Acordar los objetivos y el alcance del proyecto', g: 0, e: 'Se decide si conviene seguir.' }, { t: 'Construir una arquitectura ejecutable y probarla', g: 1, e: 'Se resuelve lo más riesgoso.' }, { t: 'Programar la mayoría de los casos de uso', g: 2, e: 'El producto se completa por iteraciones.' }, { t: 'Capacitar y corregir con comentarios de los primeros usuarios', g: 3, e: 'El producto llega a su público.' },
+      { t: 'Estimar de forma general el costo y el beneficio', g: 0, e: 'Es parte del caso de negocio.' }, { t: 'Detallar los casos de uso que definen la estructura', g: 1, e: 'La arquitectura se apoya en los más importantes.' }, { t: 'Alcanzar la capacidad operativa inicial', g: 2, e: 'Es el hito de esta fase.' }, { t: 'Migrar los datos del sistema anterior', g: 3, e: 'Se prepara el uso real.' }]) },
+    { nombre: 'Tu factor personal', insignia: 'Estimador', resumen: 'Cuatro cálculos con un registro.', guia: 'Factor = tiempo real ÷ tiempo estimado. Escribe solo el número.', montar: calcular([
+      { t: 'Calcula tu factor', vista: tabla([['Programa 1', '40 min estimados, 60 reales'], ['Programa 2', '60 min estimados, 80 reales']]), pide: 'Factor de estimación', r: 1.4, pista: 'Suma los reales, suma los estimados y divide.', e: '140 ÷ 100 = 1.4. Tardas 40% más de lo que crees.' },
+      { t: 'Úsalo en la próxima tarea', vista: tabla([['Tu primera estimación', '50 min'], ['Tu factor', '1.4']]), pide: 'Minutos que debes prometer', r: 70, pista: 'Multiplica.', e: '50 × 1.4 = 70 minutos.' },
+      { t: 'Productividad', vista: tabla([['Líneas escritas', '105'], ['Tiempo', '140 min']]), pide: 'Líneas por hora', r: 45, pista: 'Divide entre 140 y multiplica por 60.', e: '105 ÷ 140 × 60 = 45. Úsala para estimar, no para competir.' },
+      { t: 'Tu defecto más frecuente', vista: tabla([['Defectos totales', '25'], ['Límites mal escritos', '10']]), pide: 'Porcentaje', r: 40, pista: '10 ÷ 25 × 100.', e: '40%. Revisar los límites evitaría casi la mitad.' }]) },
+    { nombre: 'Consultor de modelos', insignia: 'Consultor', resumen: 'Elige el modelo para cinco proyectos.', guia: 'Fíjate en el riesgo, los cambios, el tamaño y a quién se quiere mejorar.', montar: decidir([
+      elige('Software de un elevador para un hospital en obra', 'La norma y el contrato fijan los requerimientos. Cada etapa se audita.', 'cas', 'Todo está definido y requiere aprobaciones.', 'Requerimientos estables y etapas firmadas: cascada, de preferencia con pruebas en V.'),
+      elige('Aplicación nueva para vender ropa usada', 'Nadie sabe qué función gustará. Se quiere lanzar en un mes.', 'agi', 'Hay que aprender pronto de la gente.', 'Se entrega algo pequeño y se ajusta con comentarios.'),
+      elige('Dron para llevar medicinas entre montañas', 'Costoso, con tecnología que el equipo nunca ha usado. Puede cancelarse.', 'esp', 'Lo que manda aquí es el riesgo.', 'Cada vuelta resuelve la mayor incertidumbre antes de invertir más.'),
+      elige('Sistema de una universidad con seis equipos', 'Muchos casos de uso, arquitectura compartida y dos años de trabajo.', 'up', 'Se necesita una arquitectura común y fases con hitos.', 'El proceso unificado coordina equipos alrededor de casos de uso y arquitectura.'),
+      elige('Una programadora siempre promete menos tiempo del que tarda', 'Quiere mejorar su propio trabajo.', 'psp', 'No es un problema de equipo, sino personal.', 'El PSP registra tiempo y defectos para aprender de los datos propios.')], { valor: 8 }) },
+    { nombre: 'Reto final', insignia: 'Maestro del proceso', resumen: 'Ocho preguntas del tema.', guia: 'Lee con calma y elige la mejor respuesta.', montar: cuestionario([
+      { q: '¿Qué dirige el proceso unificado?', o: ['Los casos de uso', 'El precio de las licencias', 'La cantidad de juntas', 'El azar'], e: 'También se centra en la arquitectura y es iterativo.' },
+      { q: '¿Cuál es el orden de las fases?', o: ['Inicio, elaboración, construcción, transición', 'Construcción, inicio, transición, elaboración', 'Elaboración, transición, inicio, construcción', 'Transición, inicio, construcción, elaboración'], e: 'Cada una termina con un hito.' },
+      { q: '¿Dónde ocurren las disciplinas?', o: ['En todas las fases, con distinta intensidad', 'Solo en construcción', 'Una por fase', 'Fuera del proyecto'], e: 'Por ejemplo, siempre se prueba algo.' },
+      { q: '¿Quién creó el PSP?', o: ['Watts Humphrey', 'Barry Boehm', 'Winston Royce', 'Grady Booch'], e: 'Buscaba que cada persona mejorara con sus datos.' },
+      { q: '¿Qué agrega el nivel PSP 2?', o: ['Revisiones de diseño y de código', 'Registro de tiempo', 'Un jefe nuevo', 'Un contrato'], e: 'El registro básico empieza en el nivel 0.' },
+      { caso: 'Estimaste 80 minutos y tardaste 100.', q: '¿Cuál es tu factor?', o: ['1.25', '0.8', '20', '1.8'], e: '100 ÷ 80 = 1.25.' },
+      { q: '¿Qué encontró el estudio con 58 estudiantes citado en el libro?', o: ['Menos defectos, pero no mejores estimaciones', 'Mejores estimaciones y más defectos', 'Ningún cambio', 'Que el PSP triplica el sueldo'], e: 'Un método se juzga con toda la evidencia.' },
+      { q: '¿Por qué no usar los registros del PSP para castigar?', o: ['La gente dejaría de registrar con honestidad', 'Porque ocupan mucho espacio', 'Porque siempre son falsos', 'Porque son públicos'], e: 'Sin datos sinceros no hay mejora.' }]) }]
+});
