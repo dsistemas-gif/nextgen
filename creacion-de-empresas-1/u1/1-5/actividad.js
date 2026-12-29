@@ -1,0 +1,20 @@
+(() => {
+const { decidir, actividad, clasificar, cuestionario } = DIN;
+actividad({ id: '1.5', unidad: 'Unidad I. Sensibilización y motivación', tema: 'El emprendedor y el empresario se hacen', titulo: 'Entrena tu perfil',
+  intro: 'Crear y dirigir piden habilidades distintas. Reconócelas y decide qué haría una buena empresaria en tres momentos difíciles.',
+  logro: 'Distingues emprender de dirigir y sabes qué competencias entrenar.',
+  niveles: [
+  ['Dos sombreros', 'Cambio de sombrero', 'Clasifica ocho tareas.', '¿Es una tarea de emprender o de dirigir?', clasificar(['Emprender|Crear algo nuevo', 'Dirigir|Sostener y ordenar'], [
+    ['Probar tres versiones de un producto', 0, 'Busca saber si funciona.'], ['Escribir el procedimiento de apertura', 1, 'Permite repetir el resultado.'], ['Entrevistar a posibles clientes', 0, 'Explora una necesidad.'], ['Revisar la nómina quincenal', 1, 'Es operación constante.'], ['Convencer al primer proveedor', 0, 'Reúne recursos para empezar.'], ['Comparar ventas con la meta del mes', 1, 'Es control.'], ['Capacitar a quien cubrirá tu puesto', 1, 'Prepara la delegación.'], ['Imaginar un servicio que no existe', 0, 'Es creación.']])],
+  ['Momentos difíciles', 'Temple', 'Decide en tres situaciones.', 'Elige qué hacer y cómo hacerlo.', decidir([
+    ['Muebles Encino: todo pasa por el fundador', 'Hay doce pedidos atrasados y dos empleados esperando instrucciones.', [['¿Qué hace?', [['Delegar las cotizaciones', 'Libera tiempo y el equipo avanza.'], ['Trabajar de noche', 'Alivia una semana y agota a la persona.'], ['Rechazar pedidos', 'Pierde ingresos y no aprende.']], 0], ['¿Cómo delega?', [['Con una lista de precios y revisión semanal', 'Hay autoridad, recursos y seguimiento.'], ['Diciendo: tú sabrás', 'Los errores aparecerán con los clientes.'], ['Revisando cada mensaje', 'Sigue siendo el cuello de botella.']], 0]], 'Delegar es dar autoridad, recursos y seguimiento.'],
+    ['La campaña fracasó', 'Se gastaron 3 000 pesos y llegaron dos clientes.', [['¿Qué hace primero?', [['Buscar un culpable', 'Nadie volverá a proponer.'], ['Comparar lo esperado con lo ocurrido', 'Aparece la causa.'], ['Repetirla igual', 'Es probable el mismo resultado.']], 1], ['¿Qué registra?', [['Qué hará distinto', 'El error se vuelve aprendizaje.'], ['Nada, para olvidarlo', 'El error puede repetirse.']], 0]], 'El error enseña cuando se revisa.'],
+    ['Renata no entiende sus finanzas', 'Producto 5, ventas 3 y finanzas 1 en su autoevaluación.', [['¿Qué competencia entrena?', [['Producto', 'Mejora lo que ya domina.'], ['Finanzas', 'Atiende la más baja, que afecta decisiones diarias.']], 1], ['¿Cómo?', [['Registrar gastos cada noche un mes', 'Practica con datos reales.'], ['Leer un libro algún día', 'No hay fecha ni práctica.'], ['Dejarlo todo al contador', 'Cumplirá con impuestos, pero no entenderá su negocio.']], 0]], 'Una competencia se entrena con práctica y con una medida.']])],
+  ['Reto final', 'Perfil completo', 'Seis preguntas del subtema.', 'Distingue crear de sostener.', cuestionario([
+    ['¿Qué reúne una competencia?', 'Conocimiento, habilidad y actitud', 'Título y edad', 'Dinero y suerte', 'Fama y contactos', 'Las tres se ven en la acción.'],
+    ['¿Cuál es la pregunta central al dirigir?', '¿Funciona todos los días?', '¿Es original?', '¿Es barato?', '¿Le gusta a mi familia?', 'Dirigir busca constancia.'],
+    ['¿Qué incluye delegar bien?', 'Autoridad, recursos y seguimiento', 'Olvidar la tarea', 'Hacerla otra vez', 'Quitar la responsabilidad a todos', 'Sin alguno de los tres, falla.'],
+    ['Un cocinero excelente quiebra su restaurante. ¿Qué le faltó?', 'Habilidades para dirigir', 'Sazón', 'Más platillos', 'Un horno mejor', 'Dominar el producto no basta.'],
+    ['¿Qué es la resiliencia?', 'Recuperarse y adaptarse', 'No equivocarse', 'Trabajar sin descanso', 'Tener capital', 'Incluye cambiar, no solo resistir.'],
+    ['¿Qué aporta más una mentoría?', 'Preguntas que no te habías hecho', 'Dinero', 'Clientes garantizados', 'Permisos', 'Ayuda a pensar mejor.']])]] });
+})();

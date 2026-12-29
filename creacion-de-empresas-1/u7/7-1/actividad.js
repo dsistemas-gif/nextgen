@@ -1,0 +1,19 @@
+(() => {
+const { actividad, clasificar, cuestionario, ordenar } = DIN;
+actividad({ id: '7.1', unidad: 'Unidad VII. Formalización y trámites de empresa', tema: 'Trámites legales para la creación de empresas', titulo: 'La ruta de trámites',
+  intro: 'Los trámites dependen unos de otros. Traza la ruta correcta y evita vueltas inútiles.',
+  logro: 'Ordenas la creación de una sociedad y sabes qué autoridad atiende cada trámite.',
+  niveles: [
+  ['La ruta correcta', 'Sin vueltas', 'Ordena dos rutas de trámites.', 'Pregunta qué documento necesita cada paso.', ordenar([
+    ['Crear una sociedad tradicional', 'Las socias ya acordaron sus aportaciones por escrito', 'La empresa puede contratar y facturar', 'Sin nombre no hay acta, y sin acta no hay RFC.', [['Autorizar la denominación en la Secretaría de Economía', 'Reserva un nombre no usado.'], ['Firmar el acta ante notario o corredor público', 'La sociedad nace con sus reglas.'], ['Inscribir a la empresa en el RFC y obtener su e.firma', 'El SAT pide el acta.'], ['Abrir la cuenta bancaria de la empresa', 'El banco pide acta y RFC.'], ['Obtener el registro patronal en el IMSS', 'Permite inscribir a la primera persona contratada.']]],
+    ['Abrir una cafetería', 'La empresa ya tiene RFC', 'Día de la inauguración', 'El uso de suelo se confirma antes de rentar.', [['Consultar si el uso de suelo permite el giro', 'Si no lo permite, el local no sirve.'], ['Firmar la renta', 'Ahora es seguro comprometerse.'], ['Adecuar el local con salidas y extintores', 'Protección civil lo revisará.'], ['Tramitar protección civil y licencia de funcionamiento', 'Autorizan operar.'], ['Presentar el aviso de funcionamiento sanitario', 'Es necesario por vender alimentos.']]]])],
+  ['¿Con quién voy?', 'Ventanilla correcta', 'Clasifica diez trámites.', 'Elige la autoridad que lo atiende.', clasificar(['SAT|Impuestos', 'IMSS|Seguridad social', 'IMPI|Marcas y patentes', 'Municipio|Local y giro', 'Secretaría de Economía|Nombre de la sociedad'], [
+    ['Inscripción al RFC', 0, 'Es el registro fiscal.'], ['Registro de una marca', 2, 'Da el uso exclusivo del signo.'], ['Uso de suelo', 3, 'Depende del lugar.'], ['Registro patronal', 1, 'Se necesita para contratar.'], ['Denominación social', 4, 'Autoriza el nombre de la sociedad.'], ['Licencia de funcionamiento', 3, 'Permite operar el giro.'], ['Renovar la e.firma', 0, 'La emite el SAT.'], ['Alta de una persona trabajadora', 1, 'Se hace dentro de los cinco días hábiles.'], ['Permiso de anuncio exterior', 3, 'Lo regula la autoridad local.'], ['Constitución de una S.A.S. en línea', 4, 'Se realiza en el portal de Economía.']])],
+  ['Reto final', 'Trámite resuelto', 'Seis preguntas del subtema.', 'Distingue nombres, marcas y personas.', cuestionario([
+    ['¿Qué documento crea la sociedad y fija sus reglas?', 'El acta constitutiva', 'La factura', 'El RFC', 'El recibo de luz', 'Contiene socios, capital y administración.'],
+    ['¿Qué separa a la persona moral de sus socios?', 'Nombre, patrimonio y obligaciones propias', 'Nada', 'El local', 'La publicidad', 'Es una entidad distinta.'],
+    ['Tener autorizada la denominación protege la marca:', 'No, la marca se registra en el IMPI', 'Sí, siempre', 'Sí, por un año', 'Solo en el municipio', 'Son dos derechos distintos.'],
+    ['¿Qué trámite puede correr por un camino aparte?', 'El registro de marca', 'El RFC antes del acta', 'La cuenta antes del RFC', 'El acta antes del nombre', 'No depende de la constitución.'],
+    ['Una persona física responde de sus deudas:', 'Con todo su patrimonio', 'Solo con su aportación', 'Con nada', 'Con el de sus clientes', 'Por eso muchas personas crean una sociedad.'],
+    ['¿Qué conviene escribir antes de asociarse?', 'Aportaciones, decisiones y salida', 'Solo el logotipo', 'La lista de clientes', 'El menú', 'Evita conflictos cuando alguien se va.']])]] });
+})();

@@ -1,0 +1,24 @@
+(() => {
+const { actividad, cuestionario, simular, barra } = DIN;
+actividad({ id: '9.2', unidad: 'Unidad IX. Estudio económico-financiero', tema: 'Estudio de viabilidad económica', titulo: '¿Se sostiene?',
+  intro: 'El precio de la máquina es solo una parte. Suma toda la inversión y prueba si el proyecto aguanta un mal año.',
+  logro: 'Integras inversión fija, diferida y capital de trabajo, y pruebas la resistencia.',
+  niveles: [
+  ['¿Cuánto hace falta?', 'Inversión completa', 'Integra la inversión de tres proyectos.', 'Elige todo lo que es inversión inicial y deja fuera lo que no lo es. Después revisa el total.', simular([
+    ['Lavado Express', { a: ['Lavadoras', 150, 1], b: ['Instalación de agua', 30, 1], c: ['Licencia y trámites', 8, 1], d: ['Efectivo para cuatro meses', 90, 1], e: ['Ventas del primer mes', 40, 0], f: ['Utilidad esperada', 25, 0] }], ['Estudio de yoga', { a: ['Espejos y piso', 60, 1], b: ['Tapetes', 15, 1], c: ['Registro de marca', 5, 1], d: ['Efectivo para operar', 45, 1], e: ['Sueldos del segundo año', 180, 0], f: ['Coche personal', 120, 0] }], ['Tienda en línea', { a: ['Computadora', 18, 1], b: ['Inventario inicial', 40, 1], c: ['Diseño de la tienda', 12, 1], d: ['Efectivo para envíos', 10, 1], e: ['Impuestos futuros', 30, 0], f: ['Descuentos de diciembre', 9, 0] }]].map(([t, op]) => {
+      const K = Object.keys(op), T = K.reduce((x, k) => x + op[k][1] * op[k][2], 0);
+      return { t, nota: 'Cifras en miles de pesos.', e: `${K.filter(k => op[k][2]).map(k => op[k][0]).join(', ')}: ${T} 000 pesos.`, sol: { i: K.filter(k => op[k][2]) }, g: [['i', 'Conceptos de inversión inicial', K.map(k => [k, op[k][0], op[k][1] + ' 000']), true]],
+        ver: s => { const g = s.i.reduce((x, k) => x + op[k][1], 0), mal = s.i.filter(k => !op[k][2]).length, f = K.filter(k => op[k][2] && !s.i.includes(k)).length; return { html: barra('Tu total', g, Math.max(T * 1.6, g), g + ' 000', mal > 0), filas: [['No son inversión inicial', mal ? String(mal) : 'Ninguno', !mal, 'Uno de los conceptos ocurre después o no es del negocio.'], ['Faltan', f ? String(f) : 'Ninguno', !f, 'Falta algo. Recuerda equipo, gastos previos y dinero para operar.']] }; } }; }))],
+  ['Prueba de resistencia', 'Proyecto resistente', 'Baja 20% las ventas de tres proyectos.', 'Calcula la utilidad normal, la utilidad con 20% menos unidades y emite el dictamen.', simular([['Vivero Raíz', 1000, 50, 30000], ['Rentas de audio', 60, 800, 42000], ['Comida corrida', 2500, 30, 54000]].map(([t, q, c, f]) => {
+    const u = q * c - f, w = q * .8 * c - f, $ = x => (x < 0 ? '−' : '') + Math.abs(x).toLocaleString('es-MX').replace(/,/g, ' ');
+    return { t, nota: `${$(q)} unidades al mes, contribución de ${c} pesos cada una y fijos de ${$(f)}.`, e: `Normal: ${$(q)} × ${c} − ${$(f)} = ${$(u)}. Con 20% menos: ${$(q * .8)} × ${c} − ${$(f)} = ${$(w)}. ${w > 0 ? 'Resiste.' : 'No resiste sin ajustes.'}`, sol: { u: String(u), w: String(w), d: w > 0 ? 'si' : 'no' },
+      g: [['u', 'Utilidad normal', [u, q * c, u + 7000].map(x => [String(x), $(x), ''])], ['w', 'Con 20% menos ventas', [w, u * .8, w + q * c * .1].map(x => [String(x), $(x), ''])], ['d', 'Dictamen', [['si', 'Resiste la caída', 'Sigue con utilidad'], ['no', 'Necesita ajustes', 'Entra en pérdida']]]],
+      ver: s => { const M = Math.max(Math.abs(+s.u), Math.abs(+s.w)); return { html: barra('Normal', Math.abs(+s.u), M, $(+s.u), +s.u < 0) + barra('Caída', Math.abs(+s.w), M, $(+s.w), +s.w < 0), filas: [['Normal', $(+s.u), +s.u === u, 'Multiplica unidades por contribución y resta los fijos.'], ['Caída', $(+s.w), +s.w === w, 'Bajan las unidades, pero los fijos siguen iguales. La utilidad cae más de 20%.'], ['Dictamen', s.d === 'si' ? 'Resiste' : 'Necesita ajustes', s.d === (w > 0 ? 'si' : 'no'), 'Mira el signo del resultado con la caída.']] }; } }; }))],
+  ['Reto final', 'Dictamen sólido', 'Seis preguntas del subtema.', 'Piensa en lo que suele olvidarse.', cuestionario([
+    ['El horno y la adecuación del local son inversión:', 'Fija', 'Diferida', 'De trabajo', 'Variable', 'Son bienes que se usan por varios años.'],
+    ['El dinero para operar hasta que las ventas alcancen es:', 'Capital de trabajo', 'Inversión diferida', 'Utilidad', 'Depreciación', 'Es la parte que más se olvida.'],
+    ['Utilidad de operación 80 000, impuesto 30% y depreciación 10 000. ¿Flujo?', '66 000', '56 000', '90 000', '46 000', '80 000 − 24 000 + 10 000 = 66 000.'],
+    ['Pierde 30 000 al mes durante cuatro meses. ¿Cuánto debe prever?', '120 000', '30 000', '34 000', '7 500', '4 × 30 000, más un margen de seguridad.'],
+    ['Un dictamen honesto puede decir:', 'Todavía no, falta cumplir una condición', 'Siempre sí', 'Nunca', 'No hace falta calcular', 'Señalar la condición ayuda a corregir.'],
+    ['Si caen las ventas, los costos fijos:', 'Se siguen pagando', 'Bajan igual', 'Desaparecen', 'Se vuelven ingresos', 'Por eso la utilidad cae más rápido que las ventas.']])]] });
+})();

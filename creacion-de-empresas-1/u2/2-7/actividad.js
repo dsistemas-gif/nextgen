@@ -1,0 +1,20 @@
+(() => {
+const { decidir, actividad, clasificar, cuestionario } = DIN;
+actividad({ id: '2.7', unidad: 'Unidad II. Entorno económico y empresarial', tema: 'Etapas de una empresa', titulo: '¿En qué etapa va?',
+  intro: 'Cada etapa tiene sus señales. Reconócelas y aconseja a tres negocios que están en momentos distintos.',
+  logro: 'Diagnosticas la etapa de una empresa y eliges su prioridad.',
+  niveles: [
+  ['Señales', 'Diagnóstico', 'Clasifica nueve señales.', '¿De qué etapa es cada señal?', clasificar(['Gestación|Se prueba la idea', 'Arranque|Primeras ventas', 'Crecimiento|Más clientes y personal', 'Madurez|Ventas estables', 'Declive|Caída constante'], [
+    ['Entrevista a posibles clientes', 0, 'Todavía no hay ventas constantes.'], ['Vende, pero no cubre la renta', 1, 'Busca su equilibrio.'], ['Pedidos atrasados y contrataciones', 2, 'La demanda supera a la organización.'], ['Ventas iguales desde hace tres años', 3, 'La competencia es intensa.'], ['Pierde clientes cada trimestre', 4, 'Debe renovarse o cerrar con orden.'], ['Hace un prototipo de cartón', 0, 'Está validando.'], ['Abre su segunda sucursal', 2, 'Aumenta la estructura.'], ['Su producto ya casi no se usa', 4, 'El mercado cambió.'], ['Busca reducir costos y premiar a clientes fieles', 3, 'Cuida eficiencia y fidelidad.']])],
+  ['La prioridad correcta', 'Buen consejo', 'Aconseja a tres negocios.', 'Elige la etapa y lo que debe hacer ahora.', decidir([
+    ['Pizzas Horno Viejo', 'Un local gana 30 000 al mes. Las recetas se hacen a ojo y quieren tres sucursales.', [['¿Qué hace antes de crecer?', [['Escribir recetas y procesos', 'La calidad puede repetirse en otro local.'], ['Firmar tres rentas', 'Multiplica los errores.']], 0], ['¿Cuántas abre?', [['Una, y mide seis meses', 'Aprende con menos riesgo.'], ['Tres a la vez', 'Triplica costos sin haber probado el sistema.']], 0]], 'Primero se vuelve repetible y después se multiplica.'],
+    ['Videoclub Imagen', 'Las ventas bajan 20% cada año.', [['¿En qué etapa está?', [['Madurez', 'En la madurez las ventas son estables.'], ['Declive', 'La caída es constante.']], 1], ['¿Qué hace?', [['Comprar más películas', 'Invierte en lo que el mercado deja.'], ['Probar proyecciones con cafetería', 'Busca una curva nueva con lo que sabe.'], ['Esperar a que mejore', 'La tendencia continúa.']], 1]], 'La renovación aprovecha lo que la empresa sabe en un mercado nuevo.'],
+    ['Jabones Brisa', 'Tiene dos meses de vida, vende 60 piezas y necesita 150 para cubrir gastos.', [['¿Cuál es su prioridad?', [['Llegar a 150 piezas', 'Deja de perder dinero.'], ['Lanzar diez aromas', 'Gasta antes de sostener el primero.'], ['Buscar un corporativo', 'No es su problema actual.']], 0], ['¿Qué vigila?', [['El efectivo de cada semana', 'Evita quedarse sin dinero a medio camino.'], ['Los premios del sector', 'No pagan la renta.']], 0]], 'En el arranque manda el punto de equilibrio.']])],
+  ['Reto final', 'Línea de vida', 'Seis preguntas del subtema.', 'Piensa qué necesita cada etapa.', cuestionario([
+    ['Entre 2019 y 2023 nacieron 1.7 millones de negocios. ¿Cuántos cerraron, aproximadamente?', '1.4 millones', '100 mil', '3 millones', 'Ninguno', 'Dato del INEGI sobre micro, pequeños y medianos.'],
+    ['¿Qué pregunta corresponde al crecimiento?', '¿Podemos repetirlo?', '¿Alguien lo quiere?', '¿Cerramos?', '¿Cómo se llama?', 'Hacen falta procesos.'],
+    ['¿Qué es la renovación?', 'Cambiar producto, mercado o modelo para volver a crecer', 'Pintar el local', 'Renovar un permiso', 'Cambiar de socio', 'Abre una curva nueva.'],
+    ['¿Todas las empresas pasan por todas las etapas?', 'No, el modelo es una guía', 'Sí, siempre', 'Solo las grandes', 'Solo en México', 'Algunas saltan etapas o se quedan en una.'],
+    ['¿Qué pide un inversionista a un negocio en gestación?', 'Pruebas de demanda', 'Diez años de balances', 'Sucursales', 'Acciones en bolsa', 'Aún no hay historia financiera.'],
+    ['¿Cuándo es sensato cerrar?', 'Cuando seguir solo aumenta la pérdida', 'Nunca', 'Al primer mal día', 'Cuando hay competencia', 'Cerrar con orden libera recursos.']])]] });
+})();
