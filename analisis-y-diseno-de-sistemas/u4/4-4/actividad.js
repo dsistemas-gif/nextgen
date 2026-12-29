@@ -1,0 +1,27 @@
+(() => {
+const { actividad, cuestionario, simular, sql, barra } = DIN;
+actividad({ id: '4.4', unidad: 'Unidad IV. Bases de datos para marketing', tema: 'Análisis de datos de marketing', titulo: 'Analista de campañas',
+  intro: 'Renata tiene dinero para una sola campaña más. Calcula los indicadores con SQL y dile dónde ponerlo.',
+  logro: 'Calculas ventas, ROAS y CAC, y sustentas una decisión.',
+  niveles: [
+    ['Calcula', 'Números claros', 'Escribe cuatro consultas.', 'Agrupa por campaña cuando la pregunta diga cada campaña.', sql([
+      { t: 'Muestra cuántos pedidos hay, la venta total y el ticket promedio', guia: 'Una fila con tres columnas en ese orden. Tabla pedido.', sol: 'SELECT COUNT(*), SUM(total), AVG(total) FROM pedido;', pista: 'COUNT(*), SUM(total) y AVG(total).', e: 'Ocho pedidos, 2 880 pesos y 360 por pedido.' },
+      { t: 'Muestra id_campana y la venta total de cada campaña', guia: 'Incluye la fila de los pedidos sin campaña.', sol: 'SELECT id_campana, SUM(total) FROM pedido GROUP BY id_campana;', pista: 'GROUP BY id_campana forma un grupo por campaña.', e: 'Los nulos forman su propio grupo: 300 pesos llegaron sin campaña.' },
+      { t: 'Muestra nombre y ROAS de las campañas con ventas', guia: 'ROAS es la suma del total entre el presupuesto, con dos decimales. Une campana y pedido.', ini: 'SELECT k.nombre, \nFROM campana k\nJOIN pedido p ON p.id_campana = k.id_campana\nGROUP BY k.id_campana;', sol: 'SELECT k.nombre, ROUND(SUM(p.total) / k.presupuesto, 2)\nFROM campana k\nJOIN pedido p ON p.id_campana = k.id_campana\nGROUP BY k.id_campana, k.nombre, k.presupuesto;', pista: 'ROUND(SUM(p.total) / k.presupuesto, 2)', e: 'Vuelve pronto rinde 9 pesos por peso gastado, con un solo pedido.' },
+      { t: 'Muestra nombre y CAC de las campañas que trajeron contactos', guia: 'CAC es el presupuesto entre el número de contactos que llegaron por ella, con dos decimales. Une campana y contacto.', sol: 'SELECT k.nombre, ROUND(k.presupuesto / COUNT(*), 2)\nFROM campana k\nJOIN contacto c ON c.id_campana = k.id_campana\nGROUP BY k.id_campana, k.nombre, k.presupuesto;', pista: 'Divide k.presupuesto entre COUNT(*) y agrupa por campaña.', e: 'Café de otoño trajo tres contactos a 133.33 cada uno. No todos han comprado.' }])],
+    ['Decide', 'Buen consejo', 'Aconseja en tres casos.', 'Elige la campaña y el argumento. Cuidado con los indicadores que engañan.', (() => {
+      const caso = (t, nota, camp, args, sol, e) => ({ t, nota, e, sol, g: [['c', 'Invertir en', camp.map(x => x.slice(0, 2))], ['a', 'Argumento', args.map(x => x.slice(0, 2))]], ver: s => {
+        const a = args.find(x => x[0] === s.a), mx = Math.max(...camp.map(x => x[2]));
+        return { html: camp.map(x => barra(x[1], x[2], mx, x[3])).join(''), filas: [['Cumple el objetivo', s.c === sol.c ? 'Sí' : 'No', s.c === sol.c, camp.find(x => x[0] === s.c)[4]], ['El argumento se sostiene', a[2] ? 'No' : 'Sí', !a[2], a[2]]] }; } });
+      return simular([
+        caso('Objetivo: conseguir clientes nuevos', 'Las barras muestran clientes nuevos. Las dos campañas costaron 300 pesos.', [['b', 'Buscador', 6, '6 nuevos'], ['v', 'Correo Vuelve pronto', 1, '1 nuevo', 'Ese correo llega a quienes ya son clientes.']], [['r', 'El correo tiene mayor ROAS', 'El ROAS no mide clientes nuevos.'], ['c', 'Su CAC es de 50 pesos por cliente']], { c: 'b', a: 'c' }, '300 ÷ 6 = 50 pesos por cliente nuevo.'),
+        caso('Objetivo: ganar más dinero', 'Las barras muestran ventas. Cada una costó 1 000 pesos. A la venta de Rebaja le queda 10% de margen y a la de Regalo, 40%.', [['r', 'Rebaja', 8000, '8 000 pesos', 'Su margen es 800 y costó 1 000: pierde 200.'], ['g', 'Regalo', 4000, '4 000 pesos']], [['v', 'Vendió más', 'Vender más con pérdida no es ganar más.'], ['m', 'Después de costos deja más ganancia']], { c: 'g', a: 'm' }, 'Regalo deja 4 000 × 0.40 − 1 000 = 600 pesos.'),
+        caso('Objetivo: elegir con prudencia', 'Las barras muestran el ROAS. Video tiene 2 pedidos y Buscador, 180.', [['v', 'Video', 5, '5.0', 'Con dos pedidos, uno más o uno menos cambia todo.'], ['b', 'Buscador', 3.5, '3.5']], [['d', 'Tiene suficientes pedidos para confiar en el dato'], ['m', 'Los videos están de moda', 'La moda no es evidencia.']], { c: 'b', a: 'd' }, 'Se invierte en lo comprobado y se aparta un poco para seguir probando Video.')]); })()],
+    ['Reto final', 'Decisión con datos', 'Seis preguntas del subtema.', 'Un indicador sin contexto engaña.', cuestionario([
+      ['Una campaña costó 400 y vendió 1 200. ¿ROAS?', '3', '0.33', '800', '1 600', '1 200 ÷ 400 = 3.'],
+      ['Gastaste 600 y llegaron 4 clientes nuevos. ¿CAC?', '150', '2 400', '604', '15', '600 ÷ 4 = 150 pesos.'],
+      ['¿Qué significa ETL?', 'Extraer, transformar y cargar', 'Enviar todo listo', 'Evaluar tres lugares', 'Elegir tablas largas', 'Lleva datos de operación al almacén.'],
+      ['¿Por qué separar el análisis de la operación?', 'Para no frenar las ventas con consultas grandes', 'Porque lo pide el diseñador', 'Para repetir trabajo', 'Porque no se puede consultar', 'Además se reúne historia de varias fuentes.'],
+      ['¿Qué condición filtra grupos ya calculados?', 'HAVING', 'WHERE', 'FROM', 'LIMIT', 'WHERE filtra filas antes de agrupar.'],
+      ['Para saber qué campaña vende más, ¿se necesitan los nombres de los clientes?', 'No, basta con datos sin identidad', 'Sí, todos', 'Sí, y su teléfono', 'Solo los apellidos', 'Se usan los datos personales mínimos.']])]] });
+})();

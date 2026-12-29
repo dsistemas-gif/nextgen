@@ -1,0 +1,22 @@
+(() => {
+const { actividad, cuestionario, ordenar, encontrar, lineas } = DIN;
+actividad({ id: '5.2', unidad: 'Unidad V. Desarrollo e implementación', tema: 'Aplicaciones web y móviles', titulo: 'De la pantalla al servidor',
+  intro: 'Sigue un registro desde el dedo hasta la base y encuentra las fallas que dejan entrar a un atacante.',
+  logro: 'Explicas una petición web y detectas fallas de seguridad.',
+  niveles: [
+    ['El viaje', 'Mensajero veloz', 'Ordena dos recorridos.', 'La petición sale del teléfono y la respuesta debe volver.', ordenar([
+      ['Registrar un contacto', 'Tocas Recibir mi cupón', 'Aparece Listo en la pantalla', 'El servidor revisa antes de guardar.', [['El navegador revisa el correo', 'Avisa rápido si falta algo.'], ['Envía POST con los datos', 'POST manda datos nuevos.'], ['El servidor valida otra vez', 'Esta revisión es la que protege.'], ['Ejecuta un INSERT con parámetros', 'Los datos viajan separados de la instrucción.'], ['La base confirma', 'La fila ya existe.'], ['El servidor responde 201', 'Significa creado.']]],
+      ['Encontrar una falla', 'Nadie puede registrarse', 'El registro vuelve a funcionar', 'De lo que se ve hacia la causa.', [['Repetir el error y anotar los pasos', 'Si no se repite, no se puede comprobar.'], ['Ver el código de la respuesta: 500', 'Señala al servidor.'], ['Leer el registro de errores del servidor', 'Ahí está el detalle.'], ['Encontrar el cambio que lo causó', 'Compara con la versión anterior.'], ['Corregir y probar', 'Se comprueba con los mismos pasos.'], ['Agregar una prueba para que no regrese', 'Es una prueba de regresión.']]]])],
+    ['Revisión de código', 'Código seguro', 'Encuentra siete fallas.', 'Toca las líneas peligrosas o incorrectas.', encontrar([
+      { t: 'Servidor que registra una compra', bien: 'Esa línea está bien.', html: lineas(["app.post('/pedidos', async (req, res) => {", "a:  const claveApi = 'sk_9f2a81';", 'b:  const total = req.body.total;', '  const productos = req.body.productos;', "c:  await db.query('SELECT * FROM contacto WHERE correo = \"' + correo + '\"');", 'd:  if (error) return res.status(200).json({ ok: true });', '  res.status(201).json({ pedido: id });']),
+        fallas: { a: { n: 'Clave en el código', e: 'Cualquiera con acceso al repositorio la ve. Usa una variable del servidor.' }, b: { n: 'Confía en el total del navegador', e: 'Alguien puede enviar un peso. Calcúlalo con los precios de la base.' }, c: { n: 'Inyección de SQL', e: 'Une texto del usuario con la instrucción. Usa parámetros.' }, d: { n: 'Dice que todo salió bien', e: 'Un error debe responder con 400 o 500 y un mensaje claro.' } } },
+      { t: 'Decisiones para una campaña de tres semanas', bien: 'Es una buena decisión.', html: lineas(['La campaña se abre con un enlace', 'a:Obligar a instalar una aplicación para ver el cupón', 'Validar en el navegador y también en el servidor', 'b:Quitar la validación del servidor porque la página ya revisa', 'Usar HTTPS en todas las páginas', 'c:Guardar los cambios directamente en producción, sin control de versiones', 'Probar con datos ficticios']),
+        fallas: { a: { n: 'Demasiado esfuerzo', e: 'Casi nadie instala algo para un cupón. Basta la web.' }, b: { n: 'Puerta abierta', e: 'Se puede enviar datos sin usar la página.' }, c: { n: 'Sin regreso', e: 'No sabrás qué cambió ni podrás volver.' } } }])],
+    ['Reto final', 'Conexión completa', 'Seis preguntas del subtema.', 'Piensa de qué lado ocurre cada cosa.', cuestionario([
+      ['¿Qué método envía datos nuevos?', 'POST', 'GET', 'SELECT', 'HTML', 'GET sirve para pedir.'],
+      ['¿Qué indica un código 404?', 'Lo pedido no existe', 'Todo salió bien', 'El servidor falló', 'Falta pagar', 'Los códigos 400 señalan un problema en la petición.'],
+      ['¿Qué evita la inyección de SQL?', 'Usar parámetros', 'Escribir en mayúsculas', 'Un botón más grande', 'Cambiar de navegador', 'Los datos nunca se interpretan como instrucciones.'],
+      ['¿Qué es JSON?', 'Un formato de texto para intercambiar datos', 'Un servidor', 'Un lenguaje de estilos', 'Un virus', 'Usa nombres y valores.'],
+      ['Una aplicación necesita la cámara y mucho rendimiento. ¿Qué tipo conviene?', 'Nativa', 'Web simple', 'Un correo', 'Un PDF', 'Aprovecha todo el teléfono.'],
+      ['¿Dónde se guardan las claves?', 'En variables del servidor', 'En el código de la página', 'En un comentario', 'En el nombre del archivo', 'Lo que llega al navegador es público.']])]] });
+})();

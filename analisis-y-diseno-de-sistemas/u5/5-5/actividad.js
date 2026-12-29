@@ -1,0 +1,24 @@
+(() => {
+const { actividad, cuestionario, ordenar, simular } = DIN;
+actividad({ id: '5.5', unidad: 'Unidad V. Desarrollo e implementación', tema: 'Implementación y mantenimiento', titulo: 'Día de lanzamiento',
+  intro: 'Todo está listo, menos los nervios. Elige la estrategia, sigue la lista y reacciona cuando algo falle.',
+  logro: 'Planeas un lanzamiento con regreso y ordenas el mantenimiento.',
+  niveles: [
+    ['Lista de despegue', 'Cuenta regresiva', 'Ordena dos secuencias.', 'Lo que permite regresar va antes de lo que cambia.', ordenar([
+      ['El lanzamiento de Lumbre Conecta', 'Pruebas de aceptación firmadas', 'El equipo respira', 'Primero la red de seguridad.', [['Respaldar y restaurar una copia', 'Se comprueba que el regreso funciona.'], ['Desplegar la versión nueva', 'Ahora sí se puede cambiar.'], ['Migrar los contactos', 'Se trasladan los datos.'], ['Contar los registros antes y después', 'Confirma que nada se perdió.'], ['Hacer una compra de prueba completa', 'Recorre todo el sistema.'], ['Vigilar errores y pagos', 'Los primeros minutos dicen mucho.']]],
+      ['Una falla en plena campaña', 'Nadie puede pagar', 'La falla no vuelve a ocurrir', 'Primero se recupera la venta y luego se investiga.', [['Confirmar la falla y avisar al equipo', 'Una persona coordina.'], ['Regresar a la versión anterior', 'La venta continúa.'], ['Comprobar que ya se puede pagar', 'No se da por hecho.'], ['Investigar la causa con calma', 'Ya no hay clientes esperando.'], ['Corregir y probar fuera de producción', 'Incluye una prueba nueva.'], ['Lanzar de nuevo y anotar lo aprendido', 'La bitácora evita repetirlo.']]]])],
+    ['Estrategia de cambio', 'Piloto al mando', 'Decide en tres casos.', 'Elige estrategia, fecha y señal de regreso.', (() => {
+      const g = [['e', 'Estrategia', [['dir', 'Directa', 'Todos el mismo día'], ['par', 'Paralela', 'Los dos sistemas a la vez'], ['pil', 'Piloto', 'Primero un grupo']]], ['f', 'Fecha', [['pico', 'La víspera de la gran venta'], ['calma', 'Un martes de temporada tranquila']]], ['r', 'Señal de regreso', [['num', 'Si fallan más de 2 de cada 100 pagos u operaciones'], ['ojo', 'Si sentimos que va mal'], ['no', 'No se necesita']]]];
+      const caso = (t, nota, est, malas, e) => ({ t, nota, e, g, sol: { e: est, f: 'calma', r: 'num' }, ver: s => ({ filas: [['La estrategia se ajusta', malas[s.e] ? 'No' : 'Sí', !malas[s.e], malas[s.e]], ['Fecha con margen', s.f === 'calma' ? 'Sí' : 'No', s.f === 'calma', 'Si algo falla, ocurrirá en el peor momento.'], ['Regreso claro', s.r === 'num' ? 'Sí' : 'No', s.r === 'num', s.r === 'no' ? 'Todo lanzamiento puede fallar.' : 'Cada quien siente algo distinto. Hace falta un número.']] }) });
+      return simular([
+        caso('Café Lumbre, tres sucursales', 'Quieren aprender con pocos clientes y no pueden pagar trabajo doble.', 'pil', { dir: 'Una falla alcanzaría a las tres sucursales.', par: 'Todo el personal tendría que capturar dos veces.' }, 'La sucursal Centro prueba dos semanas y las demás se benefician.'),
+        caso('Nómina de 800 personas', 'Un error en el pago es muy grave. Hay personal para trabajar doble durante dos quincenas.', 'par', { dir: 'Un solo error afectaría a 800 personas.', pil: 'Sirve, pero aquí pueden comparar todos los resultados antes de confiar.' }, 'Se comparan los dos cálculos hasta que coincidan.'),
+        caso('Nuevo diseño de un blog personal', 'Un solo autor, sin ventas ni datos de visitantes. Volver al diseño anterior toma un minuto.', 'dir', { par: 'Mantener dos blogs es trabajo sin beneficio.', pil: 'No hay grupos de usuarios que separar.' }, 'Con poco riesgo y regreso inmediato, lo sencillo basta.')]); })()],
+    ['Reto final', 'Sistema en marcha', 'Seis preguntas del subtema.', 'El mantenimiento empieza el primer día.', cuestionario([
+      ['Falla la versión nueva a mitad de una campaña. ¿Qué haces primero?', 'Regresar a la versión anterior', 'Investigar durante horas', 'Buscar un culpable', 'Esperar', 'Se recupera el servicio y luego se analiza.'],
+      ['¿Qué reporte se atiende de inmediato?', 'Se ven datos de otros clientes', 'Un texto largo', 'Un ícono pequeño', 'Un filtro que olvida la fecha', 'Expone datos personales.'],
+      ['El sistema no tiene errores y nadie lo usa. ¿Qué es?', 'Una falla que hay que entender', 'Un éxito', 'Un ahorro', 'Un respaldo', 'El uso también se vigila.'],
+      ['¿Qué ayuda más a quien se resiste al cambio?', 'Practicar con sus propios casos', 'Un manual de 200 páginas', 'Una amenaza', 'Ignorar su opinión', 'Reduce la inseguridad de empezar de nuevo.'],
+      ['¿Qué estrategia libera función por función?', 'Por fases', 'Directa', 'Paralela', 'Ninguna', 'Limita el tamaño de cada cambio.'],
+      ['Migraste 1 240 contactos y ahora hay 1 236. ¿Qué haces?', 'Detenerme y encontrar los cuatro que faltan', 'Continuar, son pocos', 'Borrar la base', 'Inventar cuatro', 'La migración termina cuando los conteos coinciden.']])]] });
+})();
