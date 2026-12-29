@@ -1,0 +1,23 @@
+/* Dibujo 3.3. Fábrica de patrones */
+const { nivel, quiz, modelo, calcular } = INSUCO;
+const logro = 'Ya puedes calcular y crear cualquier patrón sin contar de más.';
+const lin = v => PZ.placa({ w: 120, d: 70, t: 6, h: Array.from({ length: v.n * v.m }, (_, i) => V3.circ(4, -45 + (i % v.n) * v.s, -22 + (i / v.n | 0) * v.q, 20)).filter(h => h.every(p => Math.abs(p[0]) < 59 && Math.abs(p[1]) < 34)) });
+const cir = v => PZ.brida({ n: v.n, ang: v.a, paso: 58 });
+const ult = v => -45 + (v.n - 1) * v.s;
+const niveles = [
+  nivel('Fabrica el patrón', 'Repetidor', 'Controla matrices lineales y circulares.', 'El primer barreno es la operación original. Tú decides cuántos y a qué distancia.', modelo([
+    { t: 'Cinco columnas que abarquen exactamente 88 mm entre extremos', guia: 'El primer barreno está a 15 mm del borde izquierdo.', ctrl: [{ k: 'n', n: 'Instancias', min: 2, max: 8, paso: 1 }, { k: 's', n: 'Separación', min: 8, max: 30, paso: 1, u: 'mm' }], ini: { n: 3, s: 10, m: 1, q: 20 }, sol: { n: 5, s: 22 }, forma: lin, ver: { vista: [-25, 50] }, datos: v => [['Espacios', v.n - 1], ['Entre extremos', (v.n - 1) * v.s + ' mm', (v.n - 1) * v.s === 88]], ok: v => v.n !== 5 ? 'Se piden cinco instancias.' : v.s === 22 || 'Divide 88 entre el número de espacios, no entre el de barrenos.', e: 'Cinco barrenos tienen cuatro espacios: 88 ÷ 4 = 22.' },
+    { t: 'Una cuadrícula de 15 barrenos', guia: 'Ya tienes 5 columnas. Agrega la segunda dirección con 20 mm.', ctrl: [{ k: 'm', n: 'Filas', min: 1, max: 4, paso: 1 }, { k: 'q', n: 'Separación de filas', min: 8, max: 25, paso: 1, u: 'mm' }], ini: { n: 5, s: 22, m: 1, q: 10 }, sol: { m: 3, q: 20 }, forma: lin, ver: { vista: [-25, 50] }, datos: v => [['Total', v.n * v.m]], ok: v => v.n * v.m !== 15 ? 'Todavía no son 15.' : v.q === 20 || 'La separación entre filas es de 20 mm.', e: '5 × 3 = 15 barrenos con una sola operación original.' },
+    { t: 'Ocho barrenos equidistantes en la brida', guia: 'Usa la vuelta completa.', ctrl: [{ k: 'n', n: 'Instancias', min: 2, max: 12, paso: 1 }, { k: 'a', n: 'Ángulo total', min: 90, max: 360, paso: 30, u: '°' }], ini: { n: 4, a: 180 }, sol: { n: 8, a: 360 }, forma: cir, ver: { vista: [-30, 50] }, datos: v => [['Ángulo entre barrenos', (v.a / (v.a === 360 ? v.n : v.n - 1)).toFixed(1) + '°']], ok: v => v.a !== 360 ? 'La corona no da la vuelta completa.' : v.n === 8 || 'Se piden ocho.', e: '360 ÷ 8 = 45°. En el círculo completo hay tantos espacios como barrenos.' }])),
+  nivel('Cuentas de distribución', 'Distribuidor', 'Resuelve cuatro cálculos.', 'En línea hay n − 1 espacios. En la vuelta completa, n.', calcular([
+    { t: 'Nueve ranuras con 72 mm entre la primera y la última', vista: '<p class="total">72 ÷ (9 − 1)</p>', pide: 'Separación en mm', r: 9, pista: 'Hay ocho espacios.', e: '72 ÷ 8 = 9 mm.' },
+    { t: 'Doce barrenos en 360°', vista: '<p class="total">360° ÷ 12</p>', pide: 'Ángulo en grados', r: 30, pista: 'En el círculo completo hay 12 espacios.', e: '30°.' },
+    { t: 'Cinco barrenos en un arco de 120°, con uno en cada extremo', vista: '<p class="total">120° en 5 barrenos</p>', pide: 'Ángulo en grados', r: 30, pista: 'El arco no se cierra: usa n − 1.', e: '120 ÷ 4 = 30°.' },
+    { t: 'Ranuras de 3 mm separadas 7.5 mm entre centros', vista: '<p class="total">7.5 − 3</p>', pide: 'Material entre ranuras en mm', r: 4.5, pista: 'Resta el ancho de una ranura.', e: 'Quedan 4.5 mm de pared.' }])),
+  nivel('Reto final', 'Señor de los patrones', 'Cinco preguntas del subtema.', 'Elige la mejor respuesta.', quiz([
+    ['Cambias el diámetro del barreno original. ¿Qué ocurre?', ['Cambian todas las copias', 'Solo cambia el original', 'La matriz se borra', 'Aparece un error'], 'Las copias dependen de la operación original.'],
+    ['¿Qué eliges como dirección en una matriz circular?', ['Un eje o una cara cilíndrica', 'Una cara plana cualquiera', 'Un texto', 'Dos puntos sueltos'], 'También sirve una arista circular.'],
+    ['Un barreno del patrón cae sobre un poste. ¿Qué usas?', ['Instancias a omitir', 'Borrar la matriz', 'Suprimir la pieza', 'Otro material'], 'Se elimina solo esa copia.'],
+    ['Luces repartidas a lo largo de una curva:', ['Matriz conducida por curva', 'Matriz circular', 'Simetría', 'Vaciado'], 'Sigue la forma de la curva o arista.'],
+    ['¿Cuántas instancias pones para tener 6 barrenos en total?', ['6', '5', '7', '12'], 'El número incluye al original.']]))];
+INSUCO.iniciar({ id: "3.3", unidad: "Unidad III. Técnicas de modelado avanzadas", tema: "Creación de patrones lineales y circulares", titulo: "Fábrica de patrones", intro: "Controla cantidad, separación y ángulo de una matriz 3D y resuelve cálculos de distribución.", logro, niveles });

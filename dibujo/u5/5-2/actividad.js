@@ -1,0 +1,19 @@
+/* Dibujo 5.2. Corte maestro */
+const { nivel, quiz, clas, modelo } = INSUCO;
+const logro = 'Ya puedes elegir por dónde cortar y cómo representarlo.';
+const bri = PZ.brida({ n: 6 }), gab = PZ.gabinete();
+const niveles = [
+  nivel('Mueve el plano de corte', 'Cirujano de planos', 'Encuentra la posición exacta de tres cortes.', 'El material cortado se ve en rojo. En el plano, esa zona llevaría rayado.', modelo([
+    { t: 'Sección por el centro de la brida', guia: 'Debe mostrar el barreno central en su diámetro real y dos barrenos laterales.', ctrl: [{ k: 'z', n: 'Posición del plano', min: -40, max: 40, paso: 1, u: 'mm' }], ini: { z: 30 }, sol: { z: 0 }, forma: () => bri, ver: { vista: [-20, 15] }, al: (E, v) => E.corta({ n: [0, 0, 1], d: v.z }), datos: v => [['Ancho visible del barreno central', Math.abs(v.z) < 11 ? (2 * Math.sqrt(121 - v.z ** 2)).toFixed(1) + ' mm' : 'No se corta']], ok: v => v.z === 0 || 'El barreno central debe verse de Ø22.', e: 'Fuera del centro, el corte muestra un ancho menor que el diámetro real.' },
+    { t: 'Sección que pase por dos postes del gabinete', guia: 'Los postes están a 29 mm del centro.', ctrl: [{ k: 'z', n: 'Posición del plano', min: -35, max: 35, paso: 1, u: 'mm' }], ini: { z: 0 }, sol: { z: 29 }, forma: () => gab, ver: { vista: [-20, 25] }, al: (E, v) => E.corta({ n: [0, 0, 1], d: v.z }), ok: v => Math.abs(v.z) === 29 || 'No pasa por el eje de los postes.', e: 'Así se ve la profundidad del barreno de cada poste.' },
+    { t: 'Corte horizontal a media altura del gabinete', guia: 'Mide 30 mm de alto. Este corte muestra el espesor de las cuatro paredes.', ctrl: [{ k: 'y', n: 'Altura del plano', min: 1, max: 30, paso: 1, u: 'mm' }], ini: { y: 30 }, sol: { y: 15 }, forma: () => gab, ver: { vista: [-35, 50] }, al: (E, v) => E.corta({ n: [0, 1, 0], d: v.y + .01 }), ok: v => v.y === 15 || 'La mitad de 30 es 15.', e: 'Una sola vista permite acotar toda la pared.' }])),
+  nivel('¿Se raya o no se raya?', 'Experto en rayado', 'Aplica la convención de corte.', 'El plano pasa a lo largo del elemento.', clas(
+    [['Se raya', 'Material cortado'], ['No se raya', 'Excepción por convención'], ['Queda en blanco', 'No hay material']], [
+      ['La pared de una carcasa', 0, 'El plano la atraviesa.'], ['Un nervio cortado a lo largo', 1, 'Rayarlo haría parecer maciza la pieza.'], ['El interior de un barreno', 2, 'Es un hueco.'], ['Un tornillo cortado a lo largo', 1, 'Se dibuja completo para reconocerlo.'], ['El fondo del gabinete', 0, 'Es material cortado.'], ['Un eje macizo a lo largo', 1, 'El corte no aporta información.'], ['Una ranura de ventilación', 2, 'El plano pasa por aire.']])),
+  nivel('Reto final', 'Maestro del corte', 'Cinco preguntas del subtema.', 'Elige la mejor respuesta.', quiz([
+    ['¿Qué indican las flechas en A-A?', ['La dirección de la mirada', 'El sentido del tornillo', 'La escala', 'El peso'], 'La vista muestra lo que se ve en esa dirección.'],
+    ['En un detalle 4:1 lees una cota de 2.5. ¿Cuánto mide la pieza?', ['2.5 mm', '10 mm', '0.625 mm', '4 mm'], 'La cota siempre expresa la medida real.'],
+    ['Dos piezas ensambladas aparecen cortadas. ¿Cómo se distinguen?', ['Con rayado de distinto ángulo o separación', 'Con el mismo rayado', 'Sin rayado', 'Con texto grande'], 'Cada pieza conserva su rayado en todas las vistas.'],
+    ['¿Qué tipo conviene para una polea simétrica?', ['Media sección', 'Ninguna', 'Vista auxiliar', 'Detalle'], 'Muestra a la vez exterior e interior.'],
+    ['¿Se modifica la pieza al crear una sección?', ['No, el corte es imaginario', 'Sí, se parte', 'Solo la mitad', 'Cambia su masa'], 'Las otras vistas siguen completas.']]))];
+INSUCO.iniciar({ id: "5.2", unidad: "Unidad V. Creación de dibujos de ingeniería", tema: "Uso de secciones y detalles en dibujos", titulo: "Corte maestro", intro: "Desplaza el plano de corte en 3D, relaciona secciones con su posición y aplica las reglas de rayado.", logro, niveles });

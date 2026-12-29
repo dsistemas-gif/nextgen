@@ -1,0 +1,18 @@
+/* Dibujo 5.6. Globo a globo */
+const { nivel, quiz, tocar, encontrar } = INSUCO;
+const logro = 'Ya puedes identificar cada componente y revisar que ningún globo se pierda.';
+const escena = `<img src="../../recursos/explosion.png" alt="Gabinete en vista explosionada">
+<button type="button" class="punto" data-p="s2" style="left:83.2%;top:29.1%" aria-label="Punto 1"></button><button type="button" class="punto" data-p="tapa" style="left:45.4%;top:43.8%" aria-label="Punto 2"></button><button type="button" class="punto" data-p="placa" style="left:46.8%;top:68.8%" aria-label="Punto 3"></button><button type="button" class="punto" data-p="base" style="left:42.6%;top:84.5%" aria-label="Punto 4"></button>`;
+const fila = (id, a, b, e) => `<li data-h="${id}"${e ? ` data-e="${e}"` : ''}><b>${a}</b> ${b}</li>`;
+const niveles = [
+  nivel('Coloca los globos', 'Rotulador', 'Asigna cada número a su componente.', 'Lista de materiales: 1 Base, 2 Tapa, 3 Placa, 4 Tornillo.', tocar(escena, [
+    { q: 'Coloca el globo 3', r: 'placa', e: 'El elemento 3 es la placa electrónica.', pista: 'Busca el número 3 en la lista.' }, { q: 'Coloca el globo 1', r: 'base', e: 'El elemento 1 es la base.', pista: 'Es el componente fijo.' }, { q: 'Coloca el globo 4', r: 's2', e: 'Un solo globo representa a los cuatro tornillos.', pista: 'Es el elemento con cantidad 4.' }, { q: 'Coloca el globo 2', r: 'tapa', e: 'El elemento 2 es la tapa ventilada.', pista: 'Tiene ranuras.' }], { valor: 10 })),
+  nivel('Revisión final', 'Revisor de globos', 'Encuentra los errores antes de liberar el plano.', 'Toca las señales que exigen corrección.', encontrar([
+    { t: 'Observaciones del plano GAB-00', bien: 'Es correcto.', html: `<h3>Globos encontrados</h3><ul class="arbolito">${fila('', '1', 'apunta a la base y termina en punto', 'Sobre una cara, la línea termina en punto.')}${fila('a', '?', 'apunta a la placa')}${fila('b', '2 y 4', 'sus líneas se cruzan')}${fila('', '4', 'un globo para cuatro tornillos', 'Basta uno por tipo de componente.')}${fila('c', '5', 'no existe en la tabla')}${fila('d', '2', 'el número se escribió como texto')}</ul>`, fallas: { a: { n: 'Componente fuera de la BOM', e: 'Revisa el tipo de lista o si la pieza se excluyó.' }, b: { n: 'Líneas cruzadas', e: 'Reordena con una línea magnética.' }, c: { n: 'Número inexistente', e: 'Se borró la fila o el globo es antiguo.' }, d: { n: 'Globo sin vínculo', e: 'No cambiará cuando cambie la tabla.' } } }])),
+  nivel('Reto final', 'Maestro de referencias', 'Cinco preguntas del subtema.', 'Elige la mejor respuesta.', quiz([
+    ['¿De dónde toma su número un globo?', ['De la columna Elemento de la BOM', 'Del nombre del archivo', 'De la escala', 'Del orden de clics siempre'], 'Por eso se actualiza solo.'],
+    ['Tornillo, arandela y tuerca van juntos. ¿Qué usas?', ['Globos apilados', 'Tres vistas', 'Un detalle', 'Una sección'], 'Comparten una sola línea.'],
+    ['¿Qué hace una línea magnética?', ['Alinea y distribuye globos', 'Une piezas', 'Mide distancias', 'Traza ejes'], 'Da orden visual sin medir.'],
+    ['La línea del globo llega a una arista. ¿Cómo termina?', ['En flecha', 'En punto', 'En cruz', 'En círculo'], 'En punto cuando cae sobre una cara.'],
+    ['Faltan los globos 3 y 6 en el plano. ¿Qué significa?', ['Dos componentes sin identificar', 'Que no hay piezas', 'Que la escala es incorrecta', 'Nada'], 'Cada fila necesita al menos un globo.']]))];
+INSUCO.iniciar({ id: "5.6", unidad: "Unidad V. Creación de dibujos de ingeniería", tema: "Uso de globos y referencias de piezas en dibujos", titulo: "Globo a globo", intro: "Coloca cada globo en su componente 3D, detecta los perdidos y ordénalos.", logro, niveles });

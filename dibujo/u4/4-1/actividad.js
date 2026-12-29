@@ -1,0 +1,20 @@
+/* Dibujo 4.1. Arma el gabinete */
+const { nivel, quiz, clas, modelo } = INSUCO;
+const logro = 'Ya puedes iniciar un ensamblaje sano y entregarlo completo.';
+const O = [['b', 'Base'], ['p', 'Placa'], ['t', 'Tapa'], ['c', 'Tornillos']];
+const f = v => PZ.ensamble({ ver: v.q, pcb: v.y ?? 0, tapa: v.y2 ?? 0 });
+const niveles = [
+  nivel('Monta el gabinete', 'Montador', 'Elige la base fija e inserta componentes.', 'El primer componente queda fijo. Los demás llegan con seis grados de libertad.', modelo([
+    { t: '¿Qué componente insertas primero?', guia: 'Debe sostener a los demás y quedar fijo.', ctrl: [{ k: 'q', n: 'Componente', ops: O }], ini: { q: 'c' }, sol: { q: 'b' }, forma: f, datos: v => [['Estado', '(f) Fijo'], ['Archivo', { b: 'GAB-01', p: 'GAB-03', t: 'GAB-02', c: 'Tornillo M3' }[v.q]]], ok: v => v.q === 'b' || 'Si esta pieza queda fija, el resto del producto girará alrededor de ella.', e: 'La base es el chasis. Los demás componentes se apoyan en ella.' },
+    { t: 'Baja la placa hasta que asiente en sus apoyos', guia: 'La placa se insertó flotando. Llévala a 0 mm de separación, sin hundirla.', ctrl: [{ k: 'y', n: 'Separación de los apoyos', min: -5, max: 40, paso: 1, u: 'mm' }], ini: { q: 'bp', y: 34 }, sol: { y: 0 }, forma: f, datos: v => [['Estado', v.y > 0 ? '(-) Flotando' : v.y < 0 ? 'Interferencia' : 'En contacto', v.y === 0]], ok: v => v.y === 0 || (v.y < 0 ? 'La placa invade sus apoyos.' : 'Todavía flota.'), e: 'En el programa no lo harás a ojo: una relación Coincidente la mantiene ahí.' },
+    { t: 'Coloca la tapa sobre la base', ctrl: [{ k: 'y2', n: 'Separación', min: -5, max: 40, paso: 1, u: 'mm' }], ini: { q: 'bpt', y2: 38 }, sol: { y2: 0 }, forma: f, ok: v => v.y2 === 0 || (v.y2 < 0 ? 'La tapa atraviesa la pared.' : 'Hay un hueco entre la base y la tapa.'), e: 'Solo faltan los tornillos. Se copian arrastrando con Ctrl.' }])),
+  nivel('Rescate de archivos', 'Archivista', 'Decide qué hacer en seis situaciones.', 'Recuerda: el ensamblaje guarda referencias, no copias.', clas(
+    [['Correcto', 'No rompe las referencias'], ['Riesgoso', 'El ensamblaje puede perder piezas']], [
+      ['Enviar solo el archivo .sldasm por correo', 1, 'Quien lo reciba verá componentes no encontrados.'], ['Usar Pack and Go para entregar el proyecto', 0, 'Reúne ensamblaje, piezas y dibujos.'], ['Renombrar una pieza desde el explorador de Windows', 1, 'El ensamblaje seguirá buscando el nombre anterior.'], ['Renombrar desde el programa con el ensamblaje abierto', 0, 'La referencia se actualiza.'], ['Guardar todas las piezas en una misma carpeta de proyecto', 0, 'Facilita respaldar y mover el conjunto.'], ['Editar una pieza descargada y dejarla en Descargas', 1, 'Se perderá al limpiar esa carpeta.']])),
+  nivel('Reto final', 'Jefe de ensamblaje', 'Cinco preguntas del subtema.', 'Elige la mejor respuesta.', quiz([
+    ['¿Qué significa (f) antes de un componente?', ['Fijo', 'Falló', 'Flotante', 'Final'], 'No se mueve al arrastrarlo.'],
+    ['¿Cómo coinciden los orígenes al insertar la primera pieza?', ['Aceptando sin hacer clic en el área gráfica', 'Arrastrando a ojo', 'Con un redondeo', 'Con una cota'], 'La marca verde la coloca en el origen.'],
+    ['Editas una pieza y el ensamblaje cambia. ¿Por qué?', ['Porque ambos usan el mismo archivo', 'Por casualidad', 'Porque se copió la pieza', 'Por la plantilla'], 'Es una referencia.'],
+    ['¿Qué es un subensamblaje?', ['Un ensamblaje usado como componente', 'Una pieza rota', 'Una vista', 'Un croquis 3D'], 'Permite dividir productos grandes.'],
+    ['Diseñar una pieza dentro del ensamblaje, usando otras como guía, es:', ['Diseño descendente', 'Diseño ascendente', 'Vaciado', 'Pack and Go'], 'También se le llama diseño en contexto.']]))];
+INSUCO.iniciar({ id: "4.1", unidad: "Unidad IV. Ensamblaje de piezas", tema: "Inserción de componentes en un ensamblaje", titulo: "Arma el gabinete", intro: "Inserta componentes en el orden correcto, elige el fijo y resuelve problemas de archivos.", logro, niveles });

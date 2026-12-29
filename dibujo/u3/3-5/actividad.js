@@ -1,0 +1,22 @@
+/* Dibujo 3.5. ¿Sólido o superficie? */
+const { nivel, quiz, orden, modelo } = INSUCO;
+const logro = 'Ya puedes distinguir un sólido de una superficie y convertir una en otro.';
+const onda = n => Array.from({ length: n + 1 }, (_, i) => [-40 + 80 * i / n, 9 * Math.sin(i / n * Math.PI * 2)]);
+const cub = v => { const t = v.t === 's' ? V3.caja(50, 40, 40, 0, 20, 0 - 20) : v.t === 'c' ? [...PZ.gabinete({ w: 50, d: 40, h: 40, e: .4, r: .5, postes: false }).slice(1), PZ.placa({ w: 50, d: 40, t: .4 })] : [V3.extruir(V3.rect(50, 40, 0, 20), 40, { plano: true, abierto: true, cerrado: true, c: '#efb6bb' })]; return t; };
+const corteZ = v => ({ n: [0, 0, 1], d: v.z });
+const pieza = v => { const p = onda(40); return v.e ? V3.extruir([...p.map(([x, y]) => [x, y + v.e / 2]), ...p.reverse().map(([x, y]) => [x, y - v.e / 2])], 50, { plano: true }) : V3.extruir(p, 50, { plano: true, abierto: true, c: '#efb6bb' }); };
+const A = onda(400).reduce((a, p, i, q) => i ? a + Math.hypot(p[0] - q[i - 1][0], p[1] - q[i - 1][1]) : 0, 0) * 50;
+const niveles = [
+  nivel('Córtalo y mira', 'Cirujano 3D', 'Descubre qué hay dentro.', 'Por fuera pueden verse iguales. El corte rojo indica material.', modelo([
+    { t: 'Los tres cuerpos se parecen. ¿Cuál es un sólido macizo?', guia: 'Mueve el corte y luego selecciona el cuerpo.', ctrl: [{ k: 't', n: 'Cuerpo', ops: [['p', 'Cuerpo 1'], ['c', 'Cuerpo 2'], ['s', 'Cuerpo 3']] }, { k: 'z', n: 'Plano de corte', min: -20, max: 20, paso: 1, u: 'mm' }], ini: { t: 'p', z: 20 }, sol: { t: 's', z: 0 }, forma: cub, al: (E, v) => E.corta(corteZ(v)), ok: v => v.z > 15 ? 'Primero corta para ver el interior.' : v.t === 's' || 'Al cortarlo no se ve lleno de material.', e: 'El sólido se ve lleno. Los otros son una caja delgada y una superficie abierta.' },
+    { t: 'Convierte la superficie en una lámina de 12 g', guia: 'Aluminio de 2.7 g/cm³. Al principio no tiene masa.', ctrl: [{ k: 'e', n: 'Dar espesor', min: 0, max: 4, paso: .1, u: 'mm' }], ini: { e: 0 }, sol: { e: 1 }, forma: pieza, ver: { vista: [-30, 25] }, datos: v => [['Tipo', v.e ? 'Sólido' : 'Superficie'], ['Área', Math.round(A).toLocaleString('es-MX') + ' mm²'], ['Masa', v.e ? (A * v.e * .0027).toFixed(1) + ' g' : 'No existe']], ok: v => !v.e ? 'Una superficie no tiene masa.' : Math.abs(A * v.e * .0027 - 12) < .75 || 'Ajusta el espesor hasta acercarte a 12 g.', e: 'Masa aproximada: área × espesor × densidad.' }], { valor: 20 })),
+  nivel('De la cara al producto', 'Ensamblador de superficies', 'Ordena el flujo de trabajo.', 'Primero nacen las caras; el sólido llega al final.', orden([
+    ['Carcasa de un ratón', 'Inicio: croquis y curvas', 'Final: sólido listo para nervios', 'No puedes coser lo que no has recortado, ni dar espesor a caras separadas.', [
+      ['Crear la superficie superior', 'Define la forma que se toca.'], ['Crear las superficies laterales, un poco más grandes', 'Así se cruzan con claridad.'], ['Recortar los sobrantes', 'Se eliminan en las intersecciones.'], ['Coser las superficies', 'Quedan como una sola.'], ['Comprobar que no haya aristas abiertas por error', 'Solo debe quedar abierto el fondo.'], ['Dar espesor', 'Ahora existe un sólido con masa.']]]])),
+  nivel('Reto final', 'Analista de superficies', 'Cinco preguntas del subtema.', 'Elige la mejor respuesta.', quiz([
+    ['¿Qué tiene una superficie?', ['Área, pero no volumen', 'Volumen, pero no área', 'Masa', 'Espesor mínimo de 1 mm'], 'Su espesor es cero.'],
+    ['Una caja común con redondeos conviene modelarla con:', ['Sólidos', 'Superficies', 'Un croquis 3D', 'Un dibujo'], 'Es más rápido y fácil de editar.'],
+    ['¿Qué indica una arista abierta?', ['Que ahí falta una cara', 'Que el sólido está listo', 'Que hay una cota', 'Que el archivo es grande'], 'Pertenece a una sola cara.'],
+    ['Un archivo importado llega como 60 superficies. ¿Qué haces?', ['Rellenar huecos y coser', 'Vaciar', 'Acotar', 'Hacer una matriz'], 'Si cierra por completo puede volverse sólido.'],
+    ['¿Qué es el modelado híbrido?', ['Combinar superficies y sólidos', 'Usar dos computadoras', 'Mezclar unidades', 'Dibujar a mano'], 'Cada técnica se usa donde conviene.']]))];
+INSUCO.iniciar({ id: "3.5", unidad: "Unidad III. Técnicas de modelado avanzadas", tema: "Introducción a la creación de superficies", titulo: "¿Sólido o superficie?", intro: "Corta modelos 3D para descubrir si tienen interior y ordena el flujo que lleva a un sólido.", logro, niveles });
