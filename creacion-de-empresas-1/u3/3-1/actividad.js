@@ -1,0 +1,20 @@
+(() => {
+const { decidir, actividad, clasificar, cuestionario } = DIN;
+actividad({ id: '3.1', unidad: 'Unidad III. Ideas de negocio', tema: 'La idea', titulo: 'Dilo en una frase',
+  intro: 'Una idea de negocio cabe en una frase. Aprende a distinguirla de un simple deseo y arma tres propuestas de valor.',
+  logro: 'Redactas propuestas con cliente, problema y solución.',
+  niveles: [
+  ['¿Idea o deseo?', 'Frase clara', 'Clasifica ocho frases.', '¿Qué tan completa está cada frase?', clasificar(['Deseo|No dice cómo ni para quién', 'Invento|Solución sin cliente ni problema', 'Idea de negocio|Une las tres piezas'], [
+    ['Quiero tener mi propia empresa', 0, 'Expresa una aspiración.'], ['Un paraguas con wifi', 1, 'No dice quién lo necesita ni para qué.'], ['Comidas listas para enfermeras que salen de noche y no encuentran dónde cenar', 2, 'Tiene cliente, problema y solución.'], ['Un vaso que cambia de color', 1, 'Es un objeto sin problema.'], ['Ayudar a adultos mayores a pagar servicios en línea con visitas a domicilio', 2, 'Une las tres piezas.'], ['Me gustaría ganar mucho dinero', 0, 'No describe un negocio.'], ['Una app con inteligencia artificial', 1, 'La tecnología no es un problema.'], ['Guardería por horas para madres que estudian los sábados', 2, 'Queda claro a quién sirve y cómo.']])],
+  ['Arma la propuesta', 'Propuesta redonda', 'Construye tres propuestas de valor.', 'Elige las piezas que encajan entre sí.', decidir([
+    ['Nopalia', 'Tostadas de nopal horneadas en bolsa resellable.', [['Cliente', [['Todo el mundo', 'Nadie se siente aludido.'], ['Personas que trabajan en oficina', 'Se sabe dónde encontrarlas.']], 1], ['Problema', [['Tienen hambre a media tarde y solo hay frituras', 'Ocurre a diario y a una hora conocida.'], ['No conocen el nopal', 'Desconocer algo no duele.']], 0], ['Alternativa que superas', [['La máquina de frituras', 'Es lo que compran hoy.'], ['Un restaurante de lujo', 'No compite por esa ocasión.']], 0]], 'Las tres piezas hablan de la misma persona en el mismo momento.'],
+    ['Tutorías exprés', 'Sesiones de 30 minutos por videollamada.', [['Cliente', [['Estudiantes con examen esta semana', 'Tienen urgencia y motivo para pagar.'], ['Personas jubiladas', 'La oferta no corresponde a su necesidad.']], 0], ['Beneficio', [['Videollamada en alta definición', 'Es una característica.'], ['Resolver hoy la duda que te haría reprobar', 'Dice qué gana la persona.']], 1]], 'El beneficio habla del cliente y no de la herramienta.'],
+    ['Lavandería a domicilio', 'Recoge y entrega en 24 horas.', [['Problema', [['Lavar quita el único día libre', 'Es una molestia repetida y concreta.'], ['Las lavadoras son ruidosas', 'Pocas personas pagarían por eso.']], 0], ['Alternativa', [['Lavar en casa', 'Es lo que hace hoy el cliente.'], ['Comprar ropa nueva', 'Casi nadie resuelve así.']], 0]], 'La alternativa real casi siempre es seguir como hoy.']])],
+  ['Reto final', 'Idea completa', 'Seis preguntas del subtema.', 'Busca al cliente en cada respuesta.', cuestionario([
+    ['¿Qué tres piezas une una idea de negocio?', 'Cliente, problema y solución', 'Local, nombre y logotipo', 'Dinero, socios y suerte', 'Precio, plaza y promoción', 'Si falta una, está incompleta.'],
+    ['¿Cuál es un beneficio?', 'Dormir sin escuchar el tráfico', 'Doble vidrio de 6 mm', 'Marco de aluminio', 'Color blanco', 'Los demás son características.'],
+    ['¿Qué conviene cuidar más?', 'Entender el problema', 'Defender la primera solución', 'Guardar el secreto', 'Tener el logotipo', 'La solución cambiará varias veces.'],
+    ['¿Qué es una alternativa?', 'Lo que el cliente usa hoy', 'Un plan de ahorro', 'Otro color', 'El segundo socio', 'Incluye no hacer nada.'],
+    ['El paraguas inteligente falló porque:', 'El teléfono ya avisaba la lluvia', 'Era feo', 'No llovía', 'Era barato', 'La alternativa era gratuita.'],
+    ['¿Para qué sirve la propuesta de valor?', 'Para explicar por qué elegirte', 'Para calcular impuestos', 'Para contratar', 'Para medir la merma', 'Resume tu ventaja para un cliente.']])]] });
+})();

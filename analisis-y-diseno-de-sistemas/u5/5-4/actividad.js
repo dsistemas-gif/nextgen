@@ -1,0 +1,29 @@
+(() => {
+const { actividad, cuestionario, simular, rejilla } = DIN;
+actividad({ id: '5.4', unidad: 'Unidad V. Desarrollo e implementación', tema: 'Pruebas y validación', titulo: 'Cazafallas',
+  intro: 'Tres funciones tienen un error escondido. Con pocas pruebas bien elegidas las puedes desenmascarar.',
+  logro: 'Eliges valores que revelan errores y decides si un sistema puede salir.',
+  niveles: [
+    ['Dispara a la orilla', 'Puntería fina', 'Descubre el error de tres funciones.', 'Elige como máximo tres valores. Una prueba sirve si el resultado obtenido difiere del esperado.', (() => {
+      const caso = (t, nota, vals, bien, mal, un, sol, causas, causa, e) => ({ t, nota, e, sol: { v: sol, c: causa }, g: [['v', 'Valores de prueba', vals.map(v => [String(v), un(v)]), true], ['c', 'El error está en…', causas]], ver: s => {
+        const f = s.v.map(Number).sort((a, b) => a - b).map(v => [un(v), bien(v), mal(v)]), hay = f.some(x => x[1] !== x[2]);
+        return { html: rejilla(['Prueba', 'Esperado', 'Obtenido'], f, (i, x) => x[1] !== x[2]), filas: [['Pruebas usadas', s.v.length + ' de 3', s.v.length <= 3, 'Usa tres como máximo. Elige las que más enseñan.'], ['Error a la vista', hay ? 'Sí' : 'Todavía no', hay, 'Todas pasan, pero el error sigue ahí. Prueba en las orillas de la regla.'], ['Causa', s.c === causa ? 'Correcta' : 'Revisar', s.c === causa, 'La tabla de resultados apunta a otra causa.']] }; } });
+      const $ = v => '$' + v;
+      return simular([
+        caso('Descuento desde 500 pesos', 'Regla: 10% en compras de 500 pesos o más.', [100, 499, 500, 501, 800], v => v >= 500 ? 'Con descuento' : 'Sin descuento', v => v > 500 ? 'Con descuento' : 'Sin descuento', $, ['499', '500', '501'], [['a', 'El límite: excluye el 500'], ['b', 'El porcentaje'], ['c', 'Las compras grandes']], 'a', 'El código dice mayor que, y la regla dice desde.'),
+        caso('Edad para registrarse', 'Regla: de 18 a 65 años, ambos incluidos.', [5, 17, 18, 40, 65, 66], v => v >= 18 && v <= 65 ? 'Acepta' : 'Rechaza', v => v >= 18 && v < 65 ? 'Acepta' : 'Rechaza', v => v + ' años', ['17', '18', '65'], [['a', 'El límite inferior'], ['b', 'El límite superior: excluye el 65'], ['c', 'Las edades intermedias']], 'b', 'Los dos extremos de un rango se prueban por separado.'),
+        caso('Costo de envío por peso', 'Regla: 60 pesos hasta 5 kg, 120 pesos hasta 30 kg y no se envía más de 30 kg.', [1, 5, 6, 30, 31], v => v <= 5 ? '$60' : v <= 30 ? '$120' : 'No se envía', v => v <= 5 ? '$60' : v <= 30 ? '$120' : '$0', v => v + ' kg', ['5', '30', '31'], [['a', 'Los paquetes ligeros'], ['b', 'El cambio de 5 a 6 kg'], ['c', 'Lo que está fuera de rango']], 'c', 'Fuera de rango debe detenerse. Aquí el envío sale gratis.')]); })()],
+    ['¿Sale o no sale?', 'Criterio de salida', 'Decide tres lanzamientos.', 'Lee el reporte y elige la decisión y el siguiente paso.', (() => {
+      const caso = (t, nota, rep, d, por, p, pasos, e) => ({ t, nota, e, sol: { d, p }, g: [['d', 'Decisión', [['si', 'Sale hoy'], ['no', 'No sale todavía']]], ['p', 'Siguiente paso', pasos.map(x => x.slice(0, 2))]], ver: s => ({ html: rejilla(['Hallazgo', 'Gravedad'], rep, (i, f) => f[1] === 'Crítica'), filas: [['Riesgo aceptable', s.d === d ? 'Bien valorado' : 'Revisar', s.d === d, por], ['Siguiente paso', s.p === p ? 'Adecuado' : 'Revisar', s.p === p, pasos.find(x => x[0] === s.p)[2]]] }) });
+      return simular([
+        caso('Tienda para el Buen Fin', 'Pasaron 58 de 60 pruebas.', [['El segundo uso del cupón también descuenta', 'Crítica'], ['Un texto dice Agregrar', 'Baja']], 'no', 'El porcentaje de pruebas no importa si lo que falla es dinero.', 'c', [['a', 'Corregir el texto', 'Es lo menos grave.'], ['c', 'Corregir el cupón y repetir todas sus pruebas']], '97% de pruebas aprobadas puede esconder una pérdida enorme.'),
+        caso('Blog de recetas', 'Pasaron 19 de 20 pruebas.', [['Un ícono se ve borroso en tabletas', 'Baja']], 'si', 'Detenerlo por un detalle visual cuesta más que publicarlo.', 'r', [['r', 'Publicar y anotar el defecto para la siguiente versión'], ['n', 'Publicar y no anotar nada', 'Lo que no se anota, se olvida.']], 'Probar ayuda a decidir. No exige perfección.'),
+        caso('Registro de una rifa', 'Pasaron las 30 pruebas, todas hechas por quien lo programó.', [['Ninguno', 'Sin defectos']], 'no', 'Falta comprobar que sirva a quien lo va a usar.', 'u', [['m', 'Repetir las mismas 30 pruebas', 'Volverían a pasar y no enseñarían nada nuevo.'], ['u', 'Pruebas de aceptación con quien organiza la rifa']], 'Verificar no es validar. Falta la mirada del usuario.')]); })()],
+    ['Reto final', 'Calidad comprobada', 'Seis preguntas del subtema.', 'Probar es buscar cómo falla.', cuestionario([
+      ['¿Qué diferencia hay entre verificar y validar?', 'Verificar es construir bien y validar es construir lo correcto', 'Son lo mismo', 'Validar es más rápido', 'Verificar lo hace el cliente', 'Una compara con la especificación y otra con la necesidad.'],
+      ['¿Qué pruebas deben ser más numerosas?', 'Las unitarias', 'Las de aceptación', 'Las de sistema', 'Todas igual', 'Son rápidas y señalan el lugar exacto.'],
+      ['¿Qué debe incluir un reporte de defecto?', 'Pasos, resultado esperado y obtenido', 'Solo la palabra falla', 'El nombre del culpable', 'Una opinión', 'Otra persona debe poder repetirlo.'],
+      ['Corriges un error y se rompe otra función. ¿Qué prueba lo detecta?', 'La de regresión', 'La de color', 'La entrevista', 'Ninguna', 'Repite lo que ya funcionaba.'],
+      ['¿Por qué no copiar la base real al ambiente de pruebas?', 'Expone datos personales', 'Es muy pequeña', 'No tiene tablas', 'Se borra sola', 'Usa datos ficticios.'],
+      ['Regla: de 1 a 10 piezas. ¿Qué valores pruebas primero?', '0, 1, 10 y 11', '5 y 6', '1 000', 'Solo 1', 'Los límites y sus vecinos.']])]] });
+})();

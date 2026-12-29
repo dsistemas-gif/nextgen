@@ -1,0 +1,20 @@
+(() => {
+const { decidir, actividad, clasificar, cuestionario } = DIN;
+actividad({ id: '2.1', unidad: 'Unidad II. Entorno económico y empresarial', tema: 'La empresa y su entorno', titulo: 'Radar del entorno',
+  intro: 'Las noticias mueven a los negocios. Ubica cada una en su factor y ayuda a tres empresas a responder.',
+  logro: 'Lees el entorno y conviertes cada cambio en una decisión.',
+  niveles: [
+  ['Seis antenas', 'Buen radar', 'Clasifica nueve noticias.', '¿A qué factor pertenece cada noticia?', clasificar(['Político|Gobierno', 'Económico|Precios y tasas', 'Social|Hábitos', 'Tecnológico|Herramientas', 'Ecológico|Ambiente', 'Legal|Normas'], [
+    ['Sube el precio del gas', 1, 'Cambia un costo.'], ['Más personas comen fuera de casa', 2, 'Es un cambio de hábitos.'], ['Se publica una norma de etiquetado', 5, 'Es una regla obligatoria.'], ['Sequía en la zona productora', 4, 'Afecta un recurso natural.'], ['Aparece un cobro por código en el teléfono', 3, 'Es una herramienta nueva.'], ['El municipio cambia sus prioridades de apoyo', 0, 'Es una decisión de gobierno.'], ['Aumenta la inflación', 1, 'Afecta los precios en general.'], ['Crece la población mayor de 60 años', 2, 'Es un cambio demográfico.'], ['Cambia la ley de datos personales', 5, 'Crea obligaciones.']])],
+  ['Sala de decisiones', 'Respuesta a tiempo', 'Responde a tres cambios.', 'Elige la respuesta y el dato que la sostiene.', decidir([
+    ['Pastelería Trigal: el huevo subió 30%', 'Tres pasteles usan mucho huevo y son los más vendidos.', [['¿Qué dato busca primero?', [['Cuánto sube el costo de cada pastel', 'Sabe en qué productos perdió margen.'], ['Cuántos seguidores tiene', 'No explica el problema.']], 0], ['¿Qué hace?', [['Nada, para no perder clientes', 'Cada venta deja menos o pierde.'], ['Ajustar precio y tamaño en esos tres', 'Atiende el problema donde está.'], ['Subir todo 30%', 'Encarece productos que no usan huevo.']], 1]], 'Se calcula el efecto por producto y se ajusta donde hace falta.'],
+    ['El salario mínimo sube 10.5%', 'Una lavandería tiene dos empleados con ese salario.', [['¿Cómo lo clasifica?', [['Solo amenaza', 'Olvida que sus clientes también ganarán más.'], ['Amenaza y oportunidad', 'Sube un costo y también el poder de compra.']], 1], ['¿Qué revisa?', [['Costo por carga, precio y volumen', 'Decide con números.'], ['Cómo pagar menos del mínimo', 'Es ilegal.'], ['Cerrar de inmediato', 'No analizó opciones.']], 0]], 'Un cambio puede ser costo y oportunidad a la vez.'],
+    ['Abre un competidor a dos calles', 'Es una cafetería de cadena con precios bajos.', [['¿A qué entorno pertenece?', [['General', 'El general afecta a todas las empresas.'], ['Específico', 'Trata directamente con tu mercado.']], 1], ['¿Qué hace?', [['Bajar precios por debajo del costo', 'La cadena resiste más tiempo.'], ['Preguntar a sus clientes por qué la eligen', 'Descubre qué debe reforzar.'], ['Copiar el menú', 'Pierde lo que la distingue.']], 1]], 'Conviene reforzar lo que te hace distinto, con información de tus clientes.']])],
+  ['Reto final', 'Vigía', 'Seis preguntas del subtema.', 'Mira hacia afuera de la empresa.', cuestionario([
+    ['¿Qué forma el entorno específico?', 'Clientes, proveedores y competidores', 'La inflación y el clima', 'Las leyes', 'Los empleados', 'Son actores que tratan con la empresa.'],
+    ['El salario pasa de 315.04 a 348.12. ¿Qué porcentaje sube?', '10.5%', '33%', '9.5%', '3.3%', '33.08 ÷ 315.04 = 0.105.'],
+    ['¿Qué describió Porter?', 'Cinco fuerzas de un sector', 'Seis sombreros', 'Tres escenarios', 'Cuatro P', 'Explican qué tan rentable puede ser un sector.'],
+    ['¿Qué es un sustituto del café?', 'Una bebida energética', 'Otra cafetería', 'La taza', 'El azúcar', 'Resuelve la misma necesidad de otra forma.'],
+    ['¿Cómo debe terminar una revisión del entorno?', 'En una decisión', 'En una queja', 'En una gráfica bonita', 'En un aplauso', 'Sin decisión, la revisión no sirve.'],
+    ['¿Sobre qué influye más la empresa?', 'Su entorno específico', 'El clima', 'La inflación', 'La demografía', 'Puede negociar y diferenciarse.']])]] });
+})();

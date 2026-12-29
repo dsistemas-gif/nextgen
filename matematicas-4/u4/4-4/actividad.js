@@ -1,0 +1,27 @@
+(() => {
+const { actividad, clasificar, cuestionario, rejilla, N, azar, plano, curva, tramo, punto, seguido, explorar, capturar, rk, traza } = DIN;
+actividad({ id: '4.4', unidad: 'Unidad IV. Sistemas de Ecuaciones Diferenciales', tema: 'Interacción entre competidores', titulo: 'Duelo de marcas',
+  intro: 'Dos marcas, un mercado. A veces conviven y a veces solo queda una.',
+  logro: 'Encuentras equilibrios de competencia y explicas quién gana y por qué.',
+  niveles: [
+    ['Mesa de estrategia', 'Estratega de mercado', 'Cumple tres misiones.', 'La audiencia de cada marca se mide en miles. El punto negro es el resultado final.', (() => {
+      const s = (c, x, y) => rk((t, z) => [z[0] * (4 - z[0] - c * z[1]), z[1] * (4 - z[1] - c * z[0])], [x, y], 12, 480).map(q => [q[1], q[2]]), marcas = [[.3, .6], [.6, .3], [4.5, 2.5], [2.5, 4.5], [1, 4.4], [4.4, 1]];
+      const ver = (c, x, y, m = false) => { const P = s(c, x, y), f = P.at(-1); return plano([0, 5, 0, 5], [...(m ? marcas.map(q => traza(s(c, ...q), '#b9bbc0', { w: 2 })) : [tramo([0, 0], [5, 5], '#8b8d92', { w: 2, guion: '6 5' })]), traza(P), punto([x, y], undefined, { r: 5 }), punto(f, '#2b2b2e')]) + rejilla(['Marca X al final', 'Marca Y al final'], [[N(Math.round(f[0] * 100) / 100), N(Math.round(f[1] * 100) / 100)]]); };
+      return explorar([
+        { t: 'Diferencia las marcas hasta que convivan', nota: 'x′ = x(4 - x - cy), y′ = y(4 - y - cx). Inicio: (2, 1).', c: [['c', 'Competencia externa c', .25, 3, .25, 2]], ver: v => ver(v.c, 2, 1, true), meta: v => v.c < 1 ? '' : v.c === 1 ? 'Estás justo en la frontera. Diferéncialas un poco más.' : 'Una marca elimina a la otra. Reduce la competencia externa.', sol: { c: .5 }, e: 'Conviven cuando c es menor que 1: cada marca se frena más a sí misma que a la otra.' },
+        { t: 'Competencia fuerte: dale a X la ventaja mínima para ganar', nota: 'Ahora c = 2 y la marca Y empieza en 2.', c: [['x', 'Inicio de X', .5, 4, .5, 1]], ver: v => ver(2, v.x, 2), meta: v => v.x === 2.5 ? '' : v.x < 2 ? 'Gana Y, porque empezó con más.' : v.x === 2 ? 'Es un empate perfecto. Cualquier cambio lo rompe.' : 'X gana, pero con menos ventaja también ganaba.', sol: { x: 2.5 }, e: 'La recta punteada es la separatriz. Basta empezar un poco abajo de ella.' },
+        { t: 'Sostén 35% del mercado frente a un rival que gasta 80', nota: 'Participación: m* = u/(u + 80). Hoy tienes 35%.', c: [['u', 'Tu gasto', 5, 100, 1, 20]], ver: v => plano([0, 20, 0, 60], [curva(() => 35, '#8b8d92', { w: 2, guion: '6 5' }), traza(rk((t, z) => [.004 * (v.u * (100 - z[0]) - 80 * z[0])], [35], 20))], { igual: false, paso: [5, 10] }) + rejilla(['Participación final'], [[N(Math.round(1000 * v.u / (v.u + 80)) / 10) + '%']]), meta: v => v.u === 43 ? '' : v.u < 43 ? 'La participación cae debajo de 35%.' : 'Alcanza, pero gastas más de lo necesario.', sol: { u: 43 }, e: '43/123 = 35%. Con 20 terminarías en 20%.' }]); })()],
+    ['Equilibrios y escenarios', 'Árbitro', 'Clasifica seis escenarios y calcula cuatro resultados.', 'Compara b_1b_2 con c_1c_2.', seguido(clasificar(['Conviven', 'Gana quien empezó con ventaja'], [
+      ['x′ = x(6 - 2x - y), y′ = y(6 - x - 2y)', 0, '4 es mayor que 1.'], ['x′ = x(4 - x - 2y), y′ = y(4 - 2x - y)', 1, '1 es menor que 4.'], ['Dos cafeterías con estilos muy distintos', 0, 'Se estorban poco.'], ['Dos aplicaciones de mensajes donde todos quieren estar con sus contactos', 1, 'La competencia externa es fuerte.'], ['El equilibrio con ambas es un nodo estable', 0, 'Las trayectorias llegan a él.'], ['El equilibrio con ambas es una silla', 1, 'La separatriz divide los resultados.']]), capturar([
+      { t: '2x + y = 6 y x + 2y = 6. Encuentra el equilibrio con ambas marcas', c: [['x =', 2], ['y =', 2]], pista: 'El sistema es simétrico: x = y.', e: '3x = 6.' },
+      () => { const b = azar(1, 4), k = azar(2, 6); return { t: `x′ = x(${b * k} - ${b === 1 ? '' : b}x - y) y no hay competidor. ¿A cuánto llega x?`, c: [['x =', k]], pista: 'Con y = 0, iguala el paréntesis a cero.', e: `${b * k} = ${b}x.` }; },
+      { t: 'f = x(6 - 2x - y). Calcula f_x en (2, 2)', c: [['f_x =', -4]], pista: 'f_x = 6 - 4x - y.', e: '6 - 8 - 2 = -4.' },
+      { t: 'Dos marcas gastan 30 y 90 con la misma efectividad. ¿Qué porcentaje tendrá la primera?', c: [['%', 25]], pista: '30/(30 + 90).', e: 'La participación sigue al gasto.' }]))],
+    ['Reto final', 'Campeón del mercado', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['El jacobiano sirve para', 'Clasificar equilibrios de un sistema no lineal', 'Calcular el gasto', 'Medir el tiempo', 'Eliminar variables', 'Aproxima el sistema cerca de un punto.'],
+      ['La separatriz divide', 'Inicios con resultados distintos', 'El tiempo en dos', 'Las ganancias', 'Los coeficientes', 'A cada lado gana una marca diferente.'],
+      ['Diferenciarse del rival equivale a', 'Reducir los coeficientes c', 'Aumentar c', 'Reducir a', 'Aumentar la saturación', 'Las marcas se estorban menos.'],
+      ['Regalar un servicio al inicio busca', 'Cruzar la separatriz antes que el rival', 'Reducir el mercado', 'Lograr coexistencia', 'Eliminar la saturación', 'Importa cuando la ventaja inicial decide.'],
+      ['En un duelo de publicidad, si ambas duplican su gasto, el reparto', 'No cambia', 'Se duplica', 'Se invierte', 'Se vuelve cero', 'Solo importa la proporción.'],
+      ['El modelo de competencia de Lotka y Volterra nació en', 'La ecología', 'La publicidad', 'La música', 'La informática', 'Describía especies que comparten recursos.']])]] });
+})();

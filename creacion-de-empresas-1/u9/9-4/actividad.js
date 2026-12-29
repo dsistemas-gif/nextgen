@@ -1,0 +1,23 @@
+(() => {
+const { decidir, actividad, cuestionario, simular, barra } = DIN;
+actividad({ id: '9.4', unidad: 'Unidad IX. Estudio económico-financiero', tema: 'Indicadores financieros', titulo: 'VPN sin miedo',
+  intro: 'Cien pesos hoy no valen lo mismo que en tres años. Trae el futuro al presente y elige con justicia.',
+  logro: 'Calculas recuperación y valor presente neto, y sabes cuándo aceptar un proyecto.',
+  niveles: [
+  ['Máquina del tiempo', 'VPN sin miedo', 'Evalúa tres proyectos.', 'Divide cada flujo entre (1 + tasa) una vez por año, suma y resta la inversión.', simular([['Carrito de café', 50, .1, [33, 36.3]], ['Impresora 3D', 110, .2, [60, 72]], ['Lavadoras en renta', 80, .1, [44, 48.4, 26.62]]].map(([t, I, r, F]) => {
+    const P = F.map((f, i) => Math.round(f / Math.pow(1 + r, i + 1) * 100) / 100), V = Math.round((P.reduce((a, b) => a + b, 0) - I) * 100) / 100, S = Math.round(F.reduce((a, b) => a + b, 0) - I), R = Math.round((1 + (I - F[0]) / F[1]) * 100) / 100, m = x => (x < 0 ? '−' : '') + (Math.abs(x) * 1000).toLocaleString('es-MX').replace(/,/g, ' ');
+    return { t, nota: `Inversión ${m(I)}. Flujos: ${F.map(m).join(', ')}. Tasa exigida: ${r * 100}%.`, e: `Valor de hoy: ${P.map(m).join(' + ')} − ${m(I)} = ${m(V)}. Recuperación: 1 + (${m(I)} − ${m(F[0])}) ÷ ${m(F[1])} = ${R} años.`, sol: { v: String(V), p: String(R), d: V > 0 ? 'si' : 'no' },
+      g: [['v', 'Valor presente neto', [V, S, V + 15].map(x => [String(x), m(x), ''])], ['p', 'Recuperación', [R, R + .8, R - .5].map(x => { x = Math.round(x * 100) / 100; return [String(x), x + ' años', '']; })], ['d', 'Decisión', [['si', 'Aceptar', 'Supera la tasa exigida'], ['no', 'Rechazar', 'No alcanza la tasa exigida']]]],
+      ver: s => ({ html: F.map((f, i) => barra(`Año ${i + 1} a valor de hoy`, P[i], Math.max(...F), `${m(f)} → ${m(P[i])}`)).join(''), filas: [['VPN', m(+s.v), +s.v === V, 'Suma los valores de hoy que muestran las barras y resta la inversión.'], ['Recuperación', s.p + ' años', +s.p === R, 'Usa los flujos sin descontar. Cuenta cuánto falta después del primer año.'], ['Decisión', s.d === 'si' ? 'Aceptar' : 'Rechazar', s.d === (V > 0 ? 'si' : 'no'), 'Se acepta cuando el VPN es positivo.']] }) }; }))],
+  ['¿A o B?', 'Elección razonada', 'Compara tres pares de proyectos.', 'Elige el proyecto y la razón.', decidir([
+    ['Huerto Azul', 'Ambos cuestan 100 000. VPN de A: 4 132, recupera en 1.67 años. VPN de B: 7 438, recupera en 1.77 años. No hay urgencia de efectivo.', [['Proyecto', [['B', 'Aporta más valor.'], ['A', 'Devuelve antes, pero aporta menos.']], 0], ['Razón', [['Su VPN es mayor', 'Es el criterio principal con riesgo similar.'], ['Su letra es posterior', 'No es un criterio.']], 0]], 'Con igual inversión y riesgo se prefiere el mayor VPN.'],
+    ['Dos sucursales', 'Norte: TIR de 14%. Sur: TIR de 26%. La tasa exigida es de 20%. La inversión es igual.', [['Proyecto', [['Sur', 'Su TIR supera la tasa exigida.'], ['Norte', '14% no alcanza el 20%.'], ['Ambos', 'Uno de los dos destruye valor.']], 0], ['Qué pasa con Norte', [['Su VPN es negativo con 20%', 'Su TIR es menor que la tasa.'], ['Su VPN es positivo', 'Eso ocurriría con una tasa menor a 14%.']], 0]], 'Se acepta el proyecto cuya TIR supera la tasa mínima.'],
+    ['El plan perfecto', 'Uno promete un VPN de 900 000 sin explicar sus ventas. Otro muestra 60 000 con pedidos firmados.', [['Proyecto', [['El de 60 000', 'Sus supuestos se pueden comprobar.'], ['El de 900 000', 'Nadie sabe de dónde salen las ventas.']], 0], ['Qué pides al otro', [['Sus tres supuestos más importantes', 'Permiten revisar el cálculo.'], ['Una portada mejor', 'No cambia el riesgo.']], 0]], 'Un VPN alto con supuestos débiles no vale nada.']])],
+  ['Reto final', 'Evaluador de proyectos', 'Seis preguntas del subtema.', 'Última prueba de la unidad.', cuestionario([
+    ['La TIR es la tasa que hace que:', 'El VPN sea cero', 'La venta sea cero', 'El precio suba', 'El plazo termine', 'Se compara con la tasa exigida.'],
+    ['Con 20%, 14 400 pesos dentro de dos años valen hoy:', '10 000', '12 000', '14 400', '9 600', '14 400 ÷ 1.44 = 10 000.'],
+    ['Si aumenta la tasa exigida, el VPN:', 'Baja', 'Sube', 'No cambia', 'Se duplica', 'Los flujos futuros valen menos hoy.'],
+    ['Inversión 90 000 y flujos de 45 000 al año. ¿Recuperación?', '2 años', '1 año', '3 años', '4.5 años', '90 ÷ 45 = 2.'],
+    ['¿Qué no mira el periodo de recuperación?', 'Lo que pasa después', 'La inversión', 'Los primeros flujos', 'El tiempo', 'Un proyecto puede ganar mucho más tarde.'],
+    ['Recuperar justo lo invertido en tres años significa:', 'Haber perdido valor', 'Haber ganado', 'Quedar igual', 'Duplicar', 'Ese dinero pudo rendir y la inflación lo redujo.']])]] });
+})();

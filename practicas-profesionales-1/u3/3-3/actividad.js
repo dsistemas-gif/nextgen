@@ -1,0 +1,27 @@
+(() => {
+const { actividad, clasificar, cuestionario, simular, rejilla } = DIN;
+actividad({ id: '3.3', unidad: 'Unidad III. Evaluación y reflexión final', tema: 'Transición laboral', titulo: 'El siguiente paso',
+  intro: 'Llegaron las ofertas. Lee los contratos con cuidado, haz las cuentas y descubre que el sueldo más alto no siempre es el mejor.',
+  logro: 'Comparas ofertas por su valor anual y sabes qué pedir por escrito.',
+  niveles: [
+    ['Antes de firmar', 'Lectura atenta', 'Clasifica nueve cláusulas.', 'Decide qué debe constar por escrito, qué es un beneficio adicional y qué te haría detenerte.', clasificar(['Debe constar por escrito|Condición básica del empleo', 'Beneficio adicional|La empresa lo ofrece si quiere', 'Señal de alerta|Detente y pregunta'], [
+      ['Salario de 12 000 pesos mensuales', 0, 'Forma y monto del salario deben aparecer.'], ['Vales de despensa por 800 pesos', 1, 'La ley no los exige.'], ['Hoja de renuncia firmada y sin fecha', 2, 'Te deja sin defensa. No la firmes.'], ['Jornada de lunes a viernes, de 9:00 a 14:00', 0, 'La duración de la jornada es una condición básica.'], ['Seguro de gastos médicos mayores', 1, 'Es adicional al seguro social, que sí es obligatorio.'], ['Una parte del sueldo se paga sin recibo', 2, 'Reduce tu aguinaldo y tus cotizaciones.'],
+      ['Domicilio del lugar de trabajo', 0, 'El lugar donde trabajarás debe constar.'], ['Horario según necesidades, sin límite', 2, 'La jornada tiene límites legales y debe quedar definida.'], ['Día libre por tu cumpleaños', 1, 'Es una prestación voluntaria.']])],
+    ['Haz las cuentas', 'Valor real', 'Compara tres pares de ofertas.', 'Calcula el aguinaldo de la oferta A y elige la oferta con mayor valor anual. Usa meses de 30 días. Las cifras son antes de impuestos.', (() => {
+      const $$ = v => (v < 0 ? '-' : '') + '$' + Math.abs(Math.round(v)).toString().replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+      const caso = (t, nota, A, B, ops, e) => { const val = o => { const d = o.m / 30; return { doce: o.m * 12, ag: d * o.ag, pv: d * o.vac * .25, tr: -o.tr * 12, tot: o.m * 12 + d * o.ag + d * o.vac * .25 - o.tr * 12 }; }, a = val(A), b = val(B), g = a.tot > b.tot ? 'A' : 'B';
+        const des = o => `${$$(o.m)} al mes, ${o.ag ? `aguinaldo de ${o.ag} días y ${o.vac} días de vacaciones` : 'por honorarios, sin prestaciones'}. Transporte: ${$$(o.tr)} al mes`;
+        return { t, nota, e, sol: { g: String(a.ag), o: g }, g: [['g', 'Aguinaldo de la oferta A', ops.map(x => [String(x), $$(x)])], ['o', 'Oferta con mayor valor anual', [['A', 'Oferta A', des(A)], ['B', 'Oferta B', des(B)]]]],
+          ver: s => { const ok = +s.g === a.ag, bien = s.o === g; return { html: ok ? rejilla(['Concepto', 'A', 'B'], [['Doce meses', $$(a.doce), $$(b.doce)], ['Aguinaldo', $$(a.ag), $$(b.ag)], ['Prima vacacional', $$(a.pv), $$(b.pv)], ['Transporte', $$(a.tr), $$(b.tr)], ['Total', $$(a.tot), $$(b.tot)]]) : '<p class="nota">Cuando el aguinaldo sea correcto verás la tabla completa.</p>', filas: [['Salario diario de A', $$(A.m / 30)], ['Aguinaldo de A', $$(+s.g), ok, `Multiplica el salario diario por ${A.ag} días.`], ['Tu elección', 'Oferta ' + s.o, bien, 'Compara los totales de la tabla, no solo el pago mensual.']] }; } }; };
+      return simular([
+        caso('Mariana: Río Claro o el proyecto lejano', 'La oferta B paga mil pesos más al mes.', { m: 12000, ag: 15, vac: 12, tr: 600 }, { m: 13000, ag: 0, vac: 0, tr: 1500 }, [400, 6000, 12000], 'A deja 144 000 y B 138 000. Además, A incluye seguro social.'),
+        caso('Bruno: dos empleos de nómina', 'La oferta A supera los mínimos de ley.', { m: 10500, ag: 30, vac: 20, tr: 500 }, { m: 11000, ag: 15, vac: 12, tr: 800 }, [5250, 10500, 21000], 'A suma 132 250 y B 129 000. Más días de aguinaldo y menos transporte compensan el sueldo menor.'),
+        caso('Diana: cerca o lejos', 'Las dos son de nómina con prestaciones mínimas.', { m: 9000, ag: 15, vac: 12, tr: 300 }, { m: 10200, ag: 15, vac: 12, tr: 900 }, [300, 4500, 9000], 'Aquí sí conviene B en dinero: 117 720 contra 109 800. Falta valorar el tiempo de traslado y lo que aprenderá.')]); })()],
+    ['Reto final', 'Rumbo definido', 'Seis preguntas del subtema.', 'Lee con calma. Puedes usar calculadora.', cuestionario([
+      ['¿Cuántos días de aguinaldo son el mínimo legal por un año completo?', '15', '6', '12', '30', 'Se pagan antes del 20 de diciembre.'],
+      ['¿Cuántos días de vacaciones corresponden al cumplir un año?', '12 días laborables', '6 días', '15 días naturales', 'Ninguno', 'Aumentan con la antigüedad.'],
+      ['¿Qué recibes durante un periodo de prueba?', 'Salario, seguridad social y prestaciones', 'Solo transporte', 'Nada hasta aprobar', 'La mitad del salario', 'La prueba no suspende tus derechos.'],
+      ['Te presionan para firmar hoy. ¿Qué haces?', 'Pido copia y tiempo para revisarla', 'Firmo para no perder el lugar', 'Firmo sin leer', 'Firmo con otro nombre', 'Una empresa seria acepta que leas lo que firmas.'],
+      ['¿Quién suele darte información nueva sobre vacantes?', 'Personas a las que ves poco', 'Solo tu mejor amigo', 'Nadie', 'Quien vive contigo', 'Los vínculos débiles conectan con otros círculos.'],
+      ['¿Qué facilita una buena carta de recomendación?', 'Enviar tres logros con fechas a quien la firma', 'Escribirla y firmarla tú', 'Pedirla un año después', 'Pedirla sin explicar para qué', 'Con datos, la carta dirá algo concreto.']])]] });
+})();
