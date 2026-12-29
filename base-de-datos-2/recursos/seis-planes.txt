@@ -1,0 +1,36 @@
+﻿BASES DE DATOS II. ACTIVIDAD 3.3, CLÍNICA DE CONSULTAS
+Seis planes reales de EXPLAIN ANALYZE en MySQL 8.4 sobre venta_grande (1 000 000 de filas).
+Para cada uno: ¿cuál es la operación más costosa?, ¿qué causa sospechas?, ¿qué cambiarías?
+En el plan 4 participa cliente_g, una tabla de 20 000 clientes.
+
+===== PLAN 1 =====
+-> Aggregate: sum(venta_grande.total)  (cost=200198 rows=1) (actual time=162..162 rows=1 loops=1)
+    -> Filter: ((year(venta_grande.fecha) = 2025) and (month(venta_grande.fecha) = 12))  (cost=100399 rows=997984) (actual time=0.461..160 rows=31000 loops=1)
+        -> Table scan on venta_grande  (cost=100399 rows=997984) (actual time=0.454..100 rows=1e+6 loops=1)
+
+===== PLAN 2 =====
+-> Aggregate: count(0)  (cost=200198 rows=1) (actual time=170..170 rows=1 loops=1)
+    -> Filter: ((venta_grande.total * 1.16) > 1150)  (cost=100399 rows=997984) (actual time=168..170 rows=8891 loops=1)
+        -> Covering index scan on venta_grande using b1  (cost=100399 rows=997984) (actual time=0.315..76.9 rows=1e+6 loops=1)
+
+===== PLAN 3 =====
+-> Limit: 5 row(s)  (cost=0.453 rows=0.5) (actual time=1001..1001 rows=5 loops=1)
+    -> Filter: (venta_grande.id_cliente = 500)  (cost=0.453 rows=0.5) (actual time=1001..1001 rows=5 loops=1)
+        -> Index scan on venta_grande using a1 (reverse)  (cost=0.453 rows=5) (actual time=0.0556..974 rows=610099 loops=1)
+
+===== PLAN 4 =====
+-> Group aggregate: sum(v.total)  (cost=459674 rows=1) (actual time=1109..1109 rows=1 loops=1)
+    -> Nested loop inner join  (cost=449694 rows=99798) (actual time=0.415..1107 rows=20000 loops=1)
+        -> Table scan on v  (cost=100399 rows=997984) (actual time=0.34..138 rows=1e+6 loops=1)
+        -> Filter: (c.ciudad = 'Puebla')  (cost=0.25 rows=0.1) (actual time=876e-6..878e-6 rows=0.02 loops=1e+6)
+            -> Single-row index lookup on c using PRIMARY (id_cliente=v.id_cliente)  (cost=0.25 rows=1) (actual time=696e-6..723e-6 rows=1 loops=1e+6)
+
+===== PLAN 5 =====
+-> Aggregate: sum(venta_grande.total)  (cost=18685 rows=1) (actual time=7.75..7.75 rows=1 loops=1)
+    -> Filter: ((venta_grande.fecha >= DATE'2025-12-01') and (venta_grande.fecha < DATE'2026-01-01'))  (cost=12485 rows=62004) (actual time=0.344..5.84 rows=31000 loops=1)
+        -> Covering index range scan on venta_grande using a1 over ('2025-12-01' <= fecha < '2026-01-01')  (cost=12485 rows=62004) (actual time=0.34..3.12 rows=31000 loops=1)
+
+===== PLAN 6 =====
+-> Table scan on <temporary>  (actual time=320..320 rows=33 loops=1)
+    -> Aggregate using temporary table  (actual time=320..320 rows=33 loops=1)
+        -> Table scan on venta_grande  (cost=100399 rows=997984) (actual time=0.454..105 rows=1e+6 loops=1)

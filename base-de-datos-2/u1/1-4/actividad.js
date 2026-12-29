@@ -1,0 +1,32 @@
+/* Actividad 1.4 · Semáforos de datos */
+(({ actividad, FARO, consulta, clasificar, cuestionario, sql, carrera, esc }) => {
+const W=(x,t)=>({op:'esc',x,f:(v,a)=>a-1,t}),CM={op:'commit'};const F={op:'lee',x:'libro 103',v:'a',fu:1,t:'SELECT … FOR UPDATE'},M={op:'esc',x:'libro 103',f:v=>v.a-1,t:'Escribe lo leído menos 1'};
+actividad({ id: "1.4", unidad: "Unidad I. Transacciones y control de concurrencia", tema: "Técnicas de control de concurrencia: bloqueos, marcas de tiempo, validación", titulo: "Semáforos de datos",
+  intro: "Coloca candados, provoca un interbloqueo y desármalo con una idea sencilla.",
+  logro: "Aplicas control pesimista y optimista y previenes interbloqueos.",
+  niveles: [
+['Candados en juego','Cerrajero de datos','Resuelve tres carreras con bloqueos.','Observa la tabla: muestra quién bloquea cada dato. Una caja en espera no puede avanzar.',carrera([
+{t:'Lee con intención de escribir',guia:'Las dos cajas usan FOR UPDATE. Consigue que la Caja 2 espere y que la existencia final sea 6.',nivel:'RR',base:{'libro 103':8},A:[F,M,CM],B:[F,M,CM],meta:s=>s.d['libro 103']==6&&!!s.B.espero||'Nadie tuvo que esperar: corrieron por turnos.',sol:'ABAABB',pista:'Deja que ambas intenten leer antes de que la Caja 1 confirme.',e:'La Caja 2 leyó 7, no 8, porque esperó al dato vigente.'},
+{t:'Provoca un interbloqueo',guia:'La Caja 1 vende los libros 101 y 103. La Caja 2 vende los mismos, en orden contrario. Haz que ninguna pueda avanzar.',nivel:'RR',base:{'libro 101':12,'libro 103':8},A:[W('libro 101','Descuenta 101'),W('libro 103','Descuenta 103'),CM],B:[W('libro 103','Descuenta 103'),W('libro 101','Descuenta 101'),CM],meta:s=>s.muerto||'Esta vez no se formó el ciclo.',sol:'ABABA',pista:'Cada caja debe tomar su primer libro antes de pedir el segundo.',e:'El servidor detectó el ciclo, canceló a una con el error 1213 y la otra terminó. La cancelada debe reintentarse completa.'},
+{t:'Desarma el ciclo',guia:'Ahora las dos toman primero el 101 y después el 103. Intenta bloquearlas: habrá una espera, pero ambas ventas deben confirmarse.',nivel:'RR',base:{'libro 101':12,'libro 103':8},A:[W('libro 101','Descuenta 101'),W('libro 103','Descuenta 103'),CM],B:[W('libro 101','Descuenta 101'),W('libro 103','Descuenta 103'),CM],meta:s=>!s.muerto&&(s.A.espero||s.B.espero)?true:'Corrieron por turnos. Haz que una espere a la otra.',sol:'ABAABB',pista:'Avanza la Caja 1, luego la 2, y deja que la 1 termine.',e:'Con el mismo orden de acceso, el ciclo es imposible.'}])],
+['Marca de tiempo','Juez del tiempo','Decide si cada operación continúa o se reinicia.','Regla: se reinicia quien llega tarde. No puede leer lo que escribió una más joven, ni escribir lo que ya leyó o escribió una más joven. El número mayor es la más joven.',clasificar(['Continúa|Llegó a tiempo','Se reinicia|Llegó tarde'],[
+['El dato fue escrito por T8. T10 quiere leerlo.',0,'T8 es más antigua que T10: no hay conflicto.'],
+['El dato fue escrito por T15. T10 quiere leerlo.',1,'Lo escribió una más joven. T10 llegó tarde.'],
+['El dato fue leído por T12. T10 quiere escribirlo.',1,'T12 ya usó el valor anterior.'],
+['El dato fue leído por T9 y escrito por T7. T10 quiere escribirlo.',0,'Nadie más joven lo ha tocado.'],
+['El dato fue leído por T20 y escrito por T5. T18 quiere leerlo.',0,'Solo importa quién escribió: T5 es anterior.'],
+['El dato fue escrito por T21. T20 quiere escribirlo.',1,'Una más joven ya escribió.'],
+['El dato fue leído por T30. T31 quiere escribirlo.',0,'T31 es la más joven.'],
+['El dato fue leído por T44. T43 quiere escribirlo.',1,'Se aborta y vuelve a empezar con un número nuevo.']])],
+['Guarda si nadie cambió','Editora optimista','Practica la columna de versión en SQL.','La tabla libro tiene una columna version. Leíste el libro 103 cuando su versión era 1.',sql([
+{t:'Guarda con versión',guia:'Cambia el precio del libro 103 a 465 solo si su versión sigue en 1, y aumenta la versión.',base:FARO+'ALTER TABLE libro ADD COLUMN version INT NOT NULL DEFAULT 1;',ini:'UPDATE libro SET precio = 465\nWHERE id_libro = 103;',sol:'UPDATE libro SET precio = 465, version = version + 1\nWHERE id_libro = 103 AND version = 1;',pista:'La versión aparece dos veces: se suma en SET y se compara en WHERE.',e:'Una fila afectada significa que nadie se adelantó.',ver:'SELECT id_libro, precio, version FROM libro',usa:[[/where[\s\S]*version\s*=\s*1/i,'Falta comparar la versión en el WHERE.']]},
+{t:'Alguien se adelantó',guia:'Otra persona ya guardó: el libro 103 está en la versión 2 con precio 470. Consulta su precio y versión actuales para decidir de nuevo.',base:FARO+'ALTER TABLE libro ADD COLUMN version INT NOT NULL DEFAULT 1; UPDATE libro SET precio = 470, version = 2 WHERE id_libro = 103;',ini:'UPDATE libro SET precio = 465, version = version + 1\nWHERE id_libro = 103 AND version = 1;\n-- 0 filas. ¿Y ahora?\n',sol:'SELECT precio, version FROM libro WHERE id_libro = 103;',pista:'Vuelve a leer las dos columnas.',e:'Con 0 filas no se insiste: se vuelve a leer y se decide con el dato vigente.'}])],
+['Reto final','Maestría en bloqueos','Responde seis preguntas.','Lee con calma. Al contestar verás la explicación.',cuestionario([
+['¿Qué par de bloqueos es compatible?','Compartido con compartido','Compartido con exclusivo','Exclusivo con exclusivo','Ninguno','Varios pueden leer; quien escribe necesita estar solo.'],
+['Un formulario web queda abierto 20 minutos. Conviene:','Control optimista con versión','FOR UPDATE durante los 20 minutos','Bloquear la tabla','Apagar autocommit','No se retiene ningún bloqueo mientras la persona escribe.'],
+['Aparecen 60 interbloqueos por hora en pedidos con varios productos. ¿Primer remedio?','Actualizar los productos siempre en el mismo orden','Subir el tiempo de espera','Quitar las claves primarias','Comprar más memoria','El tiempo de espera no rompe un ciclo.'],
+['¿Qué logra MVCC?','Quien lee no bloquea a quien escribe','Que no existan versiones','Que nadie escriba','Que se borren los índices','Cada consulta lee una versión estable.'],
+['FOR UPDATE con NOWAIT:','Avisa de inmediato si el dato está ocupado','Espera 50 segundos','Ignora los bloqueos y escribe','Borra la fila ocupada','Permite ofrecer otra opción sin hacer esperar.'],
+['¿Qué se hace al recibir el error 1213?','Reintentar la transacción completa','Repetir solo la última instrucción','Confirmar lo que quedó','Ignorarlo','El servidor ya deshizo todos sus cambios.']])]
+] });
+})(BD);
