@@ -22,4 +22,4 @@ const niveles = [
     ['La carga es de 50 kg. ¿Qué escribes en newtons?', ['Unos 490 N', '50 N', '5 N', '4,900 N'], '50 × 9.81 = 490.5.'],
     ['La tensión en una esquina viva crece al refinar la malla. ¿Qué es?', ['Una singularidad', 'Un éxito', 'El límite elástico', 'Un error de color'], 'En la realidad hay un radio y algo de deformación local.'],
     ['¿Qué pasa si se rebasa el límite elástico?', ['La deformación es permanente', 'Nada', 'La pieza se encoge', 'Aumenta el factor de seguridad'], 'La pieza ya no recupera su forma.']]))];
-INSUCO.iniciar({ id: "6.4", unidad: "Unidad VI. Funciones avanzadas y aplicaciones", tema: "Análisis de tensión básica con SolidWorks Simulation", titulo: "¿Resiste o se rompe?", intro: "Cambia carga, material y sección, observa la tensión y logra un factor de seguridad correcto.", logro, niveles });
+INSUCO.iniciar({ id: "6.4", unidad: "Unidad VI. Funciones avanzadas y aplicaciones", tema: "Análisis de tensión básica con SolidWorks Simulation", titulo: "¿Resiste o se rompe?", intro: "Cambia carga, largo y sección, observa la tensión y logra un factor de seguridad correcto.", logro, niveles });

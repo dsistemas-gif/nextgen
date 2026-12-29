@@ -26,4 +26,4 @@ const niveles = [
     ['¿Por qué no pedir ±0.01 en todas las cotas?', ['Aumenta el costo sin mejorar la función', 'Es ilegal', 'No cabe en la hoja', 'Pesa más'], 'La precisión se paga con máquinas, tiempo e inspección.'],
     ['¿Desde dónde conviene acotar varios barrenos?', ['Desde una referencia común', 'Cada uno desde el anterior', 'Desde el margen de la hoja', 'Desde el título'], 'Así no se acumulan errores.'],
     ['El plano obliga al operario a sumar tres cotas para cortar. ¿Qué falta?', ['La cota total', 'Más color', 'Otra escala', 'Un globo'], 'Nadie debería calcular para fabricar.']]))];
-INSUCO.iniciar({ id: "5.3", unidad: "Unidad V. Creación de dibujos de ingeniería", tema: "Acotación de dibujos según normas (ISO, ANSI)", titulo: "Inspector de cotas", intro: "Encuentra los errores de un plano, calcula tolerancias y elige la norma correcta.", logro, niveles });
+INSUCO.iniciar({ id: "5.3", unidad: "Unidad V. Creación de dibujos de ingeniería", tema: "Acotación de dibujos según normas (ISO, ANSI)", titulo: "Inspector de cotas", intro: "Encuentra los errores de un plano, calcula tolerancias y reconoce las reglas de cada norma.", logro, niveles });

@@ -23,4 +23,4 @@ const niveles = [
     ['¿Qué contiene la lista de cortes?', ['Cantidad, perfil, longitud y ángulos', 'Precios de venta', 'Vistas', 'Colores'], 'Es la BOM de la estructura.'],
     ['¿Para qué sirve una cartela?', ['Reforzar una esquina', 'Cerrar un tubo', 'Medir', 'Pintar'], 'Es una placa triangular.'],
     ['¿Por qué usar cordones intermitentes?', ['Reducen calor y deformación', 'Son más vistosos', 'Son obligatorios', 'Eliminan el plano'], 'Se usan cuando la carga lo permite.']]))];
-INSUCO.iniciar({ id: "6.3", unidad: "Unidad VI. Funciones avanzadas y aplicaciones", tema: "Diseño de estructuras soldadas y símbolos de soldadura", titulo: "Taller de estructuras", intro: "Construye un bastidor, elige las esquinas, optimiza cortes y coloca los símbolos.", logro, niveles });
+INSUCO.iniciar({ id: "6.3", unidad: "Unidad VI. Funciones avanzadas y aplicaciones", tema: "Diseño de estructuras soldadas y símbolos de soldadura", titulo: "Taller de estructuras", intro: "Dimensiona un bastidor en 3D, controla su peso y calcula cortes y soldadura.", logro, niveles });

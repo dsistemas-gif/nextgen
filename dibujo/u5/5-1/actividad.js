@@ -24,4 +24,4 @@ const niveles = [
     ['¿Cuántas vistas suele necesitar un eje cilíndrico acotado con Ø?', ['Una', 'Tres', 'Seis', 'Cuatro'], 'El símbolo Ø ya dice que es redondo.'],
     ['Una cara inclinada de 50 mm se ve de 43.3 mm en la planta. ¿Cuál es su medida real?', ['50 mm', '43.3 mm', '93.3 mm', '25 mm'], '50 × cos(30°) = 43.3: la planta la acorta.'],
     ['Cambias la pieza. ¿Qué pasa con las vistas del dibujo?', ['Se actualizan', 'Se borran', 'Quedan iguales', 'Cambian de diedro'], 'Están ligadas al modelo.']]))];
-INSUCO.iniciar({ id: "5.1", unidad: "Unidad V. Creación de dibujos de ingeniería", tema: "Creación de vistas estándar y auxiliares en dibujos", titulo: "El diedro correcto", intro: "Gira la pieza, identifica cada vista y colócala en su lugar según el sistema.", logro, niveles });
+INSUCO.iniciar({ id: "5.1", unidad: "Unidad V. Creación de dibujos de ingeniería", tema: "Creación de vistas estándar y auxiliares en dibujos", titulo: "El diedro correcto", intro: "Coloca cada vista según el sistema y gira una pieza hasta ver su cara en verdadera magnitud.", logro, niveles });
