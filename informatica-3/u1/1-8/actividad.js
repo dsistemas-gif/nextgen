@@ -1,0 +1,11 @@
+/* 1.8 Autorrelleno */
+const { V, HOJA, miles, pesos, dma, fecha, calc, tablaXL, lista, grafico, dinamica, formulas, localizar, sim, taller, formato, clas, orden } = XL, { encontrar, calcular, tabla, barra, esc } = INSUCO;
+const act = c => XL.act('1.8', "Autorrelleno", "Continúa la serie", c);
+const S = (t, ini, pide, r, pista, e) => ({ t, vista: tablaXL([['Serie'], ...ini.map(x => [x]), ...Array(5 - ini.length).fill(['▼'])], { meta: ['A6'] }), pide, r, pista, e, tol: .001 });
+act({ i: 'Predice qué escribirá Excel al arrastrar el controlador de relleno.', l: 'Ya puedes anticipar una serie antes de arrastrar.', n: 'Predictor de series', r: 'Calcula el valor de la celda marcada en cuatro series.', g: 'Seleccionas las celdas con dato y arrastras hasta la fila 6. ¿Qué aparece ahí?',
+  m: calcular([S('Seleccionas 10 y 15', [10, 15], 'Valor de A6', 30, 'El paso es 15 − 10.', 'La serie es 10, 15, 20, 25, 30.'), S('Seleccionas solo el número 7', [7], 'Valor de A6', 7, 'Un solo número no muestra ningún paso.', 'Excel lo copia. Para continuar la serie, usa dos números o el botón de opciones.'),
+    S('Seleccionas 100 y 88', [100, 88], 'Valor de A6', 52, 'El paso puede ser negativo.', 'La serie baja de 12 en 12: 100, 88, 76, 64, 52.'), S('Seleccionas la fecha 28/03/2026', ['28/03/2026'], 'Número de día que aparece en A6', 1, 'Una fecha avanza un día. Marzo tiene 31.', 'La serie es 28, 29, 30, 31 de marzo y 1 de abril.')]),
+  q: [['¿Dónde está el controlador de relleno?', ['Esquina inferior derecha de la selección', 'Barra de fórmulas', 'Encabezado de la fila', 'Esquina superior izquierda'], 'Es el cuadrito que cambia el puntero a una cruz.'],
+    ['Escribes «Ana R.» junto a «Ana Ruiz» y Excel propone el resto. ¿Qué usó?', ['Relleno rápido', 'Transponer', 'Combinar celdas', 'Un filtro'], 'Reconoce el patrón a partir del ejemplo.'],
+    ['Corriges un nombre después de usar Relleno rápido. ¿Qué pasa con el resultado?', ['No se actualiza', 'Se actualiza solo', 'Da error', 'Se borra'], 'Relleno rápido escribe texto fijo, no una fórmula.'],
+    ['Arrastras una celda que dice «lunes». ¿Qué aparece debajo?', ['martes', 'lunes', '1', 'domingo'], 'Excel conoce las listas de días y meses.']] });
