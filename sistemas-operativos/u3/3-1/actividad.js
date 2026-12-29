@@ -1,0 +1,21 @@
+const { actividad, guiado, huecos, calcula, decide } = SO;
+const llegan = [['P1', 212], ['P2', 417], ['P3', 112]];
+actividad('3.1', {
+  intro: 'Administra un edificio de memoria. Los inquilinos piden espacio seguido y tú decides dónde caben.', logro: 'Ya entiendes por qué 300 MB libres pueden no servir.', insignia: 'Administradora del edificio',
+  niveles: [
+    ['Asigna los huecos', 'Casera precisa', 'Tres reglas de colocación.', 'Aplica la regla de cada caso, aunque otra te parezca mejor.', guiado([
+      huecos('primer', [120, 450, 200, 320], [['P1', 180], ['P2', 300], ['P3', 260]], 'Primer ajuste', 'Toma el primer hueco donde quepa.'), huecos('mejor', [120, 450, 200, 320], [['P1', 180], ['P2', 300], ['P3', 260]], 'Mejor ajuste con los mismos procesos', 'Toma el hueco más pequeño que alcance.'), huecos('peor', [120, 450, 200, 320], [['P1', 180], ['P2', 300], ['P3', 260]], 'Peor ajuste con los mismos procesos', 'Toma siempre el hueco más grande.')])],
+    ['Traduce direcciones', 'Traductora MMU', 'Base, límite y fragmentación.', 'Física = base + lógica, siempre que la lógica sea menor que el límite.', calcula(
+      ['Dirección física', [['Base', '30 000'], ['Límite', '8 000'], ['Dirección lógica', '2 450']], 'Dirección física', 32450, 'Comprueba el límite y suma la base.', '2 450 es menor que 8 000. 30 000 + 2 450 = 32 450.'], ['La última posición válida', [['Base', '50 000'], ['Límite', '6 000']], 'Última dirección física del proceso', 55999, 'Las lógicas van de 0 a 5 999.', '50 000 + 5 999 = 55 999. La 56 000 pertenece a otro.', .4], ['Fragmentación interna', [['Partición', '64 MB'], ['Proceso', '41 MB']], 'MB desperdiciados', 23, 'Resta lo usado a lo asignado.', '64 − 41 = 23 MB dentro de la partición.'], ['Fragmentación externa', [['Huecos', '90, 60 y 130 MB'], ['Llega un proceso de', '200 MB']], 'MB libres en total', 280, 'Suma los tres huecos.', 'Hay 280 MB, pero ninguno de los huecos alcanza 200.'])],
+    ['¿Conviene compactar?', 'Mudanza inteligente', 'Tres decisiones.', 'Compactar detiene a los procesos mientras se copia la memoria.', decide(
+      ['Servidor de una clínica en horario de consulta', 'Falta espacio para un informe que no es urgente. Mover 6 GB detendría el servicio varios segundos.', [['c', '¿Compactas ahora?', ['Sí', 'No'], 'No', 'el informe puede esperar.'], ['q', '¿Qué haces?', ['Lo programas de noche', 'Apagas el servidor', 'Borras expedientes'], 'Lo programas de noche', 'busca el momento con menos impacto.']], 'El costo se paga cuando nadie espera.'],
+      ['Equipo de pruebas sin usuarios', 'Hay 500 MB libres en ocho huecos y llega un proceso de 400 MB.', [['c', '¿Compactas ahora?', ['Sí', 'No'], 'Sí', 'nadie usa el equipo y el espacio alcanza.'], ['f', '¿Qué fragmentación corriges?', ['Externa', 'Interna'], 'Externa', 'el espacio está entre procesos, no dentro.']], 'Al juntar los huecos se obtiene un bloque de 500 MB.'],
+      ['Un sistema nuevo desde cero', 'Quieres evitar que el problema se repita.', [['c', '¿Qué diseño eliges?', ['Paginación', 'Particiones fijas', 'Compactar cada minuto'], 'Paginación', 'deja de exigir espacio continuo.'], ['f', '¿Qué desperdicio queda?', ['Algo de interna', 'Mucha externa', 'Ninguno'], 'Algo de interna', 'la última página rara vez se llena.']], 'La paginación elimina la fragmentación externa.'])]],
+  quiz: [
+    ['¿Quién traduce direcciones en cada acceso?', 'La MMU', 'El disco', 'El usuario', 'El shell', 'Es parte del procesador.'],
+    ['Una dirección lógica igual al límite es…', 'inválida', 'válida', 'la primera', 'física', 'Debe ser estrictamente menor.'],
+    ['El mejor ajuste suele dejar…', 'sobras muy pequeñas', 'huecos enormes', 'ninguna sobra', 'más procesos que memoria', 'Esas sobras casi no se aprovechan.'],
+    ['Pedir 13 KB y recibir 16 produce fragmentación…', 'interna', 'externa', 'circular', 'lógica', 'El desperdicio está dentro de lo asignado.'],
+    ['¿Qué hace el sistema si un programa rebasa su límite?', 'Lo detiene con un error de protección', 'Le da más memoria sin avisar', 'Apaga el equipo', 'Suspende a los demás hasta que termine', 'Así protege a los demás.'],
+    ['¿Cuál es el costo de compactar?', 'Copiar memoria mientras nadie avanza', 'Perder la mitad del disco', 'Aumentar la fragmentación interna', 'Reinstalar el sistema', 'Por eso se evita en momentos críticos.']]
+});
