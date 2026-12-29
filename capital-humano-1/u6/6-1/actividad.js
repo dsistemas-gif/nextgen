@@ -1,0 +1,36 @@
+const { iniciar, cuestionario, rondas, clasificar, simulador, tabla, barra } = INSUCO;
+const RC = [{ n: 'Capacitar', d: 'No sabe hacerlo' }, { n: 'Quitar el obstáculo', d: 'Sabe, pero algo se lo impide' }, { n: 'Aclarar', d: 'No sabía qué se esperaba' }];
+const pz = ['Encuesta al terminar', 'Prueba antes y después', 'Observación a las seis semanas', 'Indicador del área'];
+const FM = [{ k: 'dia', n: 'Conferencia de ocho horas' }, { k: 'pra', n: 'Práctica guiada con casos' }, { k: 'gui', n: 'Guía de una página' }, { k: 'vid', n: 'Video sin ejercicios' }];
+const EV = [{ k: 'asi', n: 'Lista de asistencia' }, { k: 'fel', n: 'Encuesta de satisfacción' }, { k: 'obs', n: 'Observar la tarea en el puesto' }, { k: 'dip', n: 'Entregar diploma' }];
+const cur = (t, nota, f, e) => ({ t, nota, sol: { f, v: 'obs' }, e, grupos: [{ id: 'f', n: 'Formato', ops: FM }, { id: 'v', n: 'Evidencia principal', ops: EV }], evaluar(s) { const a = s.f === f, b = s.v === 'obs'; return { ok: a && b, msg: !a ? 'Compara el formato con lo que la persona necesita hacer.' : 'Esa evidencia no demuestra que la tarea mejoró.', vista: barra('Uso en el trabajo', a ? 80 : 25, 100, a ? '80%' : '25%', !a) + tabla([['Evidencia', b ? 'Conducta' : 'No comprueba la conducta', b]]) }; } });
+iniciar({
+  id: '6.1', unidad: 'Unidad VI. Subsistema de desarrollo de recursos humanos', tema: 'Capacitación y desarrollo del personal', titulo: '¿Curso o causa?',
+  intro: 'Llegan solicitudes de cursos para todo. Tu trabajo es descubrir cuáles resuelven algo y cuáles solo gastan dinero.',
+  logro: 'Ya puedes diagnosticar una brecha y comprobar si la capacitación cambió el trabajo.',
+  niveles: [
+    { nombre: 'Filtra las solicitudes', insignia: 'Diagnosticador', resumen: 'Decide qué necesita cada persona.', guia: 'Pregunta clave: si su empleo dependiera de ello, ¿podría hacerlo hoy?', montar: clasificar(RC, [
+      { t: '«Llegó un sistema de inventario que nadie ha usado»', g: 0, e: 'Falta una habilidad nueva.' }, { t: '«Sabe registrar la venta, pero la terminal se traba»', g: 1, e: 'El equipo es el obstáculo.' }, { t: '«Nadie le dijo que debía avisar de la falla»', g: 2, e: 'Hace falta explicar el estándar.' }, { t: '«Ofrece disculpas porque no tiene permiso para devolver dinero»', g: 1, e: 'Le falta autoridad, no un curso de amabilidad.' }, { t: '«No sabe leer el tablero de indicadores»', g: 0, e: 'Se aprende con demostración y práctica.' }, { t: '«Tenía otra versión del formato»', g: 2, e: 'Aclara cuál es la vigente.' }, { t: '«Omite la revisión cuando atiende a 60 personas por hora»', g: 1, e: 'Conoce el paso; la carga se lo impide.' }]) },
+    { nombre: 'Diseña al revés', insignia: 'Diseñador instruccional', resumen: 'Elige formato y evidencia para tres necesidades.', guia: 'Empieza por la conducta que quieres ver en el trabajo.', montar: simulador([
+      cur('Restaurar una base de datos en menos de 20 minutos', 'Diez personas deben hacerlo en una emergencia.', 'pra', 'La práctica guiada se parece a la tarea. La observación comprueba si pueden hacerla.'),
+      cur('Recordar siete pasos que ya dominan, pero usan dos veces al año', 'No necesitan otro curso largo.', 'gui', 'Una guía disponible en el momento es más útil que recordar todo de memoria.'),
+      cur('Atender una queja con calma y registrar la solución', 'Saben la teoría, pero nunca la han ensayado.', 'pra', 'Los casos simulados permiten equivocarse sin dañar a un cliente.')]) },
+    { nombre: '¿Sirvió el curso?', insignia: 'Evaluador de formación', resumen: 'Ordena evidencias y calcula el retorno.', guia: 'Una sala contenta no prueba que el trabajo cambió.', montar: rondas([{ t: 'Curso de captura', pasos: [
+      { q: 'A las personas les gustó el curso. ¿Qué nivel comprobaste?', vista: tabla(pz.map((x, i) => [x, i === 0 ? 'Lista' : 'Pendiente', i === 0])), o: ['1. Reacción', '2. Aprendizaje', '3. Conducta', '4. Resultados'], fijo: 1, e: 'Solo sabes qué opinaron.' },
+      { q: 'El promedio pasó de 5.5 a 8.5. ¿Qué nivel es?', vista: barra('Antes', 5.5, 10, '5.5', 1) + barra('Después', 8.5, 10, '8.5'), o: ['1. Reacción', '2. Aprendizaje', '3. Conducta', '4. Resultados'], fijo: 1, e: 'La prueba muestra aprendizaje.' },
+      { q: 'A las seis semanas ocho de diez aplican el método. ¿Qué nivel es?', vista: barra('Lo aplican', 8, 10, '8 de 10'), o: ['1. Reacción', '2. Aprendizaje', '3. Conducta', '4. Resultados'], fijo: 1, e: 'Observaste lo que hacen en su trabajo.' },
+      { q: 'Los errores bajan de 60 a 24. ¿Cuál es la reducción?', vista: barra('Antes', 60, 60, '60', 1) + barra('Después', 24, 60, '24'), o: ['60%', '36%', '40%', '24%'], fijo: 1, e: '36 ÷ 60 = 60%. Es el nivel 4.' },
+      { q: 'Costó $18 000 y ahorró $32 400. ¿Cuál es el retorno?', vista: tabla([['Costo', '$18 000'], ['Beneficio', '$32 400']]), o: ['80%', '180%', '55%', '14%'], fijo: 1, e: '(32 400 − 18 000) ÷ 18 000 = 80%.' },
+      { q: 'El mismo mes cambió la pantalla de captura. ¿Qué dices?', vista: tabla([['Curso', 'Marzo'], ['Pantalla nueva', 'Marzo']]), o: ['El curso quizá explica solo una parte', 'Todo fue por el curso', 'El curso no sirvió', 'Se oculta el dato'], e: 'Dos cambios al mismo tiempo impiden atribuir todo el efecto a uno.' }] }], { valor: 6 }) },
+    { nombre: 'Reto final', insignia: 'Diseñador de aprendizaje', resumen: 'Ocho preguntas del tema.', guia: 'Lee todas las opciones antes de responder.', montar: cuestionario([
+      { q: '¿Qué compara un diagnóstico de necesidades?', o: ['Lo requerido con lo que ocurre', 'Dos cursos', 'Dos personas', 'El costo con el sueldo'], e: 'La diferencia se llama brecha.' },
+      { q: '¿En qué tres niveles se estudia una necesidad?', o: ['Organización, puesto y persona', 'Alto, medio y bajo', 'Ventas, compras y nómina', 'Pasado, presente y futuro'], e: 'Cada nivel usa fuentes distintas.' },
+      { caso: 'Tres cursos de servicio y las quejas siguen igual.', q: '¿Qué investigas?', o: ['Si el personal tiene autoridad y medios para resolver', 'Un cuarto curso', 'Quién sonríe menos', 'El color del diploma'], e: 'La repetición sin efecto sugiere otra causa.' },
+      { q: '¿Cuál es un buen objetivo?', o: ['Restaurará una base de prueba en menos de 20 minutos con la guía disponible', 'Conocerá la tecnología', 'Entenderá los respaldos', 'Será mejor persona'], e: 'Incluye conducta, condiciones y calidad.' },
+      { q: '¿Qué mide el nivel 3 de Kirkpatrick?', o: ['Conducta en el trabajo', 'Satisfacción', 'Examen del curso', 'Ganancias'], e: 'Se observa cuando la persona regresa a su puesto.' },
+      { q: '¿Qué ayuda a que se use lo aprendido?', o: ['Apoyo de la jefatura y oportunidad de practicar', 'Más diapositivas', 'Una ceremonia', 'Terminar tarde'], e: 'Salas y colaboradores destacan el entorno posterior.' },
+      { q: '¿Qué documento reconoce la capacitación aprobada en México?', o: ['Constancia de competencias o de habilidades laborales', 'Título profesional', 'Recibo de nómina', 'Cartilla'], e: 'Se emite en el formato DC-3.' },
+      { caso: '«Las personas mayores no aprenden sistemas».', q: '¿Cómo respondes?', o: ['Es un prejuicio; se diseña práctica y apoyo adecuados', 'Es verdad científica', 'Se les excluye', 'Se les jubila'], e: 'Su experiencia puede ser decisiva para el proyecto.' }
+    ]) }
+  ]
+});
