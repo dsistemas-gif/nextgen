@@ -1,0 +1,20 @@
+(() => {
+const { actividad, decidir, cuestionario, ordenar } = DIN;
+actividad({ id: '1.3', unidad: 'Unidad I. Introducción', tema: 'Papel estratégico', titulo: 'RH en la mesa directiva',
+  intro: 'El director tiene una meta y tú tienes la palabra. Conecta el objetivo con la gente y convence con números.',
+  logro: 'Traduces objetivos de negocio a acciones de RH y las respaldas con indicadores.',
+  niveles: [
+    ['De la meta al dato', 'Cadena completa', 'Ordena dos rutas.', 'Elige siempre lo que sigue.', ordenar([
+      ['Vender servicios de inteligencia artificial', 'La dirección anuncia el objetivo', 'Se revisa si la acción funcionó', 'Antes de actuar hay que saber qué falta.', [['Definir qué debe saber hacer la gente', 'El objetivo se vuelve capacidad.'], ['Comparar con lo que ya sabe el personal', 'Así aparece la brecha.'], ['Elegir entre capacitar y contratar', 'Es la acción de RH.'], ['Medir personas certificadas al mes', 'El indicador muestra el avance.']]],
+      ['Calcular lo que cuesta la rotación', 'Tienes los datos del año', 'Presentas una propuesta', 'No puedes sacar el porcentaje sin el promedio.', [['Promediar la plantilla inicial y final', '62 y 58 dan 60.'], ['Contar las separaciones', 'Fueron 9.'], ['Dividir y multiplicar por 100', '9 ÷ 60 × 100 = 15%.'], ['Multiplicar las salidas por el costo de reemplazo', '9 × 40 000 = 360 000.']]]])],
+    ['Consejo directivo', 'Socio estratégico', 'Elige acciones para tres empresas.', 'La práctica y el indicador deben apoyar la estrategia.', decidir([
+      ['Supermercado que compite por precio', 'Los clientes se quejan de filas de 15 minutos.', [['Práctica de RH', [['Turnos que cubran las horas de más venta', '', 'Hay cajas abiertas cuando hacen falta', 1], ['Programa de liderazgo de lujo', '', 'No reduce las filas', 0], ['Selección de artistas', '', 'No es lo que pide la estrategia', 0]]], ['Indicador', [['Minutos de espera en caja', '', 'Mide lo que siente el cliente', 1], ['Diplomas entregados', '', 'No muestra si hay menos fila', 0]]]], 'La estrategia de costo bajo necesita eficiencia y cobertura.'],
+      ['Estudio de diseño que compite por originalidad', 'Los clientes dicen que todo se parece.', [['Práctica de RH', [['Tiempo protegido para experimentar', '', 'Surgen ideas nuevas', 1], ['Bono por terminar antes', '', 'Se repite lo conocido', 0]]], ['Indicador', [['Proyectos nuevos aprobados por clientes', '', 'Mide originalidad útil', 1], ['Horas sentados', '', 'Mide presencia y no creatividad', 0]]]], 'La diferenciación necesita creatividad y calidad.'],
+      ['Empresa que abrirá tres sucursales', 'Necesita gerentes en ocho meses.', [['Práctica de RH', [['Preparar a supervisores actuales', '', 'Habrá gerentes que conocen la empresa', 1], ['Esperar a la inauguración', '', 'Abrirán sin gerentes', 0]]], ['Indicador', [['Candidatos listos por cada puesto', '', 'Avisa a tiempo si faltan', 1], ['Ventas del año pasado', '', 'No dice si hay gerentes', 0]]]], 'El crecimiento exige cubrir puestos antes de necesitarlos.']])],
+    ['Reto final', 'Voz con datos', 'Cinco preguntas del subtema.', 'Haz las cuentas con calma.', cuestionario([
+      ['Plantilla promedio de 80 y 12 separaciones. ¿Rotación?', '15%', '12%', '9.6%', '68%', '12 ÷ 80 × 100 = 15.'],
+      ['¿Qué papel de Ulrich se ocupa de que el cambio funcione?', 'Agente de cambio', 'Experto administrativo', 'Auditor fiscal', 'Vendedor', 'Los otros son socio estratégico, experto administrativo y defensor de los empleados.'],
+      ['Según Barney, ¿qué recurso da ventaja duradera?', 'El valioso, escaso y difícil de imitar o sustituir', 'El más barato', 'El más nuevo', 'El que todos tienen', 'Un equipo que colabora cumple las condiciones.'],
+      ['¿Qué frase convence más a una directora?', 'Este curso bajaría los errores de 12 a 6 por entrega', 'Necesitamos un curso', 'Todos tienen cursos', 'El curso está de moda', 'Habla de un resultado del negocio.'],
+      ['El indicador mejora, pero el objetivo no. ¿Qué significa?', 'La acción elegida no era la correcta', 'Todo va bien', 'Hay que ocultarlo', 'Sobra el objetivo', 'Se revisa la cadena desde el objetivo.']])]] });
+})();

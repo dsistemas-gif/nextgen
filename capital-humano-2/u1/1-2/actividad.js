@@ -1,0 +1,20 @@
+(() => {
+const { actividad, decidir, clasificar, cuestionario } = DIN;
+actividad({ id: '1.2', unidad: 'Unidad I. Introducción', tema: 'Funciones de la ARH', titulo: 'El equipo de RH',
+  intro: 'Es lunes y la bandeja de RH está llena. Lleva cada tarea a su función y arma el área que necesita cada empresa.',
+  logro: 'Reconoces las cinco funciones y sabes priorizarlas según el problema.',
+  niveles: [
+    ['Bandeja del lunes', 'Todo en su lugar', 'Asigna diez tareas.', '¿A qué función pertenece?', clasificar(['Dotación', 'Desarrollo', 'Remuneración', 'Seguridad y salud', 'Relaciones'], [
+      ['Publicar una vacante', 0, 'Atrae candidatos.'], ['Simulacro de evacuación', 3, 'Previene daños.'], ['Calcular el aguinaldo', 2, 'Es una prestación en dinero.'], ['Programa para futuras líderes', 1, 'Prepara para otra responsabilidad.'], ['Atender una queja por trato injusto', 4, 'Cuida la relación con el personal.'],
+      ['Describir un puesto nuevo', 0, 'El análisis de puestos abre la dotación.'], ['Reunión con el sindicato', 4, 'Son relaciones laborales.'], ['Curso del nuevo sistema', 1, 'Es capacitación.'], ['Revisar la silla y el monitor', 3, 'La ergonomía cuida la salud.'], ['Definir un bono trimestral', 2, 'Es un incentivo económico.']])],
+    ['Arma el área', 'Prioridad correcta', 'Decide para tres empresas.', 'Lee la señal de alarma y elige la función y la forma de cubrirla.', decidir([
+      ['Hotel de 120 empleados', 'La única persona de RH corrige la nómina a mano y los puestos tardan 70 días en cubrirse.', [['¿Qué se saca de su escritorio?', [['La nómina, con un sistema o un proveedor', '', 'Libera casi todo su tiempo', 1], ['El reclutamiento', '', 'Seguiría atrapada en la nómina', 0], ['Las quejas', '', 'La gente se quedaría sin atención', 0]]], ['¿A qué dedica el tiempo?', [['A cubrir vacantes', '', 'Baja el tiempo de cobertura', 1], ['A más formatos', '', 'Nada mejora', 0]]]], 'Una tarea rutinaria no debe devorar a las demás funciones.'],
+      ['Taller con cinco accidentes en un año', 'Trabajan 35 personas y nadie lleva registro.', [['Función prioritaria', [['Seguridad y salud', '', 'Atiende el daño más grave', 1], ['Remuneración', '', 'Pagar más no evita accidentes', 0], ['Desarrollo', '', 'Un curso solo no corrige las máquinas', 0]]], ['Perfil', [['Una persona especialista en seguridad', '', 'Sabe identificar y controlar riesgos', 1], ['Alguien de nómina', '', 'No conoce los riesgos', 0]]]], 'La gravedad del daño define la prioridad.'],
+      ['Empresa nueva de 12 personas', 'Crecerá a 25 en un año y tiene poco dinero.', [['¿Qué perfil contrata?', [['Una persona generalista', '', 'Atiende varias funciones', 1], ['Cinco especialistas', '', 'Más caro de lo que puede pagar', 0]]], ['Primera tarea', [['Plan de contratación y contratos', '', 'Prepara el crecimiento', 1], ['Negociación colectiva', '', 'Todavía no hay sindicato', 0]]]], 'En empresas pequeñas conviene un perfil generalista.']])],
+    ['Reto final', 'Cinco funciones', 'Cinco preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['¿Cuáles son las cinco funciones?', 'Dotación, desarrollo, remuneración, seguridad y relaciones', 'Ventas, compras, nómina, fiestas y quejas', 'Planear, organizar, dirigir, controlar y pagar', 'Reclutar, contratar, pagar, multar y despedir', 'Son también el orden del libro.'],
+      ['Los errores se repiten en un puesto. ¿Qué función revisas primero?', 'Desarrollo', 'Remuneración', 'Seguridad', 'Relaciones', 'Puede faltar capacitación.'],
+      ['¿Qué hace un especialista?', 'Domina una función', 'Atiende todas', 'Dirige la empresa', 'Solo archiva', 'Es común en empresas grandes.'],
+      ['Seis de diez renuncias mencionan aburrimiento. ¿Qué conviene?', 'Revisar el desarrollo y el diseño de los puestos', 'Solo subir sueldos', 'Contratar más rápido', 'Prohibir las renuncias', 'La solución sigue a la causa.'],
+      ['¿Por qué cuidar los datos de RH?', 'Porque incluyen sueldos, salud y expedientes personales', 'Porque ocupan mucho espacio', 'Porque son públicos', 'Porque no sirven', 'Son datos confidenciales.']])]] });
+})();

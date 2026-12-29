@@ -1,0 +1,20 @@
+(() => {
+const { actividad, decidir, cuestionario, ordenar } = DIN;
+actividad({ id: '2.6', unidad: 'Unidad II. Consideraciones éticas, sociales y legales', tema: 'Dilemas éticos', titulo: 'El peso de decidir',
+  intro: 'Aquí no hay salida sin costo. Usa un método, decide y mira las consecuencias.',
+  logro: 'Analizas un dilema con hechos, afectados, ley y opciones antes de decidir.',
+  niveles: [
+    ['Método antes que impulso', 'Cabeza fría', 'Ordena dos procesos.', 'Elige lo que harías después.', ordenar([
+      ['Cinco pasos para un dilema', 'Aparece el conflicto', 'Se aprende del resultado', 'No se puede comparar opciones sin conocer los hechos.', [['Reunir los hechos', 'Muchos dilemas desaparecen aquí.'], ['Identificar a los afectados', 'Incluye a quienes no hablan.'], ['Descartar lo ilegal', 'No se pesan sus ventajas.'], ['Comparar las opciones', 'Consecuencias, derechos y virtud.'], ['Decidir, explicar y revisar', 'Se da la cara por la decisión.']]],
+      ['El vendedor que humilla', 'Llega la tercera queja', 'Se revisa a los 30 días', 'Primero se protege a quien se quejó.', [['Proteger a quienes se quejaron', 'Evita represalias.'], ['Escuchar la versión del vendedor', 'Es parte de un proceso justo.'], ['Entregar una advertencia formal', 'La conducta tiene consecuencia.'], ['Acordar metas de trato', 'Se define qué debe cambiar.']]]])],
+    ['Tres dilemas', 'Decisión con razones', 'Decide y observa.', 'Cada opción tiene un efecto. Busca la más defendible.', decidir([
+      ['El recorte es secreto y tu compañero compra una casa', 'Conoces la lista y firmaste confidencialidad.', [['¿Qué respondes?', [['Que no puedes comentar planes y que revise bien sus finanzas', '', 'No mientes ni revelas la lista', 1], ['Que no hay ningún recorte', '', 'Es una mentira que le hará daño', 0], ['La lista completa', '', 'Rompes la confidencialidad de todos', 0]]], ['Dentro de la empresa', [['Pedir que se anuncie cuanto antes', '', 'Reduce el daño para todos', 1], ['Callar', '', 'Otros tomarán decisiones a ciegas', 0]]]], 'Se puede cuidar un secreto sin dar falsas seguridades.'],
+      ['Tu prima se postula', 'Está capacitada y tú participas en la selección.', [['Con tu papel', [['Declarar el vínculo y retirarte del proceso', '', 'La decisión es creíble', 1], ['Callar el parentesco', '', 'Se descubrirá y dañará a ambas', 0]]], ['Con ella', [['Mismo proceso que los demás', '', 'Si gana, gana bien', 1], ['Pasarla directo', '', 'Es favoritismo', 0], ['Rechazarla por ser familia', '', 'También es injusto', 0]]]], 'El conflicto de interés se declara y se separa.'],
+      ['Te piden buscar una falta', 'El empleado denunció un andamio inseguro.', [['Respuesta', [['Negarte por escrito y citar el riesgo legal', '', 'Dejas constancia', 1], ['Inventar un reporte', '', 'Participas en una represalia', 0]]], ['Con el andamio', [['Detener su uso y revisarlo', '', 'Se protege la vida', 1], ['Esperar a la próxima inspección', '', 'Alguien puede caer', 0]]]], 'Una orden ilegal no se cumple.']])],
+    ['Reto final', 'Integridad', 'Cinco preguntas del subtema.', 'Justifica cada respuesta en tu mente.', cuestionario([
+      ['¿Qué hace que algo sea un dilema?', 'Chocan valores legítimos', 'Es ilegal', 'Es aburrido', 'Tiene una respuesta obvia', 'Toda opción tiene un costo.'],
+      ['¿Qué lente pregunta qué no se puede hacer aunque convenga?', 'Derechos y deberes', 'Consecuencias', 'Virtud', 'Costo', 'Pone límites a la conveniencia.'],
+      ['Administras el sistema y puedes ver sueldos. ¿Qué haces?', 'Consultar solo lo que exige la tarea', 'Revisarlos por curiosidad', 'Contarlos', 'Copiarlos', 'Tener acceso no es tener permiso.'],
+      ['¿Cómo se vigilan equipos de trabajo de forma correcta?', 'Avisando por escrito qué se revisa y para qué', 'En secreto', 'Leyendo mensajes personales', 'Solo a quienes caen mal', 'La persona debe saberlo.'],
+      ['Aparece una opción muy rentable e ilegal. ¿Qué sigue?', 'Se descarta', 'Se calcula la multa', 'Se vota', 'Se guarda para después', 'La ley es un filtro previo.']])]] });
+})();
