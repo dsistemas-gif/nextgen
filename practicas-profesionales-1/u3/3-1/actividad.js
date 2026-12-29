@@ -1,0 +1,27 @@
+(() => {
+const { actividad, clasificar, cuestionario, simular, barra } = DIN;
+actividad({ id: '3.1', unidad: 'Unidad III. Evaluación y reflexión final', tema: 'Competencias', titulo: 'Evidencia o promesa',
+  intro: 'Decir que sabes no basta. Pesa las pruebas, aplica una rúbrica y descubre qué cambia cuando cada competencia vale distinto.',
+  logro: 'Eliges evidencias que otra persona puede revisar y calificas con una escala clara.',
+  niveles: [
+    ['La balanza', 'Buen juez', 'Valora nueve pruebas.', 'Decide si cada prueba respalda lo que se afirma.', clasificar(['Evidencia sólida|Concreta y comprobable', 'Evidencia parcial|Dice algo, falta más', 'Promesa|No hay nada que revisar'], [
+      ['Comunicación: acta de una reunión con acuerdos que se cumplieron', 0, 'Hay un producto y un efecto que otros confirman.'], ['Trabajo en equipo: me llevo bien con todos', 2, 'Es una opinión sobre ti.'], ['Uso de Excel: constancia de un curso', 1, 'Prueba que estudiaste. Falta mostrar un trabajo.'],
+      ['Solución de problemas: medición de un proceso antes y después de tu cambio', 0, 'Muestra la acción y el resultado.'], ['Responsabilidad: siempre doy el cien por ciento', 2, 'Nadie puede revisarlo.'], ['Liderazgo: carta que dice buen elemento', 1, 'Es un testimonio, pero demasiado general.'],
+      ['Soporte técnico: 23 solicitudes cerradas en la mesa de ayuda', 0, 'El sistema guarda el registro.'], ['Creatividad: tengo muchas ideas', 2, 'Falta una idea llevada a la práctica.'], ['Redacción: una guía escrita que nadie ha usado', 1, 'Hay producto. Falta saber si funciona para otra persona.']])],
+    ['Mesa de evaluación', 'Rúbrica en mano', 'Califica a tres practicantes.', 'Niveles: 1 requiere apoyo constante, 2 lo hace con guía, 3 lo hace por su cuenta, 4 previene problemas y ayuda a otros. Asigna el nivel que describen los hechos.', (() => {
+      const K = [['t', 'Competencia técnica', .5], ['c', 'Comunicación', .3], ['p', 'Profesionalismo', .2]], N = [['1', '1. Inicial'], ['2', '2. En desarrollo'], ['3', '3. Competente'], ['4', '4. Destacado']];
+      const caso = (t, nota, r, m, e) => ({ t, nota, e, sol: { t: r[0], c: r[1], p: r[2] }, g: K.map(([k, n, w]) => [k, `${n}, ${w * 100}%`, N]),
+        ver: s => { const pr = K.reduce((a, [k, , w]) => a + +s[k] * w, 0), mal = K.findIndex(([k], i) => s[k] !== r[i]), bien = K.filter(([k], i) => s[k] === r[i]).length;
+          return { html: K.map(([k, n, w]) => barra(n, +s[k], 4, `${s[k]} × ${w.toFixed(2)} = ${(s[k] * w).toFixed(2)}`)).join(''), filas: [['Promedio ponderado', pr.toFixed(2)], ['Niveles que coinciden con los hechos', `${bien} de 3`, mal < 0, mal < 0 ? '' : m[mal]]] }; } });
+      return simular([
+        caso('Iván, área de sistemas', 'Instala equipos sin ayuda. Sus reportes solo se entienden cuando alguien le ayuda a redactarlos. Llega a tiempo y cumple sin que se lo recuerden.', ['3', '2', '3'], ['Instala por su cuenta, pero no se dice que enseñe a otros o prevenga fallas.', 'Se comunica bien solo con guía.', 'Cumple por su cuenta. Eso describe el nivel 3.'], 'Promedio: 1.50 + 0.60 + 0.60 = 2.70. Su brecha está en comunicación.'),
+        caso('Diana, área de análisis', 'Hizo una plantilla que evita errores y enseñó a usarla. Informa completo y a tiempo. Tres semanas entregó la bitácora solo después de que se la recordaran.', ['4', '3', '2'], ['Previene errores y ayuda a otras personas.', 'Informa bien por su cuenta. No se menciona que resuelva dudas de otros.', 'Cumple cuando se lo recuerdan. Es el nivel con guía.'], 'Promedio: 2.00 + 0.90 + 0.40 = 3.30. Un promedio alto puede esconder una brecha.'),
+        caso('Sergio, área de almacén', 'Necesita apoyo en cada captura. Avisa los problemas antes de que ocurran y explicó el proceso a dos compañeros nuevos. Cumple horarios y acuerdos sin recordatorios.', ['1', '4', '3'], ['Necesita apoyo constante para capturar.', 'Previene y ayuda a otros.', 'Cumple por su cuenta.'], 'Promedio: 0.50 + 1.20 + 0.60 = 2.30. Comunica muy bien y necesita práctica técnica.')]); })()],
+    ['Reto final', 'Autoevaluación justa', 'Seis preguntas del subtema.', 'Calcula cuando haga falta.', cuestionario([
+      ['¿Qué es una competencia?', 'Usar conocimientos, habilidades y actitudes para resolver una situación real', 'Una carrera entre compañeros', 'Memorizar un manual', 'Tener un certificado', 'Se demuestra al actuar.'],
+      ['Obtienes 4 con peso de 70% y 2 con peso de 30%. ¿Cuál es tu promedio?', '3.40', '3.00', '2.80', '6.00', '2.80 + 0.60 = 3.40.'],
+      ['¿Para qué sirve una rúbrica?', 'Para que cada nivel signifique lo mismo para todos', 'Para poner diez', 'Para evitar la conversación', 'Para decorar el informe', 'Describe con palabras cómo se ve cada nivel.'],
+      ['Tu responsable te puso dos y tú te pusiste cuatro. ¿Qué haces?', 'Pido ejemplos y muestro mis evidencias', 'Cambio mi nota sin preguntar', 'Me quejo en el grupo', 'Dejo las prácticas', 'La diferencia es el mejor tema de conversación.'],
+      ['¿Cuál es una meta SMART?', 'Entregar cuatro bitácoras seguidas antes del viernes a las 13:00', 'Ser más puntual', 'Mejorar en todo', 'Ser el mejor', 'Se puede medir y tiene fecha.'],
+      ['Tu mejor evidencia contiene datos reservados. ¿Qué haces?', 'Describo el trabajo sin mostrar los datos', 'La publico de todos modos', 'La envío a mi correo', 'Tapo el logotipo y ya', 'Pide permiso y protege la información.']])]] });
+})();
