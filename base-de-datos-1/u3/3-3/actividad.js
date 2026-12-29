@@ -1,0 +1,37 @@
+/* Actividad 3.3 · Aduana de datos */
+(({ actividad, consulta, clasificar, cuestionario, simular, sql, barra }) => {
+actividad({ id: "3.3", unidad: "Unidad III. Modelo relacional", tema: "Restricciones de integridad: entidad, referencial, dominio", titulo: "Aduana de datos",
+  intro: "Trabajas en la aduana de El Faro. Ningún dato entra sin revisión, y borrar también tiene reglas.",
+  logro: "Reconoces los tres tipos de integridad y eliges bien qué ocurre al borrar.",
+  niveles: [
+['Puesto de control','Inspector de aduana','Revisa doce registros.','Existen las categorías 1 a 4, los libros 101 a 106 y los clientes 1 a 5. El precio debe ser mayor que cero. ¿Pasa o qué regla lo detiene?',clasificar(['Pasa|Cumple todas las reglas','Integridad de entidad|Clave nula o repetida','Integridad referencial|El padre no existe','Integridad de dominio|Valor no permitido'],[
+['libro 107, Haikus, precio 150, categoría 4',0,'Clave nueva, categoría existente y precio válido.'],
+['libro 101, Vuelo, precio 200, categoría 1',1,'El 101 ya existe.'],
+['libro 108, Vuelo, precio 200, categoría 9',2,'No hay categoría 9.'],
+['libro 109, Vuelo, precio 0, categoría 1',3,'El precio debe ser mayor que cero.'],
+['venta 1006 del cliente 4',0,'Iván existe. Es su primera compra.'],
+['venta 1007 del cliente 12',2,'El cliente 12 no está registrado.'],
+['cliente 6 sin nombre',3,'El nombre es obligatorio.'],
+['cliente sin id_cliente',1,'Una clave primaria no puede ser nula.'],
+['cliente 7, Diego, sin correo',0,'El correo es opcional.'],
+['renglón con cantidad −2',3,'La cantidad debe ser mayor que cero.'],
+['renglón de la venta 1001 con el libro 101 por segunda vez',1,'La pareja (1001, 101) ya existe. Debe aumentarse la cantidad.'],
+['renglón de una venta 2050 que nadie registró',2,'Sería un renglón huérfano.']])],
+['¿Qué pasa al borrar?','Borrado responsable','Configura cuatro claves foráneas.','Elige la acción y observa qué ocurriría con las filas relacionadas.',simular([
+['Se borra una venta capturada por error','Tiene 3 renglones en detalle_venta.',3,'renglones','cas','Un renglón no significa nada sin su venta. La cascada es adecuada.',{res:'La captura equivocada no puede eliminarse sin borrar antes cada renglón.',nul:'La venta forma parte de la clave del renglón, así que no puede quedar nula.'}],
+['Se intenta borrar la categoría Novela','Tiene 2 libros con ventas registradas.',2,'libros','res','Impedirlo protege el catálogo y el historial.',{cas:'Desaparecerían dos libros con ventas.',nul:'La categoría es obligatoria en libro.'}],
+['Se elimina una promoción terminada','40 clientes la tenían asignada. La columna id_promocion es opcional.',40,'clientes','nul','Los clientes continúan, solo que sin promoción.',{cas:'Borrarías a 40 clientes por una promoción.',res:'Nunca podrías retirar una promoción que alguien usó.'}],
+['Se da de baja a un docente','Tiene 5 grupos con pagos registrados.',5,'grupos','res','Se impide el borrado y se marca al docente como inactivo.',{cas:'Desaparecerían grupos, inscripciones y pagos.',nul:'Los grupos perderían el dato de quién los impartió.'}]
+].map(([t,nota,n,q,k,e,m])=>({t,nota,e,sol:{a:k},g:[['a','ON DELETE',[['res','RESTRICT','Impide borrar'],['cas','CASCADE','Borra también a los hijos'],['nul','SET NULL','Deja a los hijos sin padre']]]],ver:s=>({html:barra('Filas de '+q+' que se conservan',s.a=='cas'?0:n,n,(s.a=='cas'?0:n)+' de '+n,s.a=='cas'&&k!='cas'),filas:[['Resultado del borrado',s.a=='res'?'Rechazado':'Realizado'],['¿Es la acción adecuada?',s.a==k?'Sí':'No',s.a==k,m[s.a]]]})})))],
+['Escribe las reglas','Reglas en marcha','Completa dos tablas en una base real.','Agrega las restricciones que faltan. Al ejecutar se probarán datos buenos y malos.',sql([
+{t:'Protege la tabla resena',guia:'Cada reseña es de un libro existente, tiene de 1 a 5 estrellas y puede no llevar comentario.',ini:'CREATE TABLE resena (\n  id_resena INT PRIMARY KEY,\n  id_libro INT,\n  estrellas INT,\n  comentario VARCHAR(200)\n);',sol:'CREATE TABLE resena (\n  id_resena INT PRIMARY KEY,\n  id_libro INT NOT NULL REFERENCES libro(id_libro),\n  estrellas INT NOT NULL CHECK (estrellas BETWEEN 1 AND 5),\n  comentario VARCHAR(200)\n);',pista:'Usa NOT NULL, REFERENCES libro(id_libro) y CHECK (estrellas BETWEEN 1 AND 5).',e:'Tres reglas distintas cuidan identidad, referencia y dominio.',pruebas:[['Acepta una reseña correcta sin comentario',"INSERT INTO resena VALUES (1,101,5,NULL)"],['Rechaza 6 estrellas',"INSERT INTO resena VALUES (2,101,6,'x')",true],['Rechaza 0 estrellas',"INSERT INTO resena VALUES (3,101,0,'x')",true],['Rechaza un libro inexistente',"INSERT INTO resena VALUES (4,999,4,'x')",true],['Rechaza una reseña sin libro',"INSERT INTO resena VALUES (5,NULL,4,'x')",true],['Rechaza una reseña sin estrellas',"INSERT INTO resena VALUES (6,101,NULL,'x')",true]]},
+{t:'Un domicilio que se va con su cliente',guia:'Crea la tabla domicilio con id_domicilio como clave, id_cliente obligatorio y calle obligatoria. Al borrar un cliente deben borrarse sus domicilios.',ini:'CREATE TABLE domicilio (\n  id_domicilio INT PRIMARY KEY,\n  \n);',sol:'CREATE TABLE domicilio (\n  id_domicilio INT PRIMARY KEY,\n  id_cliente INT NOT NULL REFERENCES cliente(id_cliente) ON DELETE CASCADE,\n  calle VARCHAR(80) NOT NULL\n);',pista:'Agrega ON DELETE CASCADE después de REFERENCES cliente(id_cliente).',e:'El domicilio depende por completo del cliente. Aquí la cascada tiene sentido.',pruebas:[['Acepta un domicilio del cliente 4',"INSERT INTO domicilio (id_domicilio,id_cliente,calle) VALUES (1,4,'Luna 8')"],['Rechaza un cliente inexistente',"INSERT INTO domicilio (id_domicilio,id_cliente,calle) VALUES (2,77,'Sol 3')",true],['Rechaza un domicilio sin calle',"INSERT INTO domicilio (id_domicilio,id_cliente,calle) VALUES (3,4,NULL)",true],['Permite borrar al cliente 4',"DELETE FROM cliente WHERE id_cliente=4"],['El domicilio se fue con el cliente',"CREATE TABLE z1 (n INT CHECK (n=0)); INSERT INTO z1 SELECT COUNT(*) FROM domicilio"]]}])],
+['Reto final','Aduana segura','Responde seis preguntas.','Lee con calma. Al contestar verás la explicación.',cuestionario([
+['¿Qué es un registro huérfano?','Un hijo cuya clave foránea no existe en el padre','Una fila sin color','Una tabla vacía','Un padre sin hijos','Un padre sin hijos es válido, como Poesía, que aún no tiene libros.'],
+['¿Qué protege la integridad de entidad?','Que cada fila tenga identidad única','Que los precios sean positivos','Que existan los padres','Que haya respaldo','La clave primaria no se repite ni queda nula.'],
+['¿Con qué se impide una calificación de 11?','CHECK','FOREIGN KEY','CASCADE','PRIMARY KEY','Es una regla de dominio.'],
+['¿Por qué conviene poner las reglas en la base y no solo en la pantalla?','Porque se cumplen desde cualquier programa','Porque son más bonitas','Porque la pantalla no admite reglas','Porque así no hay errores nunca','Una importación o una segunda aplicación saltaría las reglas de la pantalla.'],
+['Tres tablas tienen CASCADE encadenado. ¿Cuál es el riesgo?','Un solo borrado elimina muchos datos sin avisar','No se puede insertar','Se duplican filas','La consulta es lenta','La cascada es silenciosa y puede extenderse más de lo previsto.'],
+['MySQL responde el error 1452 al insertar. ¿Qué revisas?','Que exista el valor en la tabla padre','Que la clave no se repita','Que haya comillas','Que el servidor esté encendido','1452 indica que falta el padre. 1062 indica clave repetida.']])]
+] });
+})(BD);

@@ -1,0 +1,61 @@
+orden,fecha,placa,modelo,anio,id_dueno,dueno,telefono,ciudad,id_pieza,pieza,precio_lista,cantidad,precio_cobrado
+501,2026-08-03,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,2,Balatas delanteras,620,2,589.0
+501,2026-08-03,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,6,Banda de distribución,780,1,741.0
+501,2026-08-03,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,4,Batería,1850,1,1757.5
+502,2026-08-04,AAA102,Camioneta Roble,2015,1,Eva Luna,8155550101,Monterrey,7,Foco delantero,210,2,199.5
+503,2026-08-05,BBB201,Sedán Brisa,2020,2,Raúl Mora,8155550102,Saltillo,6,Banda de distribución,780,1,741.0
+503,2026-08-05,BBB201,Sedán Brisa,2020,2,Raúl Mora,8155550102,Saltillo,3,Bujía,95,1,90.25
+504,2026-08-08,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,1,Filtro de aceite,140,2,133.0
+504,2026-08-08,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,7,Foco delantero,210,2,199.5
+505,2026-08-10,DDD401,Camioneta Roble,2012,4,Hugo Díaz,8155550104,Apodaca,5,Aceite 1 L,120,3,114.0
+505,2026-08-10,DDD401,Camioneta Roble,2012,4,Hugo Díaz,8155550104,Apodaca,3,Bujía,95,1,90.25
+506,2026-08-13,DDD402,Compacto Nube,2021,4,Hugo Díaz,8155550104,Apodaca,4,Batería,1850,2,1757.5
+506,2026-08-13,DDD402,Compacto Nube,2021,4,Hugo Díaz,8155550104,Apodaca,2,Balatas delanteras,620,1,589.0
+506,2026-08-13,DDD402,Compacto Nube,2021,4,Hugo Díaz,8155550104,Apodaca,7,Foco delantero,210,2,199.5
+506,2026-08-13,DDD402,Compacto Nube,2021,4,Hugo Díaz,8155550104,Apodaca,8,Amortiguador,1340,1,1273.0
+507,2026-08-16,EEE501,Sedán Brisa,2016,5,Iris Cano,8155550105,Saltillo,4,Batería,1850,2,1757.5
+507,2026-08-16,EEE501,Sedán Brisa,2016,5,Iris Cano,8155550105,Saltillo,8,Amortiguador,1340,2,1273.0
+507,2026-08-16,EEE501,Sedán Brisa,2016,5,Iris Cano,8155550105,Saltillo,7,Foco delantero,210,2,199.5
+508,2026-08-18,FFF601,Pick up Sierra,2017,6,Omar Gil,8155550106,Apodaca,5,Aceite 1 L,120,1,114.0
+508,2026-08-18,FFF601,Pick up Sierra,2017,6,Omar Gil,8155550106,Apodaca,3,Bujía,95,1,90.25
+509,2026-08-19,GGG701,Compacto Nube,2014,7,Eva Luna,8155550107,Puebla,5,Aceite 1 L,120,3,114.0
+509,2026-08-19,GGG701,Compacto Nube,2014,7,Eva Luna,8155550107,Puebla,8,Amortiguador,1340,1,1273.0
+509,2026-08-19,GGG701,Compacto Nube,2014,7,Eva Luna,8155550107,Puebla,7,Foco delantero,210,1,199.5
+509,2026-08-19,GGG701,Compacto Nube,2014,7,Eva Luna,8155550107,Puebla,4,Batería,1850,1,1757.5
+510,2026-08-23,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,5,Aceite 1 L,120,3,114.0
+510,2026-08-23,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,2,Balatas delanteras,620,1,589.0
+510,2026-08-23,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,3,Bujía,95,3,90.25
+510,2026-08-23,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,4,Batería,1850,1,1757.5
+511,2026-08-24,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,4,Batería,1850,1,1757.5
+511,2026-08-24,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,1,Filtro de aceite,140,2,133.0
+511,2026-08-24,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,3,Bujía,95,4,90.25
+512,2026-08-25,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,2,Balatas delanteras,620,2,589.0
+512,2026-08-25,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,3,Bujía,95,1,90.25
+512,2026-08-25,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,6,Banda de distribución,780,2,741.0
+513,2026-08-28,DDD402,Compacto Nube,2021,4,Hugo Díaz,8155550104,Apodaca,7,Foco delantero,210,1,199.5
+513,2026-08-28,DDD402,Compacto Nube,2021,4,Hugo Díaz,8155550104,Apodaca,8,Amortiguador,1340,2,1273.0
+514,2026-08-30,FFF601,Pick up Sierra,2017,6,Omar Gil,8155550106,Apodaca,3,Bujía,95,2,90.25
+514,2026-08-30,FFF601,Pick up Sierra,2017,6,Omar Gil,8155550106,Apodaca,8,Amortiguador,1340,2,1273.0
+514,2026-08-30,FFF601,Pick up Sierra,2017,6,Omar Gil,8155550106,Apodaca,4,Batería,1850,1,1757.5
+515,2026-09-03,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,3,Bujía,95,1,90.25
+515,2026-09-03,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,8,Amortiguador,1340,2,1273.0
+515,2026-09-03,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,7,Foco delantero,210,1,199.5
+515,2026-09-03,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,6,Banda de distribución,780,2,741.0
+516,2026-09-05,AAA102,Camioneta Roble,2015,1,Eva Luna,8155550101,Monterrey,1,Filtro de aceite,140,1,133.0
+517,2026-09-07,BBB201,Sedán Brisa,2021,2,Raúl Mora,8155550102,Saltillo,8,Amortiguador,1340,1,1273.0
+518,2026-09-10,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,5,Aceite 1 L,120,4,114.0
+519,2026-09-12,FFF601,Pick up Sierra,2017,6,Omar Gil,8155550106,Apodaca,4,Batería,1850,2,1757.5
+519,2026-09-12,FFF601,Pick up Sierra,2017,6,Omar Gil,8155550106,Apodaca,8,Amortiguador,1340,2,1273.0
+520,2026-09-13,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,8,Amortiguador,1340,1,1273.0
+520,2026-09-13,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,2,Balatas delanteras,620,2,589.0
+520,2026-09-13,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,6,Banda de distribución,780,1,741.0
+520,2026-09-13,CCC301,Compacto Nube,2019,3,Nora Paz,8155550103,Monterrey,4,Batería,1850,1,1757.5
+521,2026-09-14,DDD401,Camioneta Roble,2012,4,Hugo Díaz,8155550104,Apodaca,4,Batería,1850,1,1757.5
+521,2026-09-14,DDD401,Camioneta Roble,2012,4,Hugo Díaz,8155550104,Apodaca,5,Aceite 1 L,120,4,114.0
+521,2026-09-14,DDD401,Camioneta Roble,2012,4,Hugo Díaz,8155550104,Apodaca,2,Balatas delanteras,620,2,589.0
+522,2026-09-16,DDD402,Compacto Nube,2021,4,Hugo Díaz,8155550104,Monterrey,6,Banda de distribución,780,1,741.0
+523,2026-09-20,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,7,Foco delantero,210,1,210
+523,2026-09-20,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,1,Filtro aceite,140,2,140
+523,2026-09-20,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,4,Batería,1850,2,1850
+523,2026-09-20,AAA101,Sedán Brisa,2018,1,Eva Luna,8155550101,Monterrey,2,Balatas delanteras,620,2,620
+524,2026-09-23,EEE501,Sedán Brisa,2016,5,Iris Cano,8155550105,Saltillo,5,Aceite 1 L,120,3,120

@@ -1,0 +1,37 @@
+/* Actividad 6.5 · Nada más que la clave */
+(({ actividad, clasificar, cuestionario, encontrar, lineas, sql }) => {
+const TRES="CREATE TABLE cliente (id_cliente INT PRIMARY KEY, nombre TEXT NOT NULL, ciudad TEXT NOT NULL); CREATE TABLE venta (folio INT PRIMARY KEY, fecha TEXT NOT NULL, id_cliente INT NOT NULL REFERENCES cliente(id_cliente)); CREATE TABLE libro (id_libro INT PRIMARY KEY, titulo TEXT NOT NULL); CREATE TABLE detalle_venta (folio INT REFERENCES venta(folio) ON DELETE CASCADE, id_libro INT REFERENCES libro(id_libro), cantidad INT NOT NULL, PRIMARY KEY (folio,id_libro)); INSERT INTO cliente VALUES (1,'Ana Ruiz','Monterrey'),(2,'Luis Soto','Saltillo'),(5,'Sofía Lara','Saltillo'); INSERT INTO venta VALUES (1001,'2026-10-03',1),(1002,'2026-10-05',2),(1003,'2026-10-05',1),(1005,'2026-10-20',5); INSERT INTO libro VALUES (101,'Mareas de sal'),(102,'Átomos en casa'),(103,'SQL sin miedo'),(104,'La última estación'),(105,'Redes para todos'); INSERT INTO detalle_venta VALUES (1001,101,1),(1001,103,1),(1002,102,2),(1003,105,1),(1005,104,3);";
+actividad({ id: "6.5", unidad: "Unidad VI. Introducción a la normalización", tema: "Tercera Forma Normal (3FN)", titulo: "Nada más que la clave",
+  intro: "Último nivel del libro: elimina a los intrusos y demuestra que tu base resiste las tres pruebas.",
+  logro: "Llevas un caso completo hasta 3FN y lo compruebas con datos.",
+  niveles: [
+['Encuentra al intruso','Detector de intrusos','Encuentra siete columnas intrusas.','Cada renglón es una columna y su descripción. Toca las que dependen de otra columna que no es la clave o se calculan.',encontrar([
+{t:'empleado, con clave id_empleado',html:lineas(['id_empleado: número asignado (PK)','nombre: nombre de la persona','id_puesto: puesto que ocupa','a:nombre_puesto: descripción del puesto','b:sueldo_base: sueldo establecido para el puesto','fecha_ingreso: día en que entró','c:antiguedad: años desde que entró']),fallas:{a:{n:'Depende de id_puesto',e:'id_empleado → id_puesto → nombre_puesto. Falta la tabla puesto.'},b:{n:'También depende del puesto',e:'Si el sueldo se fija por puesto, pertenece a esa tabla.'},c:{n:'Se calcula',e:'Sale de fecha_ingreso y cambia sola con el tiempo.'}},bien:'Depende directamente del empleado.'},
+{t:'factura, con clave folio',html:lineas(['folio: número de factura (PK)','fecha: día de emisión','rfc_cliente: a quién se factura','a:razon_social: nombre del cliente','id_sucursal: dónde se emitió','b:telefono_sucursal: teléfono de la sucursal','c:gerente_sucursal: quién la dirige hoy','metodo_pago: cómo se pagó esa factura','d:iva: 16% del subtotal guardado']),fallas:{a:{n:'Depende de rfc_cliente',e:'Pertenece a cliente. Si se necesita conservar el nombre de ese día, se documenta como dato histórico.'},b:{n:'Depende de id_sucursal',e:'Pertenece a sucursal.'},c:{n:'Depende de id_sucursal',e:'También es un dato de la sucursal.'},d:{n:'Se calcula',e:'Se obtiene del subtotal y la tasa. Si por ley debe conservarse, se guarda como decisión documentada.'}},bien:'Depende directamente de la factura.'}])],
+['Normaliza un caso completo','Restaurador','Reparte doce atributos de un taller mecánico.','Hoja original: orden, fecha, placa, modelo, dueño, teléfono del dueño, pieza, precio de lista y cantidad. ¿En qué tabla termina cada dato?',clasificar(['dueno|La persona','auto|El vehículo','orden|La visita','pieza|El catálogo','orden_pieza|Pieza usada en una orden'],[
+['Teléfono del dueño',0,'Describe a la persona.'],
+['Modelo del auto',1,'Describe al vehículo.'],
+['Fecha de entrada',2,'Depende de la orden.'],
+['Precio de lista de la pieza',3,'Es del catálogo.'],
+['Cantidad de piezas usadas',4,'Depende de la orden y de la pieza.'],
+['id_dueno como clave foránea',1,'Un dueño tiene varios autos: la clave viaja al auto.'],
+['placa como clave foránea',2,'Un auto tiene varias órdenes.'],
+['Precio cobrado por la pieza ese día',4,'Es historia de esa orden.'],
+['Nombre de la pieza',3,'No cambia con cada orden.'],
+['Nombre del dueño',0,'Solo se escribe una vez.'],
+['Diagnóstico',2,'Es propio de la visita.'],
+['Año del vehículo',1,'Describe al auto.']])],
+['Repite las tres pruebas','A prueba de anomalías','Resuelve cuatro retos en la base ya normalizada.','Provoca los mismos accidentes de la actividad 6.1 y comprueba que ya no ocurren.',sql([
+{t:'Prueba de actualización',guia:'Ana Ruiz, cliente 1, se muda a Toluca. Cambia una sola fila.',ini:'',sol:"UPDATE cliente\nSET ciudad = 'Toluca'\nWHERE id_cliente = 1;",pista:'La ciudad ahora vive solo en cliente.',e:'Una fila en lugar de tres. No puede haber dos verdades.',base:TRES,ver:'SELECT * FROM cliente'},
+{t:'Prueba de inserción',guia:'Registra el libro 107, Haikus, sin que nadie lo haya comprado.',ini:'',sol:"INSERT INTO libro (id_libro, titulo) VALUES (107, 'Haikus');",pista:'La tabla libro tiene id_libro y titulo.',e:'El libro existe por sí mismo.',base:TRES,ver:'SELECT * FROM libro'},
+{t:'Prueba de eliminación',guia:'Cancela la venta 1005. Sofía y su libro deben permanecer.',ini:'',sol:'DELETE FROM venta WHERE folio = 1005;',pista:'Borra solo en venta. Los renglones se van en cascada.',e:'Se fueron la venta y su renglón. Sofía sigue en cliente.',base:TRES,ver:"SELECT 'cliente' AS tabla, COUNT(*) AS filas FROM cliente UNION ALL SELECT 'libro', COUNT(*) FROM libro UNION ALL SELECT 'venta', COUNT(*) FROM venta UNION ALL SELECT 'detalle_venta', COUNT(*) FROM detalle_venta"},
+{t:'Recupera la hoja original',guia:'Muestra folio, nombre del cliente, ciudad, titulo y cantidad, reuniendo las cuatro tablas.',ini:'SELECT v.folio, c.nombre, c.ciudad, l.titulo, d.cantidad\nFROM venta v\n',sol:'SELECT v.folio, c.nombre, c.ciudad, l.titulo, d.cantidad\nFROM venta v\nJOIN cliente c ON c.id_cliente = v.id_cliente\nJOIN detalle_venta d ON d.folio = v.folio\nJOIN libro l ON l.id_libro = d.id_libro;',pista:'Son tres reuniones, cada una con su clave.',e:'Cinco filas, iguales a la hoja del principio. Normalizar no pierde nada.',base:TRES}])],
+['Reto final','Diseño en 3FN','Responde seis preguntas.','Es el último reto del libro. Al contestar verás la explicación.',cuestionario([
+['«La clave, toda la clave y nada más que la clave». ¿A qué forma alude la última parte?','3FN','1FN','2FN','FNBC únicamente','La clave es 1FN, toda la clave es 2FN y nada más que la clave es 3FN.'],
+['Una tabla tiene clave simple y una dependencia transitiva. ¿Qué cumple?','2FN, pero no 3FN','3FN','Ninguna','Solo FNBC','Sin clave compuesta no hay parcial, pero la transitiva rompe la 3FN.'],
+['Al separar una transitiva, ¿qué queda en la tabla original?','El determinante, como clave foránea','Nada','Todos los atributos','Solo la clave primaria','Esa clave permite reunir las tablas.'],
+['¿Qué es desnormalizar?','Repetir datos a propósito y con control para acelerar lecturas','Olvidar normalizar','Borrar las claves','Regresar a hojas de cálculo','Debe justificarse con una medición y mantenerse al día.'],
+['¿Cuál tabla está en 3FN?','libro(id_libro, titulo, id_categoria)','libro(id_libro, titulo, id_categoria, categoria)','venta(folio, id_cliente, ciudad)','pedido(id, precio, cantidad, importe)','En las otras hay un dato que depende de una columna no clave o se calcula.'],
+['Terminaste un diseño en 3FN. ¿Cómo lo demuestras?','Repitiendo las pruebas de cambio, alta y baja','Contando tablas','Midiendo el archivo','Mostrando los colores del diagrama','Si cada hecho se cambia en un solo lugar, el diseño resiste.']])]
+] });
+})(BD);

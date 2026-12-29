@@ -1,0 +1,34 @@
+/* Actividad 1.5 · ¿Vale la pena? */
+(({ actividad, clasificar, cuestionario, simular, encontrar, lineas, barra }) => {
+const dictamen=(t,nota,horas,pago,perd,sol,e)=>({t,nota,e,sol,g:[['o','Opción',[['hoja','Seguir con la hoja','0 de instalación, 0 al mes, no evita pérdidas'],['prop','SGBD propio','12 000 de instalación, 500 al mes, evita 80%'],['adm','SGBD administrado','4 000 de instalación, 900 al mes, evita 80%']]],['d','Dictamen',[['si','Conviene cambiar ahora'],['no','Conviene esperar']]]],ver:s=>{const p=horas*4*pago+perd,o={hoja:[0,0,0],prop:[12000,500,.8],adm:[4000,900,.8]}[s.o],neto=p*o[2]-o[1],anual=neto*12-o[0],otros=[['prop',(p*.8-500)*12-12000],['adm',(p*.8-900)*12-4000],['hoja',0]].sort((a,b)=>b[1]-a[1])[0];const rec=neto>0&&o[0]?(o[0]/neto).toFixed(1)+' meses':'No aplica';const f=n=>Math.round(n).toLocaleString('es-MX')+' pesos';return{html:barra('Pérdida mensual actual',p,9000,f(p),p>1200)+barra('Pérdida que se evita',p*o[2],9000,f(p*o[2])),filas:[['Ahorro neto al mes',f(neto)],['Recuperación',rec],['Resultado del primer año',f(anual),s.o==otros[0],'Compara el resultado del primer año de las tres opciones. Hay una mejor.'],['¿El dictamen coincide?',s.d==(anual>0?'si':'no')?'Sí':'No',s.d==(anual>0?'si':'no'),'El dictamen contradice las cuentas.']]}}});
+actividad({ id: "1.5", unidad: "Unidad I. Introducción a las bases de datos y los SGBD", tema: "Ventajas y desventajas de los SGBD", titulo: "¿Vale la pena?",
+  intro: "Un SGBD no siempre conviene. Haz las cuentas, detecta riesgos y lee la letra pequeña.",
+  logro: "Decides con números y sabes qué exigir antes de firmar.",
+  niveles: [
+['Haz las cuentas','Decisión con números','Emite tres dictámenes.','Elige la opción con mejor resultado en el primer año. Un mes se toma como cuatro semanas.',simular([
+dictamen('Refaccionaria con tres mostradores','Pierde 10 horas semanales a 80 pesos la hora y 1 800 pesos al mes en ventas mal registradas.',10,80,1800,{o:'adm',d:'si'},'Pierde 5 000 al mes y evita 4 000. Con el administrado gana 33 200 en el año; con el propio, 30 000.'),
+dictamen('Puesto de tamales con una libreta','Pierde media hora semanal a 60 pesos la hora y nada en ventas.',.5,60,0,{o:'hoja',d:'no'},'Pierde 120 pesos al mes. Cualquier sistema costaría más que el problema.'),
+dictamen('Distribuidora con ocho capturistas','Pierde 20 horas semanales a 75 pesos la hora y 2 500 pesos al mes en errores de surtido.',20,75,2500,{o:'adm',d:'si'},'Evita 6 800 al mes. En un año el administrado deja 66 800 y el propio 63 600. Al segundo año conviene repetir la cuenta, porque el propio cobra menos al mes.')])],
+['¿Ganancia o costo?','Balanza','Clasifica diez consecuencias.','Decide si es un beneficio del SGBD, un costo que asumes o un riesgo que debes controlar.',clasificar(['Beneficio|Lo que se gana','Costo|Lo que se paga siempre','Riesgo|Lo que podría pasar'],[
+['Las reglas se cumplen desde cualquier programa',0,'La regla vive en la base, no en cada pantalla.'],
+['Horas mensuales de administración',1,'Alguien debe actualizar, vigilar y respaldar.'],
+['Si el servidor cae, se detienen todas las cajas',2,'Es un punto único de falla.'],
+['Todos consultan la misma cifra',0,'Las reuniones dejan de discutir qué dato es correcto.'],
+['Capacitar al personal',1,'Es parte del costo total.'],
+['Quien robe la base se lo lleva todo',2,'Los datos concentrados exigen más protección.'],
+['Varias personas escriben a la vez',0,'La concurrencia está resuelta.'],
+['El proveedor sube el precio 60%',2,'Se controla con un contrato y una salida probada.'],
+['Renta mensual del servicio',1,'Se paga aunque ese mes no haya ventas.'],
+['Recuperar lo confirmado tras un apagón',0,'Lo permite el registro de transacciones.']])],
+['La letra pequeña','Contrato claro','Encuentra seis cláusulas peligrosas.','Lee dos contratos. Toca las cláusulas que pondrían en riesgo tus datos o tu dinero.',encontrar([
+{t:'Contrato de Nube Rápida',html:lineas(['1. El servicio incluye respaldo diario.','a:2. Los datos se exportan únicamente en PDF.','3. Cada empleado tendrá su propia cuenta.','b:4. El precio puede cambiar en cualquier momento sin aviso.','5. El soporte responde en menos de cuatro horas.','c:6. Al cancelar, los datos se borran de inmediato.']),fallas:{a:{n:'Sin salida',e:'Un PDF no puede importarse en otro sistema. Exige CSV o SQL.'},b:{n:'Costo impredecible',e:'Pide un aviso previo y un tope de aumento.'},c:{n:'Sin plazo para rescatar',e:'Pide al menos 30 días para descargar una copia completa.'}},bien:'Esa cláusula te protege.'},
+{t:'Contrato de Datos Seguros',html:lineas(['1. Los respaldos se prueban cada mes y se entrega evidencia.','a:2. El respaldo se guarda en el mismo servidor.','3. La exportación completa está disponible en SQL.','b:4. El proveedor podrá usar los datos de los clientes para publicidad propia.','5. El aumento anual no será mayor a la inflación.','c:6. Todos los usuarios compartirán la cuenta administrador.']),fallas:{a:{n:'Respaldo en el mismo lugar',e:'Si el servidor se daña, se pierden el original y la copia.'},b:{n:'Uso indebido de datos personales',e:'Tus clientes no autorizaron esa finalidad. Además, tú respondes ante ellos.'},c:{n:'Sin responsables',e:'Con una cuenta compartida no se sabe quién hizo cada cambio.'}},bien:'Esa cláusula es razonable.'}])],
+['Reto final','Dictamen experto','Responde seis preguntas.','Lee con calma. Al contestar verás la explicación.',cuestionario([
+['¿Qué incluye el costo total de propiedad?','Licencia, equipo, instalación, capacitación, respaldos y administración','Solo la licencia','Solo el equipo','La licencia y la publicidad','Comparar solo el precio del programa oculta la mayor parte del gasto.'],
+['Un sistema cuesta 8 000 y ahorra 2 000 netos al mes. ¿En cuánto se recupera?','4 meses','2 meses','6 meses','16 meses','8 000 ÷ 2 000 = 4.'],
+['¿Qué es un servicio administrado?','Un SGBD que opera un proveedor en la nube','Una hoja compartida','Un curso para administradores','Un respaldo en USB','El proveedor se encarga de parches y respaldos, y cobra por ello.'],
+['¿Cuál señal indica que una hoja de cálculo ya no basta?','Varias personas necesitan escribir a la vez y aparecen copias distintas','La hoja usa colores','La hoja tiene más de una pestaña','El dueño prefiere el papel','Escritura simultánea y copias que no coinciden son dos señales claras.'],
+['El cálculo supone que el sistema evitará toda la pérdida. ¿Qué conviene hacer?','Repetirlo con un supuesto prudente, por ejemplo la mitad','Aceptarlo sin cambios','Duplicar el ahorro','Quitar los costos','Si la decisión solo funciona con el mejor supuesto, es frágil.'],
+['¿Cuándo se prueba que una exportación sirve?','En el primer mes, restaurándola en otro lugar','Al terminar el contrato','Cuando el proveedor quiebre','Nunca hace falta','Una copia que nadie ha restaurado es solo una promesa.']])]
+] });
+})(BD);
