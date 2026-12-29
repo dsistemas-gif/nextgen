@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '6.1', unidad: "Unidad VI. Integrales y el teorema fundamental", tema: "Antiderivadas e integrales indefinidas", titulo: "Detective de funciones",
+  id: '6.1', unidad: "Unidad VI. Introducción a la integral", tema: "Antiderivadas e integrales indefinidas", titulo: "Detective de funciones",
   intro: "Alguien derivó una función y borró la original. Sigue las huellas, encuentra a la familia y descubre al sospechoso exacto.",
   logro: "Integras, compruebas derivando y nunca olvidas la constante.",
   niveles: [

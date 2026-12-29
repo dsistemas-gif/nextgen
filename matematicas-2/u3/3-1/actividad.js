@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '3.1', unidad: "Unidad III. La derivada", tema: "Definición de derivada", titulo: "De secante a tangente",
+  id: '3.1', unidad: "Unidad III. Derivada de una función", tema: "Definición de derivada", titulo: "De secante a tangente",
   intro: "Una recta necesita dos puntos, pero la pendiente de una curva se mide en uno. Acerca los puntos y mira cómo nace la derivada.",
   logro: "Ves la derivada como el destino de las secantes y sabes calcularla.",
   niveles: [

@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '5.3', unidad: "Unidad V. Derivación avanzada y formas indeterminadas", tema: "Formas indeterminadas y L’Hôpital", titulo: "El duelo de los infinitos",
+  id: '5.3', unidad: "Unidad V. Diferenciación implícita y teorema de L’Hôpital", tema: "Formas indeterminadas y L’Hôpital", titulo: "El duelo de los infinitos",
   intro: "Cero contra cero. Infinito contra infinito. No gana el más grande, sino el más rápido. Sé el árbitro de cada duelo.",
   logro: "Aplicas el teorema solo cuando se puede y anticipas quién gana.",
   niveles: [

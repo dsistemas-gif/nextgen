@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '3.4', unidad: "Unidad III. La derivada", tema: "Derivadas de orden superior", titulo: "Piloto de pruebas",
+  id: '3.4', unidad: "Unidad III. Derivada de una función", tema: "Derivadas de orden superior", titulo: "Piloto de pruebas",
   intro: "Estás al volante de tres funciones: posición, velocidad y aceleración. Aprende a leerlas y evita un frenado brusco.",
   logro: "Distingues avanzar de acelerar y bajar de frenar.",
   niveles: [

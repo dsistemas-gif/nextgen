@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '6.2', unidad: "Unidad VI. Integrales y el teorema fundamental", tema: "La integral definida", titulo: "Constructor de áreas",
+  id: '6.2', unidad: "Unidad VI. Introducción a la integral", tema: "La integral definida", titulo: "Constructor de áreas",
   intro: "Con rectángulos puedes medir casi cualquier cosa: el área de un lago, el agua de un tanque o la distancia de un viaje. Usa los suficientes.",
   logro: "Entiendes la integral como una suma que se vuelve exacta.",
   niveles: [

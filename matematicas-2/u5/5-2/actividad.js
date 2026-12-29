@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '5.2', unidad: "Unidad V. Derivación avanzada y formas indeterminadas", tema: "Derivadas de funciones inversas", titulo: "Espejo matemático",
+  id: '5.2', unidad: "Unidad V. Diferenciación implícita y teorema de L’Hôpital", tema: "Derivadas de funciones inversas", titulo: "Espejo matemático",
   intro: "La recta $y = x$ es un espejo. Del otro lado vive la función inversa, con sus pendientes de cabeza.",
   logro: "Obtienes la pendiente de una inversa sin escribir su fórmula.",
   niveles: [
