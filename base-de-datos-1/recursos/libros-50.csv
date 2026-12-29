@@ -1,0 +1,51 @@
+id_libro,titulo,precio,existencia,id_categoria
+201,Cartas de invierno,295.00,5,4
+202,Mapas de invierno,505.00,2,1
+203,Sombras de invierno,430.00,4,3
+204,Puentes de invierno,460.00,2,2
+205,Relojes de invierno,110.00,3,4
+202,Ventanas de invierno,355.00,3,2
+207,Semillas de invierno,145.00,18,4
+208,Faros de invierno,125.00,19,1
+209,Ríos de invierno,230.00,19,1
+210,Trenes de invierno,455.00,19,4
+211,Cartas del norte,120.00,8,1
+212,Mapas del norte,445.00,5,9
+213,Sombras del norte,355.00,5,1
+214,Puentes del norte,455.00,10,2
+215,Relojes del norte,155.00,19,2
+216,Ventanas del norte,325.00,4,1
+217,Semillas del norte,450.00,2,2
+218,Faros del norte,,18,4
+219,Ríos del norte,585.00,11,4
+220,Trenes del norte,460.00,15,3
+221,Cartas sin prisa,280.00,8,2
+222,Mapas sin prisa,535.00,8,1
+223,Sombras sin prisa,455.00,10,4
+224,Puentes sin prisa,-150.00,15,3
+225,Relojes sin prisa,475.00,3,1
+226,Ventanas sin prisa,415.00,14,2
+227,Semillas sin prisa,570.00,11,2
+228,Faros sin prisa,400.00,14,1
+229,Ríos sin prisa,515.00,3,3
+230,Trenes sin prisa,"1,250.00",12,4
+231,Cartas en voz baja,460.00,15,1
+232,Mapas en voz baja,145.00,9,4
+233,Sombras en voz baja,535.00,3,1
+234,Puentes en voz baja,555.00,10,4
+235,Relojes en voz baja,270.00,-4,3
+236,Ventanas en voz baja,100.00,15,3
+237,Semillas en voz baja,195.00,20,1
+238,Faros en voz baja,405.00,2,2
+239,Ríos en voz baja,580.00,10,2
+240,Trenes en voz baja,560.00,8,4
+241,,340.00,16,1
+242,Mapas para principiantes,195.00,15,4
+243,Sombras para principiantes,440.00,9,2
+244,Puentes para principiantes,365.00,18,3
+245,Relojes para principiantes,540.00,14,3
+246,Ventanas para principiantes,525.00,13,2
+247,Semillas para principiantes,185.00,doce,2
+248,Faros para principiantes,185.00,8,2
+249,Ríos para principiantes,95.00,16,2
+250,Trenes para principiantes,255.00,10,1

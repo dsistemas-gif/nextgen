@@ -1,0 +1,16 @@
+pedido,fecha,cliente,telefono,ciudad,producto,precio,cantidad
+1,2026-09-01,Ana Ruiz,8155550111,Monterrey,Cuaderno,45,2
+2,2026-09-01,Luis Soto,8155550112,Saltillo,Pluma,12,10
+3,2026-09-02,Marta Gil,8155550113,Monterrey,Mochila,480,1
+4,2026-09-02,Ana Ruiz,8155550111,Saltillo,Pluma,12,5
+5,2026-09-03,Iván Cruz,8155550114,Puebla,Agenda,160,1
+5,2026-09-03,Iván Cruz,8155550114,Puebla,Agenda,160,1
+6,2026-09-04,Sofía Lara,8155550115,Saltillo,Cuaderno,54,3
+7,04/09/2026,Luis Soto,8155550112,Saltillo,Mochila,480,1
+8,2026-09-05,Marta Jil,8155550113,Monterrey,Regla,18,4
+9,2026-09-06,Iván Cruz,8155550141,Puebla,Pluma,12,6
+10,2026-09-07,Sofía Lara,8155550115,Saltillo,Regla,18,dos
+11,2026-09-08,Ana Ruiz,8155550111,Monterrey,Agenda,160,2
+12,2026-09-08,Marta Gil,8155550113,Monterrey,Cuaderno,45,6
+13,2026-09-09,Luis Soto,8155550112,Saltillo,Regla,18,1
+14,2026-09-10,Sofía Lara,8155550115,Saltillo,Mochila,480,1

@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '5.1', unidad: "Unidad V. Derivación avanzada y formas indeterminadas", tema: "Diferenciación implícita", titulo: "Sin despejar",
+  id: '5.1', unidad: "Unidad V. Diferenciación implícita y teorema de L’Hôpital", tema: "Diferenciación implícita", titulo: "Sin despejar",
   intro: "Hay curvas donde despejar $y$ es una pesadilla. No hace falta: deriva la ecuación tal como está y obtén su pendiente.",
   logro: "Derivas ecuaciones sin despejar y no olvidas ningún factor.",
   niveles: [

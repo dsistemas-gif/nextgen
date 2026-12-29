@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '3.3', unidad: "Unidad III. La derivada", tema: "Trigonométricas, exponenciales y logarítmicas", titulo: "Ondas y crecimiento",
+  id: '3.3', unidad: "Unidad III. Derivada de una función", tema: "Trigonométricas, exponenciales y logarítmicas", titulo: "Ondas y crecimiento",
   intro: "Hay curvas que ondulan y curvas que explotan. Descubre cómo cambian y encuentra la única base que es su propia derivada.",
   logro: "Derivas ondas, exponenciales y logaritmos sin perder la cadena.",
   niveles: [

@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '3.2', unidad: "Unidad III. La derivada", tema: "Reglas básicas de derivación", titulo: "Taller de reglas",
+  id: '3.2', unidad: "Unidad III. Derivada de una función", tema: "Reglas básicas de derivación", titulo: "Taller de reglas",
   intro: "Derivar es leer. Antes de calcular, descubre cuál es la última operación de la fórmula y elige la regla que le corresponde.",
   logro: "Eliges la regla correcta antes de tocar el lápiz.",
   niveles: [

@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '6.3', unidad: "Unidad VI. Integrales y el teorema fundamental", tema: "El teorema fundamental del cálculo", titulo: "El puente",
+  id: '6.3', unidad: "Unidad VI. Introducción a la integral", tema: "El teorema fundamental del cálculo", titulo: "El puente",
   intro: "De un lado están las pendientes y del otro las áreas. Cruza el puente que las une y termina el curso con la idea más poderosa del cálculo.",
   logro: "Explicas por qué derivar e integrar son caminos de ida y vuelta.",
   niveles: [
