@@ -1,0 +1,24 @@
+(() => {
+const { actividad, clasificar, cuestionario, rejilla, plano, curva, tramo, explorar, dnorm, pnorm, sombra } = DIN;
+const pot = (L, s, m) => 1 - pnorm(L, m, s);
+const dos = (L, s, a, b) => plano([a, b, 0, dnorm(0) / s * 1.15], [sombra(x => dnorm(x, 52, s), a, L, '#c9cbd0'), sombra(x => dnorm(x, 50, s), L, b, '#e30613'), curva(x => dnorm(x, 50, s), '#2b2b2e'), curva(x => dnorm(x, 52, s), '#e30613', { guion: '7 5' }), tramo([L, 0], [L, dnorm(0) / s * 1.1], '#8b8d92', { w: 2 })], { igual: false, paso: [1, 5] });
+const T33 = (L, s) => rejilla(['Falsa alarma, α', 'Omisión, β', 'Potencia'], [[pot(L, s, 50), 1 - pot(L, s, 52), pot(L, s, 52)].map(x => (100 * x).toFixed(1) + '%')]);
+actividad({ id: '3.3', unidad: 'Unidad III. Pruebas de hipótesis', tema: 'Errores tipo I y tipo II y potencia de la prueba', titulo: 'Falsa alarma',
+  intro: 'Hay dos formas de equivocarse y no cuestan lo mismo.',
+  logro: 'Reconoces los errores tipo I y tipo II y diseñas pruebas con buena potencia.',
+  niveles: [
+    ['¿Qué error es?', 'Alarma identificada', 'Clasifica diez situaciones.', 'H_0 siempre es: todo está normal.', clasificar(['Error tipo I|Alarma sin motivo', 'Error tipo II|Problema que se escapa', 'Decisión correcta'], [
+      ['Suena la alarma de incendios y no hay fuego', 0, 'Se rechazó una H_0 cierta.'], ['Hay fuego y la alarma no suena', 1, 'No se rechazó una H_0 falsa.'], ['Un correo legítimo acaba en no deseados', 0, 'Se acusó a un inocente.'], ['Un correo falso llega a tu bandeja', 1, 'El problema se escapó.'], ['El banco bloquea una compra que sí hiciste', 0, 'Es una falsa alarma.'],
+      ['La prueba médica da negativa y la persona está sana', 2, 'Se mantiene una H_0 cierta.'], ['Se devuelve un lote que era bueno', 0, 'Se rechazó sin motivo.'], ['Se acepta un lote defectuoso', 1, 'No se detectó el problema.'], ['Se detecta un fraude que sí ocurrió', 2, 'Eso es la potencia en acción.'], ['La máquina está desajustada y el control no lo nota', 1, 'Es una omisión.']])],
+    ['Mueve la frontera', 'Potencia bajo control', 'Ajusta el límite y la muestra en tres retos.', 'Curva negra: todo normal, μ = 50. Curva roja punteada: hubo un cambio, μ = 52. Rojo es falsa alarma y gris es omisión.', explorar([
+      { t: 'Coloca el límite más bajo que deja 5% o menos de falsas alarmas', nota: 'σ = 5 y n = 25. El error estándar es 1.', c: [['L', 'Límite de decisión', 49, 55, .05, 50]], ver: v => dos(v.L, 1, 46, 56) + T33(v.L, 1), meta: v => v.L === 51.65 ? '' : v.L < 51.65 ? 'Todavía hay más de 5% de falsas alarmas.' : 'Cumples, pero con un límite más bajo se escapan menos problemas.', sol: { L: 51.65 }, e: '50 + 1.645(1) = 51.645. La potencia es de solo 64%.' },
+      { t: 'Mantén α en 5% y encuentra la muestra más pequeña con potencia de 80% o más', nota: 'El límite se ajusta solo.', c: [['n', 'Tamaño de la muestra', 10, 80, 1, 10]], ver: v => { const s = 5 / Math.sqrt(v.n), L = 50 + 1.6449 * s; return dos(L, s, 47, 55) + T33(L, s); }, meta: v => v.n === 39 ? '' : v.n < 39 ? 'La potencia todavía no llega a 80%.' : 'Se logra con menos datos.', sol: { n: 39 }, e: 'Más datos separan las dos curvas y bajan la omisión sin subir α.' },
+      { t: 'Prueba exigente: 1% o menos de falsas alarmas y 5% o menos de omisiones, con 110 datos como máximo', c: [['n', 'Tamaño de la muestra', 20, 150, 10, 30], ['L', 'Límite de decisión', 50, 53, .05, 51.5]], ver: v => { const s = 5 / Math.sqrt(v.n); return dos(v.L, s, 48, 54) + T33(v.L, s); }, meta: v => { const s = 5 / Math.sqrt(v.n); return v.n > 110 ? 'Te pasaste de 110 datos.' : pot(v.L, s, 50) > .01 ? 'Hay demasiadas falsas alarmas. Sube el límite.' : pot(v.L, s, 52) < .95 ? 'Se escapan demasiados cambios. Baja el límite o reúne más datos.' : ''; }, sol: { n: 110, L: 51.15 }, e: 'La única forma de bajar los dos riesgos a la vez es medir más.' }])],
+    ['Reto final', 'Guardia experta', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['La potencia es', 'La probabilidad de detectar un cambio real', 'La probabilidad de una falsa alarma', 'El tamaño de la muestra', 'El valor p', 'Es 1 - β.'],
+      ['Si β = 0.2, la potencia es', '0.8', '0.2', '0.05', '1.2', '1 - 0.2 = 0.8.'],
+      ['Bajar α sin cambiar n hace que β', 'Suba', 'Baje', 'No cambie', 'Sea cero', 'Los dos riesgos se compensan.'],
+      ['En un examen para detectar una enfermedad grave y curable, preocupa más', 'No detectarla', 'Una falsa alarma', 'El costo del papel', 'El valor de n', 'La falsa alarma se corrige con otro estudio.'],
+      ['¿Qué cambio es más fácil de detectar?', 'Uno grande', 'Uno pequeño', 'Todos igual', 'Ninguno', 'Las curvas quedan más separadas.'],
+      ['Un estudio con potencia de 30%', 'Deja pasar la mayoría de los cambios reales', 'Es muy confiable', 'Tiene α de 30%', 'Nunca se equivoca', 'Detecta solo 3 de cada 10.']])]] });
+})();

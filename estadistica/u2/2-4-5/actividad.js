@@ -1,0 +1,28 @@
+(() => {
+const { actividad, clasificar, cuestionario, rejilla, azar, plano, curva, tramo, punto, seguido, explorar, capturar, dchi, cuantil, integral, sombra } = DIN;
+const area = (v, x) => integral(t => dchi(t, v), 0, x);
+const sup = n => (n - 1) / cuantil(x => area(n - 1, x), .025, .01, n);
+const inf = n => (n - 1) / cuantil(x => area(n - 1, x), .975, .01, 4 * n + 10);
+actividad({ id: '2.4.5', unidad: 'Unidad II. Estimación', tema: 'Intervalos de confianza para la varianza y para la relación de varianzas', titulo: 'Medir lo que varía',
+  intro: 'Dos máquinas pueden tener el mismo promedio y una ser mucho menos constante.',
+  logro: 'Construyes intervalos para varianzas y comparas la constancia de dos procesos.',
+  niveles: [
+    ['Dos cortes', 'Corte preciso', 'Busca los valores de ji-cuadrada y el tamaño que hace útil al intervalo.', 'La curva no es simétrica: cada cola tiene su propio corte.', explorar([
+      { t: 'Con 9 grados de libertad, deja 2.5% en cada cola', nota: 'Se acepta entre 2.3% y 2.7% en cada lado.', c: [['a', 'Corte izquierdo', .5, 6, .1, 1.5], ['b', 'Corte derecho', 12, 24, .5, 14]], ver: v => { const f = x => dchi(x, 9); return plano([0, 28, 0, .12], [sombra(f, 0, v.a, '#e30613'), sombra(f, v.b, 28, '#e30613'), curva(f, '#2b2b2e'), tramo([v.a, 0], [v.a, .11], '#8b8d92', { w: 2 }), tramo([v.b, 0], [v.b, .11], '#8b8d92', { w: 2 })], { igual: false, paso: [4, .05] }) + rejilla(['Cola izquierda', 'Cola derecha'], [[(100 * area(9, v.a)).toFixed(1) + '%', (100 * (1 - area(9, v.b))).toFixed(1) + '%']]); }, meta: v => { const i = area(9, v.a), d = 1 - area(9, v.b); return i < .023 ? 'La cola izquierda tiene muy poca área.' : i > .027 ? 'La cola izquierda tiene demasiada área.' : d < .023 ? 'La cola derecha tiene muy poca área.' : d > .027 ? 'La cola derecha tiene demasiada área.' : ''; }, sol: { a: 2.7, b: 19 }, e: 'Los valores de tabla son 2.700 y 19.023.' },
+      { t: 'La varianza de la muestra es 1. Encuentra el n más pequeño con el que el límite superior sea menor que 2', c: [['n', 'Tamaño de la muestra', 5, 60, 1, 5]], ver: v => { const a = inf(v.n), b = sup(v.n); return plano([0, 9, 0, 2], [tramo([a, 1], [Math.min(b, 9), 1], '#e30613', { w: 6 }), punto([1, 1], '#2b2b2e')], { igual: false, alto: 120, paso: [1, 5] }) + rejilla(['n', 'Inferior', 'Superior'], [[v.n, a.toFixed(2), b.toFixed(2)]]); }, meta: v => sup(v.n) >= 2 ? 'El límite superior todavía es de 2 o más.' : sup(v.n - 1) < 2 ? 'Se logra con menos datos.' : '', sol: { n: 24 }, e: 'La varianza necesita más datos que la media para estimarse bien. El punto nunca queda en el centro.' }])],
+    ['Intervalos desiguales', 'Asimetría dominada', 'Resuelve seis ejercicios.', 'Con 95%: para 9 gl usa 2.700 y 19.023. Para 14 gl usa 5.629 y 26.119. Redondea a dos decimales.', capturar([
+      { t: 'n = 10 y s^2 = 6. Calcula el numerador (n - 1)s^2', c: [['Numerador', 54]], pista: '9 por 6.', e: '9(6) = 54.' },
+      { t: 'Con ese numerador, calcula los límites para σ^2', c: [['Inferior', 54 / 19.023], ['Superior', 20]], pista: 'El límite inferior se obtiene con el valor mayor.', e: '54/19.023 = 2.84 y 54/2.700 = 20.' },
+      { t: 'n = 15 y s^2 = 4. Calcula los límites para σ^2', c: [['Inferior', 56 / 26.119], ['Superior', 56 / 5.629]], pista: 'El numerador es 14(4) = 56.', e: '56/26.119 = 2.14 y 56/5.629 = 9.95.' },
+      { t: 'El intervalo de σ^2 va de 2.25 a 16. Escribe el de σ', c: [['Inferior', 1.5], ['Superior', 4]], pista: 'Saca raíz cuadrada a cada límite.', e: '√2.25 = 1.5 y √16 = 4.' },
+      { t: 's_1^2 = 24 y s_2^2 = 8, con F = 4 en ambos lados. Intervalo del cociente', c: [['Inferior', .75], ['Superior', 12]], pista: 'El cociente es 3. Divide entre 4 y multiplica por 4.', e: '3/4 = 0.75 y 3(4) = 12. Contiene al 1.' },
+      () => { const b = azar(2, 9), k = azar(2, 5); return { t: `s_1^2 = ${b * k} y s_2^2 = ${b}. Calcula el cociente`, c: [['Cociente', k]], pista: 'Divide la primera entre la segunda.', e: `${b * k}/${b} = ${k}.` }; }])],
+    ['Duelo de máquinas', 'Inspector de constancia', 'Lee ocho intervalos y responde seis preguntas.', 'Cada intervalo es del cociente σ_1^2/σ_2^2. La referencia es 1.', seguido(clasificar(['La máquina 1 varía más', 'La máquina 2 varía más', 'Sin evidencia'], [
+      ['De 1.3 a 5.2', 0, 'Todo el intervalo es mayor que 1.'], ['De 0.39 a 6.29', 2, 'Contiene al 1.'], ['De 0.1 a 0.8', 1, 'Todo es menor que 1.'], ['De 0.9 a 3.1', 2, 'El 1 queda dentro.'], ['De 2 a 9', 0, 'La primera varía al menos el doble.'], ['De 0.2 a 1.4', 2, 'El 1 está dentro.'], ['De 0.05 a 0.4', 1, 'La segunda varía mucho más.'], ['De -1 a 3', 2, 'Hay un error: un cociente de varianzas nunca es negativo. No permite concluir.']]), cuestionario([
+      ['¿Por qué se usan dos valores de ji-cuadrada?', 'Porque la curva no es simétrica', 'Porque hay dos muestras', 'Para redondear', 'Porque n es par', 'Cada cola tiene un corte distinto.'],
+      ['El límite inferior de σ^2 se calcula con', 'El valor mayor de ji-cuadrada', 'El valor menor', 'z = 1.96', 'La media', 'Dividir entre más da un resultado menor.'],
+      ['Dos varianzas se comparan con', 'Un cociente', 'Una resta', 'Una suma', 'Un promedio', 'Por eso la referencia es 1.'],
+      ['Estos intervalos exigen', 'Datos normales', 'Más de 1 000 datos', 'Medias iguales', 'Datos enteros', 'Son muy sensibles a esa condición.'],
+      ['Si el intervalo de σ^2 va de 4 a 25, el de σ va de', '2 a 5', '4 a 25', '16 a 625', '1 a 6.25', 'Se saca raíz a los límites.'],
+      ['Para una fábrica, menos variación significa', 'Productos más parecidos', 'Más ventas', 'Mayor promedio', 'Menos muestras', 'La constancia es calidad.']]))]] });
+})();

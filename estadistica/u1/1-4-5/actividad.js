@@ -1,0 +1,25 @@
+(() => {
+const { actividad, clasificar, cuestionario, rejilla, azar, elige, plano, curva, seguido, explorar, capturar, dnorm, dt, dchi, integral, sombra } = DIN;
+actividad({ id: '1.4.5', unidad: 'Unidad I. Distribuciones fundamentales para el muestreo', tema: 'Distribuciones t de Student, de la varianza y de la relación de varianzas', titulo: 'Tres nuevas curvas',
+  intro: 'Cuando no conoces la variación, cambian las reglas y las curvas.',
+  logro: 'Eliges entre t, ji-cuadrada y F, y encuentras valores críticos.',
+  niveles: [
+    ['¿Qué curva toca?', 'Curva correcta', 'Clasifica ocho problemas y mueve los grados de libertad.', 'Piensa si se estudia una media, una varianza o dos varianzas.', seguido(clasificar(['z|Media con σ conocida', 't|Media con σ desconocida', 'Ji-cuadrada|Una varianza', 'F|Dos varianzas'], [
+      ['Promedio de 12 pesos. σ no se conoce', 1, 'Se usa s, así que corresponde la t.'], ['Promedio de 40 llenados. σ = 5 por historial', 0, 'La desviación de la población se conoce.'], ['¿La variación de un tornillo pasa de la norma?', 2, 'Es una sola varianza.'], ['¿Cuál de dos máquinas varía más?', 3, 'Se dividen dos varianzas.'], ['Una muestra de 6 mediciones de laboratorio y su media', 1, 'Muestra pequeña y σ desconocida.'], ['Constancia de los tiempos de un solo repartidor', 2, 'Interesa su varianza.'], ['Constancia de dos proveedores', 3, 'Se comparan dos varianzas.'], ['Media de una población normal con σ = 15', 0, 'Se conoce σ.']]), explorar([
+      { t: 'Encuentra los grados de libertad más pequeños con los que la cola derecha de t, a partir de 2, sea menor que 4%', c: [['v', 'Grados de libertad', 1, 30, 1, 1]], ver: v => { const f = x => dt(x, v.v), a = .5 - integral(f, 0, 2); return plano([-5, 5, 0, .42], [sombra(f, 2, 5, '#e30613'), curva(x => dnorm(x), '#8b8d92', { w: 2, guion: '6 5' }), curva(f)], { igual: false, paso: [1, .1] }) + rejilla(['gl', 'Área a la derecha de 2'], [[v.v, (100 * a).toFixed(2) + '%']]); }, meta: v => { const q = g => .5 - integral(x => dt(x, g), 0, 2); return q(v.v) >= .04 ? 'La cola todavía pesa 4% o más.' : v.v > 1 && q(v.v - 1) < .04 ? 'Con menos grados también se cumple.' : ''; }, sol: { v: 9 }, e: 'Con la normal sería 2.28%. La t tiene colas más pesadas.' },
+      { t: 'Mueve el corte hasta dejar 5% a la derecha en una ji-cuadrada con 9 grados de libertad', c: [['c', 'Corte', 2, 28, .5, 5]], ver: v => { const f = x => dchi(x, 9); return plano([0, 30, 0, .12], [sombra(f, v.c, 30, '#e30613'), curva(f, '#2b2b2e')], { igual: false, paso: [5, .05] }) + rejilla(['Corte', 'Área a la derecha'], [[v.c, (100 * (1 - integral(f, 0, v.c))).toFixed(1) + '%']]); }, meta: v => v.c === 17 ? '' : v.c < 17 ? 'Queda más de 5% a la derecha.' : 'Queda menos de 5%.', sol: { c: 17 }, e: 'El valor exacto es 16.919.' }]))],
+    ['Calcula y busca', 'Valor crítico', 'Resuelve seis ejercicios.', 'Para el área de 0.025: t(4) = 2.776, t(9) = 2.262 y t(15) = 2.131.', capturar([
+      { t: 'x̄ = 52, μ = 50, s = 4, n = 16', c: [['Grados', 15], ['t =', 2]], pista: 'El error estándar es 4/4 = 1.', e: '2/1 = 2, menor que 2.131.' },
+      { t: '¿Qué valor crítico usarías para 5 datos, con 0.025 en cada cola?', c: [['t =', 2.776]], pista: 'Los grados de libertad son 4.', e: 'Con la normal sería 1.96.' },
+      { t: 'n = 21, s^2 = 9, σ^2 = 6. Calcula χ^2', c: [['χ^2 =', 30]], pista: '20 · 9/6.', e: '180/6 = 30, con 20 grados de libertad.' },
+      { t: 's_1^2 = 18 y s_2^2 = 6, con varianzas de población iguales. Calcula F', c: [['F =', 3]], pista: 'Divide.', e: 'La primera muestra varía tres veces más.' },
+      { t: 'n_1 = 13 y n_2 = 9. Grados de libertad de F', c: [['Numerador', 12], ['Denominador', 8]], pista: 'Resta uno a cada tamaño.', e: 'El orden importa: F(12, 8) no es F(8, 12).' },
+      () => { const n = elige([4, 9, 16, 25]), k = elige([-3, -2, 1, 2, 3]), r = Math.sqrt(n), s = r * azar(1, 3), m = 100, d = k * s / r; return { t: `x̄ = ${m + d}, μ = ${m}, s = ${s}, n = ${n}. Calcula t`, c: [['t =', k]], pista: `El error estándar es ${s}/${r}.`, e: `${d}/${s / r} = ${k}.` }; }])],
+    ['Reto final', 'Tres curvas', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['La t se parece a la normal cuando', 'Los grados de libertad son muchos', 'n = 2', 's = 0', 'La media es cero', 's se vuelve casi igual a σ.'],
+      ['¿Qué curvas no aceptan valores negativos?', 'Ji-cuadrada y F', 'z y t', 't y F', 'Todas los aceptan', 'Trabajan con cuadrados.'],
+      ['Student era el seudónimo de', 'William Gosset', 'Ronald Fisher', 'Karl Pearson', 'Isaac Newton', 'Trabajaba en la cervecería Guinness.'],
+      ['Si dos varianzas de población son iguales, F ronda', '1', '0', '100', '-1', 'Es el cociente de dos valores parecidos.'],
+      ['Al calcular s se pierde un grado de libertad porque', 'Se usó la media de la muestra', 'Se borra un dato', 'La muestra es pequeña', 'Se divide entre 2', 'Conocida la media, el último dato ya no es libre.'],
+      ['Estas tres distribuciones suponen', 'Poblaciones normales', 'Muestras enormes', 'Datos enteros', 'Medias iguales', 'Es su principal condición.']])]] });
+})();
