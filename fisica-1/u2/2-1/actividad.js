@@ -1,0 +1,22 @@
+(() => {
+const { actividad, clasificar, cuestionario, ordenar, encontrar, ficha, seguido } = DIN;
+actividad({ id: '2.1', unidad: 'Unidad II. Estática de la Partícula', tema: 'Conceptos básicos', titulo: 'Diagrama en regla',
+  intro: 'Antes de calcular hay que dibujar bien. Reconoce cada fuerza y revisa diagramas ajenos.',
+  logro: 'Reconoces las fuerzas y dibujas diagramas de cuerpo libre completos.',
+  niveles: [
+    ['¿Qué fuerza es?', 'Cazafuerzas', 'Clasifica nueve fuerzas.', 'Piensa quién la ejerce y en qué dirección.', clasificar(['Peso|La Tierra atrae', 'Normal|Una superficie empuja', 'Tensión|Un cable jala', 'Fricción|Se opone a deslizar', 'Resorte|Regresa a su forma'], [
+      ['El piso sostiene un escritorio', 1, 'Es perpendicular al piso.'], ['La Tierra atrae a un dron', 0, 'Actúa aunque no lo toque.'], ['Una cuerda sostiene un columpio', 2, 'Sigue la dirección de la cuerda.'], ['Las llantas se agarran del pavimento', 3, 'Es paralela al suelo.'], ['El colchón te empuja al sentarte', 4, 'Se comprime y empuja.'], ['La pared detiene una escalera apoyada', 1, 'La pared empuja en dirección perpendicular.'], ['El cable de una grúa sube una viga', 2, 'El cable jala.'], ['Una caja no resbala en la rampa', 3, 'Actúa a lo largo de la rampa.'], ['Una liga estirada jala tu dedo', 4, 'Crece con el alargamiento.']])],
+    ['Diagramas con errores', 'Revisor', 'Encuentra seis errores y ordena cinco pasos.', 'Cada tabla lista las fuerzas dibujadas en un diagrama. Toca lo que esté mal.', seguido(encontrar([
+      { t: 'Libro en reposo sobre una mesa horizontal', bien: 'Esa parte es correcta.', html: ficha([['Fuerza', 'Quién la ejerce', 'Dirección'], ['Peso', 'La Tierra', 'Hacia abajo'], ['Normal', 'La mesa', 'a:Hacia abajo'], ['b:Fuerza del libro sobre la mesa', 'El libro', 'Hacia abajo'], ['c:Fuerza de reposo', 'Nadie', 'Hacia arriba']]),
+        fallas: { a: { n: 'Dirección equivocada', e: 'La mesa empuja al libro hacia arriba.' }, b: { n: 'No actúa sobre el libro', e: 'El diagrama solo lleva las fuerzas que el cuerpo recibe.' }, c: { n: 'Fuerza inventada', e: 'Si nadie la ejerce, no existe.' } } },
+      { t: 'Caja detenida en una rampa con una cuerda', bien: 'Esa parte es correcta.', html: ficha([['Fuerza', 'Quién la ejerce', 'Dirección'], ['Peso', 'La Tierra', 'a:Perpendicular a la rampa'], ['Normal', 'La rampa', 'b:Vertical'], ['Tensión', 'La cuerda', 'c:Empuja a la caja'], ['Fricción', 'La rampa', 'Paralela a la rampa']]),
+        fallas: { a: { n: 'El peso siempre es vertical', e: 'Apunta al centro de la Tierra.' }, b: { n: 'La normal es perpendicular a la rampa', e: 'Solo es vertical si la superficie es horizontal.' }, c: { n: 'Una cuerda solo jala', e: 'Si se intenta empujar, se dobla.' } } }]), ordenar([
+      ['Dibuja un diagrama de cuerpo libre', 'Tienes una situación real', 'Diagrama listo para calcular', 'Primero se decide qué cuerpo se estudia.', [['Elegir el cuerpo', 'Es el objeto que se va a aislar.'], ['Dibujarlo separado de todo', 'Se quitan superficies y cables.'], ['Agregar el peso', 'Actúa aunque nada lo toque.'], ['Agregar una fuerza por cada contacto', 'Cada superficie o cable que se quitó deja una fuerza.'], ['Colocar ejes y ángulos', 'Conviene alinear un eje con la mayoría de las fuerzas.']]]]))],
+    ['Reto final', 'Trazo limpio', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['Un cuerpo se trata como partícula cuando', 'Su tamaño no influye en el problema', 'Es muy pequeño siempre', 'No tiene masa', 'Está en movimiento', 'Un barco puede ser una partícula en un mapa.'],
+      ['Una caja de 10 kg está en una mesa horizontal. La normal vale', '98.1 N', '10 N', '0 N', '9.81 N', 'Equilibra al peso.'],
+      ['Un resorte de 300 N/m se estira 0.1 m. La fuerza es de', '30 N', '3 N', '300 N', '3000 N', 'F = ks.'],
+      ['En un diagrama de cuerpo libre NO se dibujan', 'Las fuerzas que el cuerpo ejerce', 'Los cables cortados', 'El peso', 'Las normales', 'Esas van en el diagrama del otro cuerpo.'],
+      ['La tensión de una cuerda ideal es', 'Igual en toda la cuerda', 'Mayor arriba', 'Cero en el centro', 'Vertical siempre', 'La cuerda ideal no tiene peso.'],
+      ['Si una caja está en una rampa de 30°, conviene que el eje x sea', 'Paralelo a la rampa', 'Vertical', 'Cualquiera, nunca importa', 'Horizontal, por obligación', 'Así menos fuerzas quedan inclinadas.']])]] });
+})();

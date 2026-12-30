@@ -1,0 +1,28 @@
+(() => {
+const { bloque, apoyo, actividad, cuestionario, rejilla, barra, N, azar, elige, plano, tramo, vector, explorar, capturar } = DIN;
+const MAT = { 1: ['Acero', 200, 250], 2: ['Aluminio', 69, 275], 3: ['Latón', 100, 200] };
+const barraT = (d, esc_, m) => plano([0, 10, -1.5, 1.5], [apoyo([.6, 0], 'pared'), bloque(.6, -d / 50, 7 + esc_, d / 50, ['', '#d4d6da', '#f4f4f5', '#f6b9be'][m]), tramo([7, -1.3], [7, 1.3], '#8b8d92', { w: 2, guion: '5 5' }), vector([Math.min(9.8, 8.8 + esc_), 0], '#e30613', [7 + esc_, 0])], { num: false });
+actividad({ id: '4.1', unidad: 'Unidad IV. Resistencia de Materiales', tema: 'Esfuerzo, deformación y temperatura', titulo: 'Laboratorio de tensión',
+  intro: 'Entra al laboratorio: estira, calienta y decide si la pieza es segura.',
+  logro: 'Calculas esfuerzos, alargamientos, efectos térmicos y factores de seguridad.',
+  niveles: [
+    ['Máquina de ensayos', 'Laboratorista', 'Resuelve tres retos.', 'El alargamiento se dibuja exagerado para que puedas verlo.', explorar([
+      { t: 'Una barra carga 40 kN. Logra un factor de seguridad de al menos 2 con el menor diámetro', nota: 'Material 1: acero, 250 MPa. Material 2: aluminio, 275 MPa. Material 3: latón, 200 MPa.', c: [['m', 'Material', 1, 3, 1, 1], ['d', 'Diámetro (mm)', 10, 40, 1, 14]], ver: v => { const A = Math.PI * v.d ** 2 / 4, s = 40000 / A, [n, E, y] = MAT[v.m]; return barraT(v.d, Math.min(1.8, s / E / 2), v.m) + rejilla(['Material', 'Esfuerzo', 'Factor'], [[n, s.toFixed(0) + ' MPa', (y / s).toFixed(2)]]) + barra('Esfuerzo de trabajo', s, y, (s / y * 100).toFixed(0) + '% de la fluencia', s > y / 2); }, meta: v => { const f = (m, d) => MAT[m][2] / (40000 / (Math.PI * d * d / 4)); return f(v.m, v.d) < 2 ? 'El factor de seguridad es menor que 2.' : v.m !== 2 ? 'Es seguro. Otro material permite un diámetro menor.' : f(2, v.d - 1) >= 2 ? 'Es seguro, pero puedes adelgazarla.' : ''; }, sol: { m: 2, d: 20 }, e: 'Aluminio de 20 mm: 127 MPa y un factor de 2.16. Con 19 mm bajaría a 1.95.' },
+      { t: 'La misma barra debe alargarse menos de 0.7 mm. ¿Qué material conviene?', nota: 'Mide 1 m, tiene 20 mm de diámetro y carga 40 kN.', c: [['m', 'Material', 1, 3, 1, 2]], ver: v => { const s = 40000 / (Math.PI * 100), [n, E] = MAT[v.m]; return barraT(20, Math.min(1.8, s / E), v.m) + rejilla(['Material', 'Módulo E', 'Alargamiento'], [[n, E + ' GPa', (s / E).toFixed(2) + ' mm']]); }, meta: v => v.m === 1 ? '' : 'Se alarga demasiado. Busca el material más rígido.', sol: { m: 1 }, e: 'δ = {σL/E} = 127/200 = 0.64 mm. El más resistente no siempre es el más rígido.' },
+      { t: 'Un riel de acero de 10 m tiene una holgura de 3 mm. ¿Cuánto puede calentarse sin tocar el siguiente?', nota: 'α = 12 × 10^{-6} por °C. Encuentra el mayor aumento.', c: [['t', 'Aumento de temperatura (°C)', 0, 60, 5, 50]], ver: v => { const d = .12 * v.t; return plano([0, 10, -1, 1], [bloque(.3, -.3, 6 + Math.min(d, 3) * .5, .3, d > 3 ? '#f6b9be' : '#d4d6da'), bloque(7.5, -.3, 9.8, .3)], { num: false }) + rejilla(['Crecería', 'Holgura', 'Esfuerzo'], [[N(d) + ' mm', '3 mm', d > 3 ? N((d - 3) / 1e4 * 2e5) + ' MPa' : '0 MPa']]); }, meta: v => v.t > 25 ? 'Los rieles se empujan y aparece un esfuerzo.' : v.t < 25 ? 'Todavía queda holgura.' : '', sol: { t: 25 }, e: '12 × 10^{-6} · 25 · 10 000 mm = 3 mm.' }])],
+    ['Informe técnico', 'Calculista', 'Resuelve siete ejercicios.', 'Con newtons y mm² el resultado sale en MPa.', capturar([
+      () => { const A = elige([50, 100, 200]), s = azar(4, 18) * 10; return { t: `Una fuerza de ${A * s / 1000} kN actúa sobre ${A} mm²`, c: [['σ (MPa) =', s]], pista: 'Pasa la fuerza a newtons y divide.', e: `${A * s}/${A} = ${s} MPa.` }; },
+      { t: 'Una barra de 2 m se alarga 1 mm. Escribe ε en millonésimas', c: [['ε × 10^6 =', 500]], pista: '1/2000 = 0.0005.', e: '500 millonésimas.' },
+      { t: 'Acero con E = 200 GPa y ε = 0.0005', c: [['σ (MPa) =', 100]], pista: 'σ = Eε, con E = 200 000 MPa.', e: '200 000 · 0.0005 = 100.' },
+      { t: 'P = 20 kN, L = 3 m, A = 100 mm², E = 200 GPa', c: [['δ (mm) =', 3]], pista: 'δ = {PL/AE}.', e: '20 000 · 3000/(100 · 200 000) = 3 mm.' },
+      { t: 'Una barra de acero sujeta en sus extremos sube 40 °C', nota: 'E = 200 GPa y α = 12 × 10^{-6}.', c: [['σ (MPa) =', 96]], pista: 'σ = E α ΔT.', e: '200 000 · 0.000012 · 40 = 96 MPa.' },
+      { t: 'Fluye a 250 MPa y trabaja a 100 MPa', c: [['FS =', 2.5]], pista: 'Divide.', e: '250/100 = 2.5.' },
+      { t: 'Un perno con 150 mm² recibe 9 kN de corte', c: [['τ (MPa) =', 60]], pista: 'τ = V/A.', e: '9000/150 = 60.' }])],
+    ['Reto final', 'Material aprobado', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['El esfuerzo es', 'Fuerza entre área', 'Fuerza por distancia', 'Alargamiento entre longitud', 'Masa entre volumen', 'Se mide en pascales.'],
+      ['Si se duplica el diámetro de un cable, el esfuerzo', 'Baja a la cuarta parte', 'Baja a la mitad', 'Se duplica', 'No cambia', 'El área depende del diámetro al cuadrado.'],
+      ['El módulo de elasticidad mide', 'La rigidez', 'El peso', 'La resistencia máxima', 'La temperatura', 'Es la pendiente de la zona elástica.'],
+      ['Al pasar el esfuerzo de fluencia, la pieza', 'Queda deformada para siempre', 'Se rompe de inmediato', 'Regresa a su tamaño', 'Se enfría', 'Entra en la zona plástica.'],
+      ['Una barra que puede dilatarse libremente tiene un esfuerzo térmico', 'Igual a cero', 'Máximo', 'De tensión', 'De corte', 'El esfuerzo aparece al impedir el movimiento.'],
+      ['Un factor de seguridad de 0.9 significa que', 'La pieza falla', 'La pieza es segura', 'Sobra material', 'El cálculo no sirve', 'El esfuerzo supera al que resiste el material.']])]] });
+})();

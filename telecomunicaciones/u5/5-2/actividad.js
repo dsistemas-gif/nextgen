@@ -1,0 +1,31 @@
+/* Actividad 5.2 · Médico de bits */
+(({ actividad, cuestionario, calcular, simular, laboratorio, tabla, svg, txt, cir, R, K, P }) => {
+const Z = { 1: [130, 78, 'p1'], 2: [350, 78, 'p2'], 3: [240, 64, 'd1'], 4: [240, 252, 'p3'], 5: [176, 164, 'd2'], 6: [304, 164, 'd3'], 7: [240, 134, 'd4'] }, GR = { p1: [1, 3, 5, 7], p2: [2, 3, 6, 7], p3: [4, 5, 6, 7] };
+const mal = v => Object.entries(GR).filter(([, g]) => g.reduce((a, i) => a + v['b' + i], 0) % 2).map(x => x[0]);
+const cir3 = v => { const m = mal(v), c = [[185, 105, 'p1'], [295, 105, 'p2'], [240, 190, 'p3']]; return svg(480, 300, c.map(([x, y, n]) => `<circle cx="${x}" cy="${y}" r="98" fill="${m.includes(n) ? R : '#1c6e3d'}" fill-opacity=".13" stroke="${m.includes(n) ? R : '#1c6e3d'}" stroke-width="4"/>`).join('') + Object.entries(Z).map(([i, [x, y, n]]) => `<g data-b="b${i}" data-n="Bit ${n}, posición ${i}">` + cir(x, y, 24, v['b' + i] ? K : '#fff', K) + txt(x, y + 3, v['b' + i], { b: 800, z: 19, f: v['b' + i] ? '#fff' : K }) + txt(x, y + 17, n, { z: 12, f: v['b' + i] ? '#fff' : K }) + '</g>').join('')) + tabla([['Palabra', [1, 2, 3, 4, 5, 6, 7].map(i => v['b' + i]).join(' ')], ['Círculos con falla', m.length ? m.join(' y ') : 'Ninguno', !m.length]]) + '<p class="nota">Cada círculo debe tener un número par de unos. Pulsa un bit para voltearlo.</p>'; };
+const W7 = s => Object.fromEntries([...s].map((b, i) => ['b' + (i + 1), +b])), pal = v => [1, 2, 3, 4, 5, 6, 7].map(i => v['b' + i]).join('');
+const conv = (bits, e) => { const sal = []; let a = 0, b = 0; for (const u of bits) { sal.push('' + (u ^ a ^ b) + (u ^ b)); b = a; a = +u; } return { t: 'Entrada: ' + bits.split('').join(' '), nota: 'Salida 1 = u ⊕ s1 ⊕ s2. Salida 2 = u ⊕ s2. La memoria empieza en 0 0 y luego s2 toma a s1, y s1 toma a u.', e, sol: Object.fromEntries(sal.map((s, i) => ['x' + i, s])), g: sal.map((_, i) => ['x' + i, 'Salida del bit ' + (i + 1), ['00', '01', '10', '11'].map(k => [k, k])]), ver: s => { let a = 0, b = 0; return { filas: [...bits].flatMap((u, i) => { const f = [`u = ${u}, memoria ${a} ${b}`, s['x' + i], s['x' + i] == sal[i], `Revisa el bit ${i + 1}: usa la memoria que aparece en su renglón.`]; b = a; a = +u; return [f]; }) }; } }; };
+actividad({ id: "5.2", unidad: "Unidad V. Codificación y teoría de la información", tema: "Codificación de canal (códigos de bloque, códigos convolucionales)", titulo: "Médico de bits",
+  intro: "Revisa los signos vitales de una palabra: voltea bits, observa qué círculos fallan y cura el error.",
+  logro: "Codificas y corriges con Hamming, usas distancias y sigues un codificador convolucional.",
+  niveles: [
+['Consulta de Hamming','Residente de bits','Atiende tres palabras.','Si un círculo falla se pone rojo. El bit culpable está en todos los círculos que fallan y en ninguno de los sanos.',laboratorio([
+{t:'Protege los datos 1011: ajusta p1, p2 y p3 para que los tres círculos queden sanos.',guia:'Los datos ya están colocados. Cambia solo los bits de paridad.',b:{b1:1,b2:0,b3:1,b4:1,b5:0,b6:1,b7:1},ver:cir3,meta:v=>v.b3!=1||v.b5!=0||v.b6!=1||v.b7!=1?'Cambiaste un dato. Deben ser d1 = 1, d2 = 0, d3 = 1 y d4 = 1.':!mal(v).length||'Todavía hay un círculo con cantidad impar de unos.',sol:W7('0110011'),pista:'Empieza por p1: cuenta los unos de d1, d2 y d4.',e:'Se envía 0110011, el ejemplo del libro.'},
+{t:'Llegó 0110111 con un solo error. Voltea el bit enfermo.',guia:'Cambia un solo bit.',b:W7('0110111'),ver:cir3,meta:v=>pal(v)=='0110011'||(!mal(v).length?'Los círculos quedaron sanos, pero cambiaste más de un bit.':'Aún hay fallas.'),sol:W7('0110011'),pista:'Fallan p1 y p3, pero no p2.',e:'d2 está en p1 y p3: posición 1 + 4 = 5.'},
+{t:'Llegó 1010100 con un solo error. Encuéntralo.',guia:'Cambia un solo bit.',b:W7('1010100'),ver:cir3,meta:v=>pal(v)=='1010101'||(!mal(v).length?'Los círculos quedaron sanos, pero cambiaste más de un bit.':'Aún hay fallas.'),sol:W7('1010101'),pista:'Fallan los tres círculos.',e:'d4 está en los tres círculos: posición 1 + 2 + 4 = 7.'}])],
+['Recorre el codificador','Cirujano convolucional','Calcula la salida de dos mensajes.','⊕ es suma sin acarreo: 1 ⊕ 1 = 0. Un número impar de unos da 1.',simular([conv('1011','11 10 00 01, como en el libro. Cada salida depende del bit actual y de los dos anteriores.'),conv('110','11 01 01. Con solo mirar una salida no se sabe la entrada: hace falta la memoria.')])],
+['Mide la distancia','Especialista en códigos','Resuelve cinco cálculos.','Detecta d − 1 errores. Corrige (d − 1) ÷ 2, redondeado hacia abajo.',calcular([
+['Distancia','Compara 101100 con 100101.','¿En cuántas posiciones difieren?',2,'Compara bit por bit.','Difieren en la tercera y la sexta.'],
+['Detectar','Un código tiene distancia mínima de 5.','¿Cuántos errores detecta?',4,'d − 1.','5 − 1 = 4.'],
+['Corregir','El mismo código, con distancia 5.','¿Cuántos errores corrige?',2,'(d − 1) ÷ 2.','4 ÷ 2 = 2.'],
+['Tasa','Un código convierte 4 bits en 7.','¿Qué porcentaje de lo enviado son datos?',57,'4 ÷ 7 × 100.','57%. El resto es protección.',.5],
+['Tasa útil','Un enlace de 100 Mb/s usa un código de tasa 0.75.','¿Cuántos Mb/s de datos transporta?',75,'Multiplica.','100 × 0.75 = 75 Mb/s.']])],
+['Reto final','Médico de bits','Responde seis preguntas.','Lee con calma. Al contestar verás la explicación.',cuestionario([
+['Un solo bit de paridad permite:','Detectar un error, sin ubicarlo','Corregir un error','Corregir una ráfaga','Comprimir el mensaje','Su distancia mínima es 2.'],
+['Hamming (7,4) recibe una palabra con dos errores. Al corregir:','Daña un tercer bit','La repara por completo','Avisa que hubo dos','No hace nada','Todo código tiene un límite.'],
+['Un QR manchado se lee gracias a:','Reed-Solomon','Huffman','César','La paridad simple','Trabaja con bloques y resiste ráfagas.'],
+['El algoritmo de Viterbi sirve para:','Decodificar códigos convolucionales','Cifrar claves','Comprimir imágenes','Medir potencia','Conserva solo el mejor camino en cada estado.'],
+['¿Qué códigos protegen los datos en 5G?','LDPC','Hamming (7,4)','Paridad simple','Morse','Se acercan mucho al límite de Shannon.'],
+['Agregar redundancia tiene un costo:','Menos bits útiles por segundo','Más ruido en el canal','Menor alcance','Pérdida de la clave','Se ocupa parte de la tasa en proteger.']])]
+] });
+})(TEL);

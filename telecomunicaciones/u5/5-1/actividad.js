@@ -1,0 +1,26 @@
+/* Actividad 5.1 · Árbol de Huffman */
+(({ actividad, cuestionario, simular, laboratorio, arbol, tabla, svg, txt, rec, R, K, L, P }) => {
+const lec = (t, bits, cod, sol, e) => { const L4 = Object.entries(cod), n = sol.length; return { t, nota: 'Lee de izquierda a derecha. En cuanto reconozcas un código, anota su letra y sigue.', previo: `<p style="font:700 24px Consolas,monospace;letter-spacing:.12em;overflow-wrap:anywhere">${bits}</p>` + tabla(L4.map(([k, v]) => [k, v])), e, sol: Object.fromEntries([...sol].map((s, i) => ['l' + i, s])), g: [...sol].map((_, i) => ['l' + i, 'Letra ' + (i + 1), L4.map(([k]) => [k, k])]), ver: s => { const m = [...sol].map((_, i) => s['l' + i]), b = m.map(x => cod[x]).join(''); return { filas: [['Tu palabra', m.join('')], ['Sus bits', b], ['¿Coinciden con lo recibido?', b == bits ? 'Sí' : 'No', b == bits, 'Al codificar tu palabra no se obtienen los mismos bits. Revisa desde la primera letra.']] }; } }; };
+const lz = (txt0, d, n, pista, e) => ({ t: 'Reemplaza el final repetido por una referencia.', guia: 'Indica cuántas posiciones retroceder y cuántas letras copiar.', c: [['d', 'Retrocede', 1, 14, 1, 1, 'posiciones'], ['n', 'Copia', 1, 10, 1, 1, 'letras']], ver: v => { const N = txt0.length, ini = N - n, w = 460 / N; const s = [...txt0]; let out = s.slice(0, ini); for (let i = 0; i < v.n; i++) out.push(out[ini + i - v.d] ?? '?'); return svg(480, 120, s.map((c, i) => rec(10 + i * w, 14, w - 3, 36, i < ini ? P : '#fdecee', i >= ini - v.d && i < ini - v.d + v.n && i < ini ? K : L) + txt(10 + i * w + w / 2, 39, c, { b: 700, z: 17 })).join('') + out.slice(0, 26).map((c, i) => { const ok = c == s[i]; return i < N ? rec(10 + i * w, 70, w - 3, 36, i < ini ? P : ok ? '#e8f4ec' : R) + txt(10 + i * w + w / 2, 95, c, { b: 700, z: 17, f: i < ini || ok ? K : '#fff' }) : ''; }).join('')) + '<p class="nota">Arriba, el original con el final por reemplazar en rosa. Abajo, lo que reconstruye el receptor.</p>'; }, meta: v => { const s = [...txt0], ini = s.length - n, out = s.slice(0, ini); for (let i = 0; i < v.n; i++) out.push(out[ini + i - v.d] ?? '?'); return out.join('') == txt0 || (v.n < n ? 'Faltan letras por copiar.' : v.n > n ? 'Copias letras de más.' : 'Copiaste desde un lugar equivocado.'); }, sol: { d, n }, pista, e });
+actividad({ id: "5.1", unidad: "Unidad V. Codificación y teoría de la información", tema: "Codificación de fuente (Huffman, Lempel-Ziv)", titulo: "Árbol de Huffman",
+  intro: "Encoge mensajes sin perder nada: construye árboles, lee bits sin separadores y encuentra lo que se repite.",
+  logro: "Construyes códigos de Huffman, calculas entropía y aprovechas repeticiones.",
+  niveles: [
+['Une los nodos','Jardinero de árboles','Construye dos códigos.','Elige siempre los dos nodos de menor peso. Repite hasta que quede uno.',arbol([
+{t:'Cuatro avisos de una estación',guia:'De 8 avisos, 4 son normales (N), 2 de lluvia (L), 1 de falla (F) y 1 de alarma (A).',s:[['N',4],['L',2],['F',1],['A',1]],e:'14 bits en lugar de 16. Lo frecuente recibió el código más corto.'},
+{t:'Seis letras de un mensaje largo',guia:'Los números son las veces que aparece cada letra.',s:[['E',30],['A',22],['O',14],['S',10],['R',8],['Z',3]],e:'Ningún código es el inicio de otro: se leen sin separadores.'}])],
+['Descifra','Lectora de prefijos','Lee dos mensajes.','Cada código termina donde ya no puede ser otro.',simular([
+lec('¿Qué palabra se recibió?','110010111',{A:'0',C:'10',R:'110',O:'111'},'RACO','110, 0, 10, 111: RACO. La lectura es única.'),
+lec('Ahora con otro código.','1001110110',{S:'0',O:'10',L:'110',M:'111'},'OSMSL','10, 0, 111, 0, 110. Cinco letras en 10 bits.')])],
+['Juega a ser Lempel-Ziv','Buscador de repeticiones','Encuentra dos referencias.','Una referencia dice: retrocede tantas posiciones y copia tantas letras.',laboratorio([
+lz('CANTA Y CANTA',8,5,'¿A qué distancia está la primera CANTA?','Retrocede 8 y copia 5: dos números en lugar de cinco letras.'),
+lz('RADIO-RADIO-RADIO-',6,12,'Puedes copiar más de lo que ya está escrito: lo copiado sirve para seguir copiando.','Retrocede 6 y copia 12. El receptor usa lo que acaba de escribir.')].map(r=>({...r,c:[r.c[0],['n','Copia',1,14,1,1,'letras']]})))],
+['Reto final','Guardabosques de la entropía','Responde seis preguntas.','Lee con calma. Al contestar verás la explicación.',cuestionario([
+['¿Qué aviso informa más?','El menos probable','El más frecuente','El más largo','El que llega primero','La información mide sorpresa.'],
+['Cuatro símbolos con la misma probabilidad tienen entropía de:','2 bits','4 bits','1 bit','0.25 bits','log₂ 4 = 2.'],
+['Un código prefijo permite:','Leer sin separadores','Corregir errores','Cifrar el mensaje','Comprimir ruido','Ningún código inicia a otro.'],
+['Un programa promete reducir a la mitad cualquier archivo, siempre. Eso es:','Imposible','Normal','Posible solo con ZIP','Posible con más memoria','Los datos aleatorios o ya comprimidos no se reducen.'],
+['Lempel-Ziv aprovecha:','Secuencias repetidas','Letras poco usadas','La clave del usuario','El silencio del canal','Envía referencias a lo ya visto.'],
+['Una fuente con probabilidades 0.5, 0.25 y 0.25 tiene entropía de:','1.5 bits','1 bit','2 bits','3 bits','0.5 × 1 + 0.25 × 2 + 0.25 × 2.']])]
+] });
+})(TEL);

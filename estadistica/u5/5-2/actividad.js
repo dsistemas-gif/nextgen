@@ -1,0 +1,27 @@
+(() => {
+const { actividad, clasificar, cuestionario, rejilla, N, azar, elige, plano, curva, punto, seguido, explorar, capturar } = DIN;
+const HO = [2, 3, 4, 5, 6, 7, 8, 9, 3, 6], AS = [70, 90, 65, 80, 95, 75, 90, 85, 75, 85], CA = [58, 69, 64, 74, 85, 76, 87, 88, 63, 79];
+const est = v => HO.map((h, i) => 74.3 + v.h * (h - 5.3) + v.a * (AS[i] - 81)), sc2 = v => est(v).reduce((t, e, i) => t + (CA[i] - e) ** 2, 0);
+actividad({ id: '5.2', unidad: 'Unidad V. Regresión lineal simple y múltiple', tema: 'Regresión lineal múltiple', titulo: 'Dos causas a la vez',
+  intro: 'La vida real casi nunca depende de una sola cosa.',
+  logro: 'Interpretas un modelo con dos variables y decides cuáles conservar.',
+  niveles: [
+    ['Dos controles', 'Piloto de modelos', 'Ajusta el peso de las horas y de la asistencia.', 'Cada punto es un alumno. Si el modelo acierta, los puntos caen en la recta.', explorar([
+      { t: 'Usa solo las horas: encuentra el coeficiente con la suma de errores más pequeña posible', nota: 'La asistencia queda sin peso, en 0.', c: [['h', 'Puntos por hora de estudio', 0, 8, .1, 1]], ver: v => ver52({ h: v.h, a: 0 }), meta: v => v.h === 4.2 ? '' : v.h < 4.2 ? 'Los alumnos con más horas quedan arriba de la recta. Dale más peso.' : 'Los alumnos con más horas quedan abajo de la recta. Quita peso.', sol: { h: 4.2 }, e: 'Con una sola variable queda bastante error. Falta información.' },
+      { t: 'Ahora usa las dos variables: logra una suma de errores de 15 o menos', c: [['h', 'Puntos por hora de estudio', 0, 8, .1, 4.2], ['a', 'Puntos por cada 1% de asistencia', 0, 1, .05, 0]], ver: v => ver52(v), meta: v => sc2(v) <= 15 ? '' : v.a < .4 ? 'La asistencia merece más peso.' : v.a > .5 ? 'La asistencia pesa demasiado.' : v.h > 3.4 ? 'Ahora las horas pesan demasiado.' : 'Las horas necesitan un poco más de peso.', sol: { h: 3.4, a: .45 }, e: 'El peso de las horas bajó de 4.2 a 3.4, porque parte de su efecto era de la asistencia.' }])],
+    ['Usa el modelo', 'Calculista múltiple', 'Resuelve cinco ejercicios.', 'Modelo: ŷ = 20 + 3x_1 + 0.5x_2, con x_1 en horas y x_2 en porcentaje de asistencia.', capturar([
+      { t: 'Estima la calificación con 6 horas y 80% de asistencia', c: [['ŷ =', 78]], pista: '20 + 18 + 40.', e: '20 + 3(6) + 0.5(80) = 78.' },
+      { t: 'Con la misma asistencia, ¿cuánto cambia la calificación con 2 horas más?', c: [['Cambio', 6]], pista: '3 por cada hora.', e: '3(2) = 6 puntos.' },
+      { t: 'Con las mismas horas, ¿cuánto cambia si la asistencia baja de 90% a 70%?', c: [['Cambio', -10]], pista: '0.5 por cada punto. Cuida el signo.', e: '0.5(-20) = -10 puntos.' },
+      { t: 'n = 30 y 4 variables. ¿Cuántos grados de libertad usa cada prueba t?', c: [['Grados', 25]], pista: 'n - k - 1.', e: '30 - 4 - 1 = 25.' },
+      () => { const h = azar(3, 9), a = azar(7, 9) * 10, r = elige([-4, -2, 3, 5]), y = 20 + 3 * h + a / 2; return { t: `Una alumna con ${h} horas y ${a}% obtuvo ${y + r}. Calcula su residuo`, c: [['Estimado', y], ['Residuo', r]], pista: 'Primero estima. Después resta: real menos estimado.', e: `${y + r} - ${y} = ${r}.` }; }])],
+    ['¿Se queda o se va?', 'Arquitecto de modelos', 'Decide sobre ocho variables y responde seis preguntas.', 'Usa α = 0.05 y tu sentido común.', seguido(clasificar(['Conservar', 'Quitar o revisar'], [
+      ['Horas de estudio: p = 0.0001', 0, 'Aporta aun con las demás en el modelo.'], ['Número de calzado: p = 0.68', 1, 'No aporta y no tiene sentido.'], ['Asistencia: intervalo de 0.32 a 0.59', 0, 'No contiene al cero.'], ['Edad: intervalo de -0.8 a 1.1', 1, 'Contiene al cero.'], ['Peso en kilos, cuando ya está el peso en libras', 1, 'Dicen lo mismo: multicolinealidad.'], ['Al agregarla, la R^2 ajustada sube de 0.71 a 0.84', 0, 'Mejora de verdad.'], ['Al agregarla, R^2 sube de 0.840 a 0.841 y la ajustada baja', 1, 'La mejora no compensa.'], ['Distancia a la escuela: t = -3.2, crítico 2.06', 0, 'El signo no importa: pasa del crítico.']]), cuestionario([
+      ['Cada coeficiente mide el efecto de su variable', 'Cuando las demás no cambian', 'Sin importar las demás', 'Cuando todas valen cero', 'Solo si es positivo', 'Por eso cambia al agregar otras variables.'],
+      ['La prueba F global revisa si', 'El modelo sirve de algo', 'Todas las variables sirven', 'Los datos son normales', 'Hay dos variables', 'H_0 dice que todos los coeficientes son cero.'],
+      ['Al agregar una variable inútil, R^2', 'Nunca baja', 'Siempre baja', 'Se vuelve 0', 'Se vuelve negativa', 'Por eso se usa la ajustada.'],
+      ['Multicolinealidad es cuando', 'Dos variables explican casi lo mismo', 'Hay muchos datos', 'Los residuos son cero', 'y es ordinal', 'Los coeficientes se vuelven inestables.'],
+      ['Con 10 alumnos no conviene usar 8 variables porque', 'El modelo memoriza los datos', 'La computadora falla', 'R^2 sale baja', 'F no existe', 'Quedaría un solo grado de libertad.'],
+      ['¿Qué coeficiente es más importante, 3.4 por hora o 0.45 por punto de asistencia?', 'Depende de las unidades', 'El de 3.4', 'El de 0.45', 'Ninguno', 'La asistencia cambia decenas de puntos y las horas, unas cuantas.']]))]] });
+function ver52(v) { return plano([50, 100, 50, 100], [curva(x => x, '#8b8d92', { w: 2, guion: '6 5' }), ...est(v).map((e, i) => punto([e, CA[i]], '#e30613', { r: 5 }))], { igual: false, paso: 10 }) + '<p class="nota">Horizontal: lo que estima el modelo. Vertical: la calificación real.</p>' + rejilla(['Horas', 'Asistencia', 'Suma de errores al cuadrado'], [[N(v.h), N(v.a), sc2(v).toFixed(1)]]); }
+})();
