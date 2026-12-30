@@ -1,0 +1,40 @@
+const { iniciar, cuestionario, deslizar, calcular, rondas, tabla } = INSUCO;
+const { radar } = INSUCO.figura;
+const CO = ['Presencia', 'Comunicación', 'Conducta', 'Competencia', 'Huella digital'];
+const ctrl = [['a', 0], ['b', 1], ['c', 2], ['d', 3], ['f', 4]].map(([id, i]) => ({ id, n: CO[i], min: 0, max: 50, paso: 5, u: '%' }));
+const peso = (t, nota, cal, sol, ini, ok, msg, e) => ({ t, nota, controles: ctrl, ini, sol, e, evaluar: v => { const w = [v.a, v.b, v.c, v.d, v.f], s = w.reduce((x, y) => x + y, 0), r = Math.round(w.reduce((x, y, i) => x + y * cal[i], 0)) / 100; return { ok: s === 100 && ok(v), msg: s !== 100 ? `Los pesos suman ${s}%. Deben sumar 100%.` : msg, vista: radar(cal) + tabla([['Suma de pesos', s + '%', s === 100], ['Índice', s === 100 ? r.toFixed(2) : 'Pendiente']]) }; } });
+const Z = { a: 20, b: 20, c: 20, d: 20, f: 10 };
+iniciar({
+  id: '1.3', unidad: 'Unidad I. Introducción a la imagen profesional', tema: 'Componentes de la imagen profesional', titulo: 'El tablero de coherencia',
+  intro: 'Cinco componentes, tres personas y poco tiempo. Decide dónde conviene invertir la energía.',
+  logro: 'Ya puedes medir una imagen con pesos y elegir la mejora que más rinde.',
+  niveles: [
+    { nombre: 'Los pesos del contexto', insignia: 'Ponderador', resumen: 'Reparte 100% según lo que exige cada trabajo.', guia: 'El mismo perfil vale distinto en cada lugar. Mueve los pesos y observa el índice.', montar: deslizar([
+      peso('Mesa de ayuda: comunicación pesa 30%, conducta 25% y competencia 20%', 'La presencia pesa más que la huella digital, porque se atiende en persona.', [8, 6, 9, 8, 5], { a: 15, b: 30, c: 25, d: 20, f: 10 }, Z, v => v.b === 30 && v.c === 25 && v.d === 20 && v.a > v.f && v.f > 0, 'Fija 30, 25 y 20. Queda 25% para repartir, con más peso en presencia.', 'Con 15 y 10 en los dos últimos, el índice es 7.35.'),
+      peso('Laboratorio: competencia y conducta segura pesan 35% cada una', 'Los otros tres componentes comparten el resto en partes iguales.', [5, 7, 9, 9, 6], { a: 10, b: 10, c: 35, d: 35, f: 10 }, Z, v => v.c === 35 && v.d === 35 && v.a === 10 && v.b === 10 && v.f === 10, 'Quedan 30% para tres componentes iguales.', '30 ÷ 3 = 10 para cada uno. El índice es 8.10.'),
+      peso('Consultoría en línea: comunicación 30% y huella digital el doble que presencia', 'Competencia pesa 25% y conducta, 15%. Clientes y equipo trabajan a distancia.', [9, 7, 8, 8, 4], { a: 10, b: 30, c: 15, d: 25, f: 20 }, Z, v => v.b === 30 && v.d === 25 && v.c === 15 && v.a === 10 && v.f === 20, 'Al fijar 30, 25 y 15 queda 30%. Repártelo de modo que una parte sea el doble de la otra.', '30% se divide en 10 y 20. La huella digital de 4 baja el índice a 7.00.')]) },
+    { nombre: 'Calcula el índice', insignia: 'Contador de coherencia', resumen: 'Resuelve promedios, diferencias e índices.', guia: 'Multiplica cada calificación por su peso y suma. Usa dos decimales si hace falta.', montar: calcular([{ t: 'Índice de Bastián', vista: tabla([['Presencia 7', '20%'], ['Comunicación 8', '20%'], ['Conducta 6', '30%'], ['Competencia 9', '20%'], ['Huella digital 5', '10%']]), pide: 'Índice', r: 7.1, pista: '1.4 + 1.6 + 1.8 + 1.8 + …', e: '1.4 + 1.6 + 1.8 + 1.8 + 0.5 = 7.10.' },
+      { t: 'Bastián se puso 9 en conducta. Tres personas le dieron 6, 7 y 5', vista: radar([7, 8, 6, 9, 5], 2), pide: 'Diferencia (promedio de los demás menos su calificación)', r: -3, pista: 'Promedia 6, 7 y 5. Después resta 9.', e: '18 ÷ 3 = 6; 6 − 9 = −3. Hay una brecha que no veía.' },
+      { t: 'Si sube conducta de 6 a 8 y pesa 30%, ¿cuánto crece el índice?', vista: tabla([['Aumento', '2 puntos'], ['Peso', '30%']]), pide: 'Aumento del índice', r: .6, tol: .01, pista: 'Multiplica 2 × 0.30.', e: '2 × 0.30 = 0.60. El índice pasa de 7.10 a 7.70.' }]) },
+    { nombre: '¿Qué mejoras primero?', insignia: 'Estratega de imagen', resumen: 'Observa tres perfiles y decide.', guia: 'Combina el peso, la posibilidad de mejora y el tiempo que requiere.', montar: rondas([{ t: 'Tres perfiles', pasos: [
+      { q: 'Itzae vende en mostrador. Comunicación pesa 40%. ¿Qué trabaja este mes?', vista: radar([8, 5, 8, 7, 4], 1), o: ['Comunicación', 'Huella digital', 'Presencia', 'Competencia'], e: 'Tiene el mayor peso y mucho margen. Huella digital es más baja, pero influye menos aquí.' },
+      { q: 'Noemí tiene presencia de 10 y conducta de 3. ¿Qué riesgo hay?', vista: radar([10, 8, 3, 6, 9], 2), o: ['Impresiona al llegar y decepciona después', 'Nadie la notará', 'Su competencia desaparece', 'Ninguno: el promedio es bueno'], e: 'La incongruencia se descubre con el trato repetido.' },
+      { q: 'Ulises saca 7 en todo. ¿Cómo describes su imagen?', vista: radar([7, 7, 7, 7, 7]), o: ['Congruente y estable', 'Mala, porque no destaca', 'Falsa', 'Incompleta'], e: 'Una forma pareja transmite confianza.' }] },
+      { t: 'Decisiones difíciles', pasos: [
+      { q: '«Me importa tu tiempo», dice mientras mira el teléfono. ¿Qué creerá la gente?', vista: radar([8, 4, 5, 8, 7], 1), o: ['Lo que hace', 'Lo que dice', 'Ambas por igual', 'Lo que diga su perfil'], e: 'Ante una contradicción se cree en la señal más difícil de fingir.' },
+      { q: 'Un lugar le pide ocultar su lengua materna para «verse profesional». ¿Qué es eso?', vista: radar([8, 9, 9, 8, 8]), o: ['Una exigencia sobre su identidad, no una preferencia', 'Un ajuste normal de estilo', 'Una mejora de comunicación', 'Un requisito de seguridad'], e: 'Puedes ajustar preferencias. No tendrías que esconder quién eres.' },
+      { q: 'Habla distinto con su abuela y con un cliente, y trata bien a ambos. ¿Qué hace?', vista: radar([7, 9, 9, 7, 7], 1), o: ['Se adapta', 'Es incongruente', 'Finge', 'Pierde identidad'], e: 'Cambia el registro y conserva los valores.' }] }]) },
+    { nombre: 'Reto final', insignia: 'Coherencia total', resumen: 'Diez preguntas del tema.', guia: 'Lee todas las opciones antes de responder.', montar: cuestionario([
+      { q: '¿Cuáles son los cinco componentes del libro?', o: ['Presencia, comunicación, conducta, competencia y huella digital', 'Ropa, peinado, perfume, zapatos y reloj', 'Fama, dinero, puesto, edad y título', 'Voz, rostro, manos, pies y espalda'], e: 'La congruencia los une.' },
+      { q: '¿Qué es la congruencia?', o: ['Que los componentes cuenten la misma historia', 'Vestirse igual todos los días', 'Obtener 10 en todo', 'Hablar igual con todas las personas'], e: 'Adaptarse es válido mientras se conserven los valores.' },
+      { q: '¿Cuál es un indicador observable?', o: ['En las últimas diez citas llegué a tiempo a nueve', 'Soy muy puntual', 'Tengo buena actitud', 'Me esfuerzo mucho'], e: 'Se puede contar y comparar.' },
+      { q: '¿Cuánto deben sumar los pesos?', o: ['100%', '50%', '10%', 'Lo que decida cada persona'], e: 'Así el índice conserva la escala de 0 a 10.' },
+      { caso: 'Presencia 8 con peso de 15%.', q: '¿Cuánto aporta al índice?', o: ['1.20', '8.15', '0.53', '12.0'], e: '8 × 0.15 = 1.20.' },
+      { q: '¿Qué componente se comprueba más veces con el tiempo?', o: ['La conducta', 'El peinado', 'El color de la camisa', 'La fotografía'], e: 'Cada entrega y cada trato la ponen a prueba.' },
+      { q: '¿De qué depende la presencia, según el libro?', o: ['De limpieza, cuidado y adecuación', 'De la belleza', 'Del precio de la ropa', 'De la edad'], e: 'Son decisiones al alcance de casi cualquiera.' },
+      { caso: 'Los demás te califican con 8 y tú te pusiste 6.', q: '¿Qué indica?', o: ['Te perciben mejor de lo que crees', 'Mienten todos', 'Tu índice es cero', 'Debes bajar tu desempeño'], e: 'La diferencia es de +2. Conviene pedir ejemplos.' },
+      { q: '¿Qué ocurre con una presencia alta y competencia baja?', o: ['Dura hasta el primer problema difícil', 'Garantiza ascensos', 'Es la mejor combinación', 'No tiene consecuencias'], e: 'La competencia sostiene todo lo demás.' },
+      { caso: 'Respeta a la gerencia y maltrata a quien limpia.', q: '¿Qué muestra?', o: ['Incongruencia de valores', 'Adaptación al contexto', 'Buena etiqueta', 'Autenticidad admirable'], e: 'Cambiaron los principios, no solo el registro.' }
+    ]) }
+  ]
+});
