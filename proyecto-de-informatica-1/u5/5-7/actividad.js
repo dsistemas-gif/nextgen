@@ -1,0 +1,19 @@
+(() => {
+const { actividad, cuestionario, ordenar, encontrar, ficha, lineas } = DIN;
+actividad({ id: '5.7', unidad: 'Unidad V. Programar en Arduino', tema: 'Bibliotecas: qué son, instalación y uso', titulo: 'Suma bibliotecas',
+  intro: 'Alguien ya resolvió ese problema y lo compartió. Aprende a encontrar su código, instalarlo y usarlo sin sorpresas.',
+  logro: 'Instalas bibliotecas confiables y las usas en cuatro pasos.',
+  niveles: [
+    ['En orden', 'Bibliotecario', 'Ordena dos procesos.', 'Elige siempre lo que sigue.', ordenar([
+      ['Instalar y probar la biblioteca de un DHT11', 'Sensor conectado', 'Lecturas en el monitor', 'Se compara antes de instalar y se prueba antes de modificar.', [['Buscar DHT en el gestor de bibliotecas', 'Aparecen muchos resultados.'], ['Comparar autor, fecha y documentación', 'Así eliges una confiable.'], ['Instalar y aceptar las dependencias', 'Son otras bibliotecas que necesita.'], ['Abrir el ejemplo DHTtester', 'Está en Archivo, Ejemplos.'], ['Ajustar el pin y el modelo', 'Deben coincidir con tu conexión.'], ['Subir y abrir el monitor serie', 'Si hay lecturas, todo está bien.']]],
+      ['Usar un servo en tu programa', 'Biblioteca instalada', 'Servo en 45 grados', 'Incluir, crear, inicializar, usar.', [['#include <Servo.h>', 'Agrega la biblioteca.'], ['Servo brazo;', 'Crea el objeto.'], ['brazo.attach(9);', 'Lo asocia con su pin, en setup.'], ['brazo.write(45);', 'Le da una orden.']]]])],
+    ['Algo no encaja', 'Inspector de bibliotecas', 'Dos casos con seis fallas.', 'Toca lo que está mal. En el segundo caso hay decisiones, no código.', encontrar([
+      { t: 'Un servo que no compila ni se mueve', html: lineas(['a:#include <servo.h>', 'Servo brazo;', 'void setup() {', 'b:  Servo.attach(9);', '}', 'void loop() {', '  brazo.write(45);', '  delay(1000);', 'c:  brazo->write(135);', '  delay(1000);', '}']), fallas: { a: { n: 'Es Servo.h, con mayúscula', e: 'El nombre del archivo debe coincidir exactamente.' }, b: { n: 'Se usa el objeto, no la clase', e: 'Lo correcto es brazo.attach(9).' }, c: { n: 'Va un punto', e: 'Un objeto se usa con punto: brazo.write(135).' } }, bien: 'Esa línea usa bien la biblioteca.' },
+      { t: 'Entrega de un proyecto a otra persona', html: ficha([['Punto', 'Lo que se hizo'], ['Programa', 'Se envió la carpeta del sketch'], ['Bibliotecas', 'a:Que las adivine por el error'], ['Origen del ZIP', 'b:Un foro sin autor ni licencia'], ['Conexiones', 'Diagrama con pines y colores'], ['Actualizaciones', 'c:Instalar siempre la última sin probar'], ['Prueba', 'Se incluyó el ejemplo que funciona']]), fallas: { a: { n: 'Faltan nombre y versión', e: 'Las bibliotecas no viajan dentro del sketch.' }, b: { n: 'Fuente dudosa', e: 'Se revisan autor, mantenimiento y licencia.' }, c: { n: 'Cambio sin prueba', e: 'Una versión nueva puede cambiar el comportamiento.' } }, bien: 'Esa decisión ayuda a quien recibe el proyecto.' }])],
+    ['Reto final', 'Código compartido', 'Cinco preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['En lcd.print("Hola"), ¿qué es print?', 'Un método', 'Un objeto', 'Una clase', 'Un pin', 'Es una función que pertenece al objeto lcd.'],
+      ['Aparece: DHT.h: No such file or directory. ¿Qué haces?', 'Instalar la biblioteca', 'Cambiar el sensor', 'Subir el voltaje', 'Borrar setup', 'El compilador no la encontró.'],
+      ['¿Por qué se carga primero el ejemplo sin cambios?', 'Comprueba el componente y las conexiones', 'Es obligatorio por licencia', 'Ahorra memoria', 'Instala controladores', 'Si falla, tu código no tiene la culpa.'],
+      ['Tienes dos servos. ¿Qué creas?', 'Dos objetos de la clase Servo', 'Dos bibliotecas', 'Dos funciones loop', 'Dos sketches', 'Un molde, dos piezas.'],
+      ['Vas a vender un producto con una biblioteca ajena. ¿Qué revisas?', 'La licencia', 'El color del icono', 'El número de ejemplos', 'El idioma', 'Indica qué se permite hacer con ese código.']])]] });
+})();

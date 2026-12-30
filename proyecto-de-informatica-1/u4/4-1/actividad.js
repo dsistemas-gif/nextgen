@@ -1,0 +1,23 @@
+(() => {
+const { actividad, cuestionario, ordenar, simular } = DIN;
+actividad({ id: '4.1', unidad: 'Unidad IV. Primeros pasos en Arduino', tema: 'Descargar e instalar Arduino', titulo: 'Instalación sin tropiezos',
+  intro: 'Entre el archivo de instalación y el primer parpadeo hay varios tropiezos posibles. Resuélvelos antes de que te cuesten una tarde.',
+  logro: 'Instalas el entorno, conectas la placa y resuelves las fallas de conexión.',
+  niveles: [
+    ['Paso a paso', 'Instalador', 'Ordena dos procesos.', 'Elige siempre lo que ocurre después.', ordenar([
+      ['Del sitio oficial al LED', 'Computadora sin IDE', 'Blink funcionando', 'Primero el programa, luego la placa.', [['Descargar el IDE de arduino.cc', 'Solo desde el sitio oficial.'], ['Ejecutar el instalador y aceptar controladores', 'Permiten hablar con la placa.'], ['Conectar la placa con cable de datos', 'La luz ON confirma la energía.'], ['Elegir modelo y puerto', 'El IDE necesita saber a dónde enviar.'], ['Abrir el ejemplo Blink', 'Está en Archivo, Ejemplos, 01.Basics.'], ['Pulsar Subir', 'Compila y carga el programa.']]],
+      ['Descubrir cuál es tu puerto', 'Varios puertos en la lista', 'Puerto identificado', 'Compara la lista con la placa y sin ella.', [['Abrir la lista de puertos con la placa conectada', 'Anota los que aparecen.'], ['Desconectar la placa', 'Un puerto debe desaparecer.'], ['Volver a abrir la lista', 'El que falta es el tuyo.'], ['Conectar otra vez y elegirlo', 'Regresa con el mismo nombre o uno parecido.']]]])],
+    ['Mesa de ayuda', 'Soporte técnico', 'Cuatro fallas por resolver.', 'Lee el síntoma, elige una acción y mira qué cambia.', (() => {
+      const caso = (t, nota, ops, sol, bien, e) => ({ t, nota, e, sol: { a: sol }, g: [['a', '¿Qué haces?', ops.map(([k, n]) => [k, n])]], ver: ({ a }) => { const o = ops.find(x => x[0] === a); return { filas: [['Resultado', a === sol ? bien : o[2], a === sol, o[3]]] }; } });
+      return simular([
+        caso('La luz ON enciende y no aparece ningún puerto', 'En otra computadora pasa lo mismo.', [['re', 'Reinstalar el IDE', 'Todo sigue igual', 'La falla te siguió a otra computadora. El IDE no es la causa.'], ['ca', 'Cambiar a un cable de datos'], ['pl', 'Comprar otra placa', 'Tampoco aparece', 'La placa nueva usa el mismo cable y falla igual.']], 'ca', 'Aparece el puerto COM4', 'Muchos cables de carga no llevan los hilos de datos.'),
+        caso('Una placa compatible no aparece en Windows', 'El cable transmite datos y la placa usa un chip CH340.', [['co', 'Instalar el controlador CH340'], ['pu', 'Elegir un puerto al azar', 'Error al cargar', 'El puerto de esa placa todavía no existe.'], ['re', 'Presionar RESET', 'Nada cambia', 'RESET reinicia el programa, no instala controladores.']], 'co', 'Aparece el puerto COM5', 'Ese chip necesita su propio controlador.'),
+        caso('En Linux aparece Permission denied', 'El puerto /dev/ttyACM0 está en la lista.', [['ca', 'Cambiar el cable', 'Mismo mensaje', 'El puerto ya aparece, así que el cable funciona.'], ['gr', 'Agregar el usuario al grupo dialout'], ['bo', 'Borrar el sketch', 'Mismo mensaje', 'El programa no tiene la culpa.']], 'gr', 'Permiso concedido', 'Después hay que cerrar la sesión y volver a entrar.'),
+        caso('Aparece: programmer is not responding', 'La placa es una Uno y el IDE dice Mega 2560.', [['re', 'Cambiar la resistencia del LED', 'Mismo mensaje', 'La carga no depende de tu circuito.'], ['mo', 'Elegir Arduino Uno en la barra superior'], ['co', 'Subir otra vez sin cambios', 'Mismo mensaje', 'Repetir lo mismo da el mismo resultado.']], 'mo', 'Carga terminada', 'El modelo y el puerto deben coincidir con la placa real.')]); })()],
+    ['Reto final', 'Estación lista', 'Cinco preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['¿Qué ejemplo se usa para comprobar la instalación?', 'Blink', 'Servo', 'EEPROM', 'WiFi', 'Usa el LED de la placa y no requiere componentes.'],
+      ['¿Cómo se llama el puerto de la Uno en Windows?', 'COM y un número', '/dev/ttyACM0', 'USB-A', 'LPT', 'Por ejemplo, COM3.'],
+      ['No tienes placa. ¿Dónde practicas?', 'En Tinkercad Circuits', 'En un procesador de textos', 'En el monitor serie', 'No se puede', 'Simula una Uno R3 con componentes.'],
+      ['¿Qué dos datos eliges antes de subir?', 'Modelo y puerto', 'Color y tamaño', 'Usuario y clave', 'Fecha y hora', 'Están en la barra superior.'],
+      ['Veinticinco placas nuevas fallan igual. ¿Qué sospechas?', 'Falta un controlador común', 'Todas están quemadas', 'La luz del salón', 'El programa Blink', 'Una falla idéntica apunta a una causa compartida.']])]] });
+})();
