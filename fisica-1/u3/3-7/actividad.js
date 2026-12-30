@@ -1,0 +1,27 @@
+(() => {
+const { bloque, actividad, cuestionario, rejilla, N, azar, plano, tramo, punto, texto, explorar, capturar } = DIN;
+const cen = p => { const A = p.reduce((s, q) => s + q[0], 0); return [p.reduce((s, q) => s + q[0] * q[1], 0) / A, p.reduce((s, q) => s + q[0] * q[2], 0) / A]; };
+const cruz = c => p => punto(c, '#e30613', { r: 8 })(p) + texto(c, 'C', '#e30613', 11, -8)(p);
+actividad({ id: '3.7', unidad: 'Unidad III. Estática del Cuerpo Rígido', tema: 'Centroides', titulo: 'Punto de equilibrio',
+  intro: 'Cada figura tiene un punto secreto donde se equilibra. Encuéntralo y muévelo a tu gusto.',
+  logro: 'Calculas centroides de figuras compuestas y juzgas la estabilidad de un cuerpo.',
+  niveles: [
+    ['Arma la figura', 'Escultor', 'Resuelve tres retos.', 'El punto rojo es el centroide. Cambia las medidas para moverlo.', explorar([
+      { t: 'Haz que el centroide de la L quede en x = 2.5 cm', nota: 'El rectángulo vertical mide 2 × 10 cm. Ajusta el largo del horizontal, de 2 cm de alto.', c: [['b', 'Largo del brazo horizontal (cm)', 1, 10, 1, 2]], ver: v => { const c = cen([[20, 1, 5], [2 * v.b, 2 + v.b / 2, 1]]); return plano([-1, 13, -1, 11], [bloque(0, 0, 2, 10), bloque(2, 0, 2 + v.b, 2, '#f6b9be'), cruz(c)], { paso: 2 }) + rejilla(['Centroide'], [[`(${N(c[0])}, ${N(c[1])})`]]); }, meta: v => v.b === 6 ? '' : v.b < 6 ? 'El centroide está a la izquierda. Alarga el brazo.' : 'Se fue muy a la derecha.', sol: { b: 6 }, e: '(20 · 1 + 12 · 5)/32 = 2.5 cm.' },
+      { t: 'Evita que la lámpara se vuelque', nota: 'La base mide 4 dm de ancho. El centroide debe quedar sobre ella: x entre 0 y 4. Usa la menor masa posible en la base.', c: [['m', 'Masa de la base (kg)', 1, 12, 1, 1]], ver: v => { const x = (v.m * 2 + 3 * 7) / (v.m + 3); return plano([-1, 9, -1, 9], [bloque(0, 0, 4, .7, '#d4d6da'), tramo([2, .7], [2, 7.5], '#2b2b2e', { w: 5 }), tramo([2, 7.5], [7, 7.5], '#2b2b2e', { w: 5 }), bloque(6.3, 6.3, 7.7, 7.5, '#f6b9be'), tramo([x, -1], [x, 9], x > 4 ? '#e30613' : '#176b3a', { w: 3, guion: '7 5' })], { num: false }) + rejilla(['x del centro de gravedad'], [[N(x) + ' dm']]); }, meta: v => { const x = m => (m * 2 + 21) / (m + 3); return x(v.m) > 4 ? 'La vertical cae fuera de la base: se vuelca.' : x(v.m - 1) <= 4 ? 'Es estable, pero alcanza con menos masa.' : ''; }, sol: { m: 5 }, e: 'La pantalla de 3 kg está en x = 7. Con 5 kg en la base, x = 31/8 = 3.9 dm.' },
+      { t: 'Perfora la placa para llevar el centroide lo más cerca posible de x = 4.5 cm', nota: 'La placa mide 10 × 6 cm. El hueco es un cuadrado con centro en x = 8 cm, a media altura.', c: [['a', 'Área del hueco (cm²)', 0, 12, 1, 2]], ver: v => { const s = Math.sqrt(v.a), c = cen([[60, 5, 3], [-v.a, 8, 3]]); return plano([-1, 11, -1, 7], [bloque(0, 0, 10, 6), v.a ? bloque(8 - s / 2, 3 - s / 2, 8 + s / 2, 3 + s / 2, '#fff') : null, cruz(c)], { paso: 2 }) + rejilla(['Área restante', 'x del centroide'], [[60 - v.a + ' cm²', N(c[0]) + ' cm']]); }, meta: v => v.a === 9 ? '' : v.a < 9 ? 'Falta quitar material a la derecha.' : 'Quitaste demasiado.', sol: { a: 9 }, e: 'Con un hueco de 9 cm²: (300 - 72)/51 = 4.47 cm, lo más cerca de 4.5.' }])],
+    ['Tabla de centroides', 'Contador de áreas', 'Resuelve seis casos.', 'Escribe área, distancia y producto en tu cuaderno.', capturar([
+      () => { const h = azar(2, 9) * 3; return { t: `Triángulo de ${h} cm de altura: distancia del centroide a la base`, c: [['cm =', h / 3]], pista: 'Es la tercera parte de la altura.', e: `${h}/3 = ${h / 3} cm.` }; },
+      { t: 'Semicírculo de 6 cm de radio: distancia del centroide al diámetro', c: [['cm =', 2.546]], pista: '{4r/3π}.', e: '24/9.425 = 2.55 cm.' },
+      { t: 'Área de 30 cm² con x = 2 y otra de 10 cm² con x = 6', c: [['x (cm) =', 3]], pista: '(60 + 60)/40.', e: '120/40 = 3 cm.' },
+      { t: 'Placa de 50 cm² con x = 5 y un hueco de 10 cm² con x = 7', c: [['x (cm) =', 4.5]], pista: '(250 - 70)/(50 - 10).', e: '180/40 = 4.5 cm.' },
+      { t: 'Alambre en L: 20 cm verticales y 20 cm horizontales desde el origen', c: [['x (cm) =', 5], ['y (cm) =', 5]], pista: 'Cada tramo tiene su centro a 10 cm.', e: '(20 · 0 + 20 · 10)/40 = 5.' },
+      { t: 'Cilindro de volumen 90 con z = 5 y cono de volumen 30 con z = 11 encima', c: [['z =', 6.5]], pista: '(450 + 330)/120.', e: '780/120 = 6.5.' }])],
+    ['Reto final', 'Equilibrio secreto', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['Centroide y centro de gravedad coinciden si', 'El material es uniforme', 'El cuerpo es pesado', 'Hay huecos', 'El cuerpo gira', 'El centroide solo depende de la forma.'],
+      ['Si una figura tiene un eje de simetría, el centroide', 'Está sobre ese eje', 'Está fuera de la figura', 'Está en una esquina', 'No existe', 'Las mitades se equilibran.'],
+      ['El centroide de un cono está a', 'h/4 de la base', 'h/3 de la base', 'h/2 de la base', '2h/3 de la base', 'Para el triángulo es h/3.'],
+      ['Un cuerpo apoyado se vuelca cuando la vertical de su centro de gravedad', 'Cae fuera de la base', 'Pasa por el centro de la base', 'Es perpendicular al piso', 'Toca la base', 'El peso produce un momento que lo hace girar.'],
+      ['¿Qué hace más estable a un librero?', 'Poner lo pesado abajo', 'Poner lo pesado arriba', 'Reducir su base', 'Hacerlo más alto', 'Baja el centro de gravedad.'],
+      ['Al agregar material a la derecha, el centroide', 'Se mueve a la derecha', 'Se mueve a la izquierda', 'No cambia', 'Sube', 'Se acerca al material agregado.']])]] });
+})();

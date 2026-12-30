@@ -1,0 +1,26 @@
+(() => {
+const { bloque, actividad, cuestionario, rejilla, N, azar, plano, tramo, punto, vector, explorar, capturar } = DIN;
+const cargas = [[2, 1], [5, 3], [3, 6]];
+actividad({ id: '3.4', unidad: 'Unidad III. Estática del Cuerpo Rígido', tema: 'Teorema de Varignon', titulo: 'Divide y girarás',
+  intro: 'Un brazo difícil se cambia por dos fáciles. Compruébalo con tus propios controles.',
+  logro: 'Usas componentes para calcular momentos y ubicas la resultante de varias cargas.',
+  niveles: [
+    ['Comprueba el teorema', 'Discípulo de Varignon', 'Resuelve tres retos.', 'Compara F por d con la suma de los momentos de las componentes.', explorar([
+      { t: 'Orienta la fuerza de 100 N para que el momento respecto a O sea cero', nota: 'Actúa en el punto (4, 3) m.', c: [['a', 'Sube, por cada 4 de avance', -4, 6, 1, 0]], ver: v => { const h = Math.hypot(4, v.a), x = 100 * 4 / h, y = 100 * v.a / h; return plano([-1, 9, -3, 7], [tramo([0, 0], [4, 0], '#8b8d92', { w: 7 }), tramo([4, 0], [4, 3], '#8b8d92', { w: 7 }), tramo([4 - 8, 3 - 2 * v.a], [12, 3 + 2 * v.a], '#8b8d92', { w: 2, guion: '6 5' }), punto([0, 0], '#2b2b2e'), vector([4 + x / 28, 3 + y / 28], '#e30613', [4, 3])]) + rejilla(['4 · F_y', '-3 · F_x', 'Suma'], [[(4 * y).toFixed(0), (-3 * x).toFixed(0), (4 * y - 3 * x).toFixed(0) + ' N·m']]); }, meta: v => v.a === 3 ? '' : 'Los dos momentos deben cancelarse. Mira hacia dónde apunta la línea punteada.', sol: { a: 3 }, e: 'Con pendiente 3 a 4, la línea pasa por O y los momentos se anulan.' },
+      { t: '¿Dónde actúa la resultante de estas tres cargas?', nota: 'Hay 2 kN en x = 1, 5 kN en x = 3 y 3 kN en x = 6 m.', c: [['x', 'Posición de la resultante (m)', 0, 7, .5, 1]], ver: v => plano([-.5, 7.5, -3, 3], [tramo([0, 0], [7, 0], '#8b8d92', { w: 8 }), ...cargas.map(([F, x]) => vector([x, .1], '#2b2b2e', [x, F / 2 + .2])), vector([v.x, -.1], '#e30613', [v.x, -2.6])]) + rejilla(['Momento de las cargas', 'Momento de la resultante'], [['35 kN·m', N(10 * v.x) + ' kN·m']]), meta: v => v.x === 3.5 ? '' : v.x < 3.5 ? 'El momento de la resultante es menor. Muévela a la derecha.' : 'Te pasaste.', sol: { x: 3.5 }, e: '35/10 = 3.5 m.' },
+      { t: 'Acomoda la caja de 6 kN para que la resultante quede en el centro del camión', nota: 'El centro está en x = 3 m. Hay una caja de 4 kN en x = 1.5 m.', c: [['x', 'Posición de la caja (m)', 0, 6, .5, 2]], ver: v => { const c = (6 + 6 * v.x) / 10; return plano([-.5, 6.5, -1.2, 2], [bloque(0, -.3, 6, 0, '#8b8d92'), bloque(1.1, 0, 1.9, .8), bloque(v.x - .5, 0, v.x + .5, 1.1, '#f6b9be'), punto([1.2, -.6], '#2b2b2e', { r: 14 }), punto([4.8, -.6], '#2b2b2e', { r: 14 }), tramo([c, -1.1], [c, 1.8], '#e30613', { w: 3, guion: '7 5' })]) + rejilla(['Resultante en'], [[N(c) + ' m']]); }, meta: v => v.x === 4 ? '' : v.x < 4 ? 'La resultante queda a la izquierda del centro.' : 'La resultante queda a la derecha del centro.', sol: { x: 4 }, e: '(4 · 1.5 + 6 · 4)/10 = 3 m.' }])],
+    ['Dos caminos', 'Atajo', 'Resuelve seis ejercicios.', 'Suma los momentos de las componentes con su signo.', capturar([
+      { t: 'F_x = 30 N y F_y = 40 N actúan en (2, 1) m', c: [['M (N·m) =', 50]], pista: '2 · 40 - 1 · 30.', e: '80 - 30 = 50.' },
+      { t: 'Esa fuerza mide 50 N. ¿Cuál es su brazo?', c: [['d (m) =', 1]], pista: 'd = M/F.', e: '50/50 = 1 m.' },
+      () => { const w = azar(2, 6), L = azar(1, 4) * 2; return { t: `Una carga uniforme de ${w} kN/m cubre ${L} m`, c: [['R (kN) =', w * L], ['Posición (m) =', L / 2]], pista: 'La resultante es el área del rectángulo.', e: `${w} · ${L} = ${w * L} kN, a la mitad.` }; },
+      { t: 'Una carga triangular crece de 0 a 6 kN/m en 3 m', c: [['R (kN) =', 9], ['Posición (m) =', 2]], pista: 'Área del triángulo. Se ubica a 2/3 desde el lado que vale cero.', e: '6 · 3/2 = 9 kN a 2 m.' },
+      { t: 'Hay 200 N en x = 0 y 300 N en x = 5 m', c: [['x (m) =', 3]], pista: '1500/500.', e: 'Queda más cerca de la carga mayor.' },
+      { t: 'F = 100 N a 60° actúa en (3, 0) m', c: [['M (N·m) =', 259.8]], pista: 'Solo la componente vertical tiene brazo.', e: '3 · 86.6 = 259.8 N·m.' }])],
+    ['Reto final', 'Teorema dominado', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['El teorema de Varignon dice que el momento de una fuerza es', 'La suma de los momentos de sus componentes', 'El producto de sus componentes', 'Siempre cero', 'Igual a su magnitud', 'Respecto al mismo punto.'],
+      ['¿Cuándo es más útil?', 'Cuando el brazo es difícil de medir', 'Cuando no hay fuerzas', 'Cuando la fuerza pasa por el punto', 'Solo en el espacio', 'Las componentes suelen tener brazos conocidos.'],
+      ['La resultante de una carga uniforme se coloca', 'En el centro de la carga', 'En un extremo', 'En el apoyo', 'Fuera de la viga', 'Es el centroide del rectángulo.'],
+      ['Cargas de 1 kN y 9 kN. La resultante queda', 'Más cerca de la de 9 kN', 'En el centro', 'Más cerca de la de 1 kN', 'Fuera de ambas', 'La posición es un promedio ponderado.'],
+      ['La componente horizontal tiene momento respecto a O si', 'Actúa a cierta altura respecto a O', 'Actúa al nivel de O', 'Siempre', 'Nunca', 'Su brazo es la distancia vertical.'],
+      ['La unidad de una carga distribuida es', 'N/m', 'N·m', 'N', 'N/m³', 'Fuerza por unidad de longitud.']])]] });
+})();

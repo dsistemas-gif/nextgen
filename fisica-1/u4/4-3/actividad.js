@@ -1,0 +1,28 @@
+(() => {
+const { actividad, clasificar, cuestionario, rejilla, elige, plano, tramo, vector, seguido, explorar, capturar } = DIN;
+const KK = { 1: ['Empotrada y libre', 2], 2: ['Dos articulaciones', 1], 3: ['Empotrada y articulada', .7], 4: ['Dos empotramientos', .5] };
+const col = (L, d, k) => { const K = KK[k][1], l = K * L * 1000 / (d / 4), A = Math.PI * d * d / 4, e = Math.PI ** 2 * 2e5 / l ** 2, s = l > 125.66 ? e : l < 40 ? 250 : 250 * (1 - l * l / (2 * 125.66 ** 2)); return { l, P: s * A / 1000, tipo: l > 125.66 ? 'Larga' : l < 40 ? 'Corta' : 'Intermedia' }; };
+const verC = (L, d, k) => { const c = col(L, d, k), f = { 1: t => 1 - Math.cos(Math.PI * t / 2), 2: t => Math.sin(Math.PI * t), 3: t => (Math.sin(4.4934 * t) - 4.4934 * Math.cos(4.4934 * t) + 4.4934 * (1 - t)) / 6.28, 4: t => (1 - Math.cos(2 * Math.PI * t)) / 2 }[k], a = c.tipo === 'Corta' ? 0 : .5; return plano([-2, 2, -.3, 4.6], [p => `<path d="M${Array.from({ length: 41 }, (_, i) => p.X(a * f(i / 40)) + ' ' + p.Y(L * i / 40)).join('L')}" fill="none" stroke="#e30613" stroke-width="${d / 5}" stroke-linecap="round"/>`, vector([a * f(1), L], '#2b2b2e', [a * f(1), L + .5]), tramo([-.8, 0], [.8, 0], '#2b2b2e', { w: 4 })], { num: false }).replace('class="plano"', 'class="plano" style="max-width:260px"') + rejilla(['Apoyos'], [[KK[k][0]]]) + rejilla(['Esbeltez', 'Tipo', 'Carga crítica'], [[c.l.toFixed(0), c.tipo, c.P.toFixed(0) + ' kN']]); };
+actividad({ id: '4.3', unidad: 'Unidad IV. Resistencia de Materiales', tema: 'Clasificación de columnas', titulo: '¿Se aplasta o se pandea?',
+  intro: 'Una columna delgada falla sin avisar. Aprende a verla venir.',
+  logro: 'Clasificas columnas por su esbeltez y estimas su carga crítica.',
+  niveles: [
+    ['Rescata la columna', 'Guardián', 'Resuelve tres retos.', 'Las columnas son barras de acero A36. Observa cómo cambian la esbeltez y la carga crítica.', explorar([
+      { t: 'La columna mide 3 m y debe resistir 60 kN. Usa el menor diámetro', nota: 'Apoyos 2: dos articulaciones.', c: [['d', 'Diámetro (mm)', 20, 80, 2, 30]], ver: v => verC(3, v.d, 2), meta: v => col(3, v.d, 2).P < 60 ? 'Se pandea antes de llegar a 60 kN.' : col(3, v.d - 2, 2).P >= 60 ? 'Resiste. Prueba uno más delgado.' : '', sol: { d: 50 }, e: 'Con 50 mm resiste 67 kN. Con 48 mm, solo 57 kN.' },
+      { t: 'Sin cambiar el diámetro de 40 mm ni los 2 m de largo, logra más de 200 kN', nota: '1: empotrada y libre. 2: dos articulaciones. 3: empotrada y articulada. 4: dos empotramientos.', c: [['k', 'Tipo de apoyos', 1, 4, 1, 1]], ver: v => verC(2, 40, v.k), meta: v => v.k === 4 ? '' : 'La carga crítica no llega a 200 kN. Sujeta mejor los extremos.', sol: { k: 4 }, e: 'K = 0.5 reduce la esbeltez a 100 y la carga sube de 16 a 215 kN.' },
+      { t: 'Convierte la columna en corta', nota: 'Diámetro de 60 mm y dos articulaciones. La esbeltez debe ser menor que 40. Conserva la mayor longitud posible.', c: [['L', 'Longitud (m)', .2, 4, .1, 3]], ver: v => verC(v.L, 60, 2), meta: v => col(v.L, 60, 2).l >= 40 ? 'Todavía no es corta.' : col(v.L + .1, 60, 2).l < 40 ? 'Ya es corta, pero puede ser más larga.' : '', sol: { L: .5 }, e: 'r = 15 mm. Con 500 mm, λ = 33. Con 600 mm sería exactamente 40.' }])],
+    ['Clasifica y calcula', 'Analista de pandeo', 'Clasifica seis columnas y resuelve cinco ejercicios.', 'Acero A36: corta con λ menor que 40, larga con λ mayor que 126.', seguido(clasificar(['Corta|Se aplasta', 'Intermedia|Efecto combinado', 'Larga|Se pandea'], [
+      ['λ = 25', 0, 'Es menor que 40.'], ['λ = 80', 1, 'Está entre 40 y 126.'], ['λ = 180', 2, 'Vale la fórmula de Euler.'], ['KL = 3000 mm y r = 15 mm', 2, 'λ = 200.'], ['KL = 600 mm y r = 20 mm', 0, 'λ = 30.'], ['KL = 2000 mm y r = 20 mm', 1, 'λ = 100.']]), capturar([
+      () => { const d = elige([20, 40, 60, 80]); return { t: `Radio de giro de una barra redonda de ${d} mm de diámetro`, c: [['r (mm) =', d / 4]], pista: 'r = d/4.', e: `${d}/4 = ${d / 4} mm.` }; },
+      { t: 'L = 1.5 m, r = 10 mm, extremos articulados', c: [['λ =', 150]], pista: 'KL/r, en milímetros.', e: '1500/10 = 150: larga.' },
+      { t: 'La misma columna, empotrada en ambos extremos', c: [['λ =', 75]], pista: 'K = 0.5.', e: 'Pasa a ser intermedia.' },
+      { t: 'Una columna larga resiste 80 kN. Se duplica su longitud', c: [['P (kN) =', 20]], pista: 'Divide entre 2^2.', e: '80/4 = 20.' },
+      { t: 'Calcula σ_{cr} de Euler con λ = 200 y E = 200 GPa', c: [['MPa =', 49.35]], pista: '{π^2 · 200 000/200^2}.', e: '1 973 921/40 000 = 49.3 MPa.' }]))],
+    ['Reto final', 'Columna vertebral', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['El pandeo es', 'Una flexión lateral repentina', 'Un aplastamiento lento', 'Una dilatación', 'Un corte', 'Ocurre en piezas esbeltas comprimidas.'],
+      ['La fórmula de Euler NO depende de', 'El esfuerzo de fluencia', 'La longitud', 'El módulo E', 'El momento de inercia', 'Un acero más resistente no evita el pandeo.'],
+      ['¿Qué apoyo da la menor carga crítica?', 'Empotrada y libre', 'Dos articulaciones', 'Dos empotramientos', 'Empotrada y articulada', 'Su longitud efectiva es el doble.'],
+      ['Una columna rectangular se pandea hacia', 'Su lado más delgado', 'Su lado más ancho', 'Arriba', 'Cualquier lado por igual', 'Ahí el radio de giro es menor.'],
+      ['Las diagonales de un andamio sirven para', 'Reducir la longitud libre de los postes', 'Adornar', 'Aumentar el peso', 'Subir más rápido', 'Quitar una puede causar el colapso.'],
+      ['Con el mismo peso de acero, resiste mejor el pandeo', 'Un tubo', 'Una barra maciza', 'Un cable', 'Una lámina', 'El material alejado del centro aumenta la inercia.']])]] });
+})();
