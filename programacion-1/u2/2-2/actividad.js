@@ -1,0 +1,31 @@
+(() => {
+const { actividad, cuestionario, simular, web } = DIN;
+actividad({ id: '2.2', unidad: 'Unidad II. Estilos con CSS3', tema: 'Modelo de caja', titulo: 'Caja por caja',
+  intro: 'Todo es un rectángulo. Suma sus zonas, haz que quepa en el espacio disponible y escribe una tarjeta exacta.',
+  logro: 'Calculas cuánto ocupa un elemento y evitas que tu página se desborde.',
+  niveles: [
+    ['Que quepa', 'Buen cálculo', 'Ajusta tres cajas a una medida exacta.', 'Elige las medidas y observa la suma. La caja debe cumplir lo que se pide.', (() => {
+      const px = l => l.map(n => [String(n), n + ' px']);
+      const caso = (t, nota, W, P, B, meta, sol, e) => ({ t, nota, e, sol, g: [['s', 'box-sizing', [['content', 'content-box', 'El ancho es solo el contenido'], ['border', 'border-box', 'El ancho incluye relleno y borde']]], ['w', 'width', px(W)], ['p', 'padding', px(P)], ['b', 'border', px(B)]],
+        ver: ({ s, w, p, b }) => { const ex = 2 * p + 2 * b, tot = s === 'content' ? +w + ex : +w, con = s === 'content' ? +w : w - ex; const k = 260 / Math.max(meta, tot, 1);
+          return { html: `<div class="mesa"><div style="width:${meta * k}px;border-bottom:3px solid #5f6166;font-size:14px;margin-bottom:6px">${meta} px disponibles</div><div style="box-sizing:border-box;width:${tot * k}px;height:90px;background:#fdecee;border:${Math.max(1, b * k)}px solid #2b2b2e;padding:${Math.min(40, p * k)}px"><div style="background:#fff;border:1px dashed #e30613;height:100%"></div></div></div>`,
+            filas: [['Contenido', con + ' px'], ['Relleno y borde', `2 × ${p} + 2 × ${b} = ${ex} px`], ['Ancho visible', tot + ' px', tot === meta, tot > meta ? `Se pasa por ${tot - meta} px.` : `Le faltan ${meta - tot} px.`], ['Relleno mínimo de 16', p >= 16 ? 'Cumple' : 'Muy apretado', p >= 16, 'El ancho es correcto, pero el texto queda pegado al borde.']] }; } });
+      return simular([
+        caso('Campo de texto en un contenedor de 328 px', 'El campo debe medir exactamente lo que su contenedor.', [286, 328], [12, 20], [1, 2], 328, { s: 'border', w: '328', p: '20', b: '1' }, 'Con border-box, el ancho que escribes es el que ves. También servía content-box con 286, relleno de 20 y borde de 1.'),
+        caso('Dos columnas en 800 px', 'Cada columna dispone de 400 px.', [340, 360, 400], [8, 20, 30], [0, 1, 5], 400, { s: 'border', w: '400', p: '20', b: '1' }, 'Dos columnas de 400 caben justo en 800.'),
+        caso('Solo con content-box', 'Imagina un sitio antiguo que no puedes cambiar a border-box. La caja debe medir 300 px visibles.', [240, 250, 300], [8, 20, 25], [0, 5], 300, { s: 'content', w: '250', p: '20', b: '5' }, '250 + 40 + 10 = 300. Con border-box habría bastado escribir 300.')]); })()],
+    ['Tarjeta exacta', 'Medida perfecta', 'Tres retos de CSS.', 'Las pruebas miden tu caja en píxeles.', web([
+      { t: 'El arranque de casi todos los proyectos', len: 'css', html: '<div class="caja">Contenido</div>', css: '.caja{width:300px;padding:20px;border:5px solid #2b2b2e}', verCss: true, guia: 'Escribe la regla que hace que todos los elementos usen border-box. La caja debe pasar de 350 a 300 píxeles.', pista: 'El selector universal es un asterisco.', sol: '*, *::before, *::after { box-sizing: border-box; }', e: 'La caja mide 300 y su contenido baja a 250.',
+        pruebas: [['La caja mide 300 px de ancho', () => $('.caja').offsetWidth === 300], ['También aplica al resto de los elementos', () => est('body', 'boxSizing') === 'border-box'], ['No cambia el relleno', () => est('.caja', 'paddingLeft') === '20px']] },
+      { t: 'Centrar una tarjeta', len: 'css', html: '<div class="tarjeta">Huerto automático</div>', guia: 'La tarjeta debe medir 240 px visibles, tener relleno de 16 px, borde de 2 px y quedar centrada en horizontal.', pista: 'Usa border-box y margin: 0 auto.', sol: '.tarjeta {\n  box-sizing: border-box;\n  width: 240px;\n  padding: 16px;\n  border: 2px solid #b5040f;\n  margin: 0 auto;\n}', e: 'El margen automático reparte a los lados el espacio que sobra.',
+        pruebas: [['Mide 240 px visibles', () => $('.tarjeta').offsetWidth === 240], ['Tiene relleno de 16 px', () => est('.tarjeta', 'paddingTop') === '16px' && est('.tarjeta', 'paddingLeft') === '16px'], ['Tiene borde de 2 px', () => est('.tarjeta', 'borderLeftWidth') === '2px'], ['Está centrada', () => { const r = $('.tarjeta').getBoundingClientRect(), b = document.documentElement.clientWidth; return Math.abs(r.left - (b - r.right)) < 2 && r.left > 5; }]] },
+      { t: 'El enlace que ignora su ancho', len: 'css', html: '<a href="#" class="boton">Registrar</a>', guia: 'Haz que el enlace mida 160 px de ancho y 44 px de alto, y que siga siendo una pieza que cabe en un renglón.', pista: 'Un elemento en línea ignora width. Cambia su display.', sol: '.boton {\n  display: inline-block;\n  width: 160px;\n  height: 44px;\n  background: #b5040f;\n  color: white;\n}', e: 'inline-block acepta medidas y se queda en el renglón.',
+        pruebas: [['Mide 160 px de ancho', () => $('.boton').offsetWidth === 160], ['Mide 44 px de alto', () => $('.boton').offsetHeight === 44], ['Sigue en el renglón', () => /^inline-/.test(est('.boton', 'display'))]] }])],
+    ['Reto final', 'Todo encaja', 'Seis preguntas del subtema.', 'Haz las sumas antes de elegir.', cuestionario([
+      [['¿Cuánto mide de ancho visible?', 'box-sizing: content-box;\nwidth: 200px;\npadding: 10px;\nborder: 2px solid;'], '224 px', '200 px', '212 px', '220 px', '200 + 20 + 4 = 224.'],
+      ['Con border-box, width: 200px y padding: 20px, ¿cuánto mide el contenido?', '160 px', '200 px', '240 px', '180 px', '200 menos 20 por lado.'],
+      ['¿Qué zona es siempre transparente?', 'El margen', 'El relleno', 'El borde', 'El contenido', 'El fondo no la cubre.'],
+      ['Dos bloques tienen margen inferior 30 y superior 20. ¿Cuánto se separan?', '30 px', '50 px', '20 px', '25 px', 'Los márgenes verticales se unen en el mayor.'],
+      ['¿Qué significa padding: 10px 20px?', '10 arriba y abajo, 20 a los lados', '10 a los lados, 20 arriba', '30 en total', '10 y 20 solo a la izquierda', 'Con dos valores, el primero es vertical.'],
+      ['¿Qué hace margin: 0 auto?', 'Centra un bloque con ancho definido', 'Quita el elemento', 'Centra el texto', 'Agrega relleno', 'El bloque debe ser más angosto que su contenedor.']])]] });
+})();

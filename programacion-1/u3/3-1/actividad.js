@@ -1,0 +1,24 @@
+(() => {
+const { actividad, clasificar, cuestionario, web } = DIN;
+actividad({ id: '3.1', unidad: 'Unidad III. Introducción a JavaScript', tema: 'Variables, tipos y operadores', titulo: 'Valores bajo la lupa',
+  intro: 'Predice qué da cada expresión, repara una caja que cobra de más y escribe programas que se ejecutan aquí mismo.',
+  logro: 'Declaras variables con intención, conviertes tipos y evitas las sorpresas del lenguaje.',
+  niveles: [
+    ['Predice el resultado', 'Vista de compilador', 'Clasifica diez expresiones.', 'Elige el tipo de dato que resulta de cada expresión.', clasificar(['number|Número', 'string|Texto', 'boolean|Verdadero o falso', 'undefined|Sin definir', 'object|Objeto o arreglo'], [
+      ["'5' + 3", 1, "Da '53'. El signo + une si uno de los dos es texto."], ["'5' * 3", 0, 'Da 15. La multiplicación convierte a número.'], ['7 > 3', 2, 'Da true.'], ["Number('hola')", 0, 'Da NaN, que significa no es un número, pero su tipo es number.'], ['let x;  x', 3, 'Se declaró sin valor.'],
+      ['[8, 9, 10]', 4, 'Los arreglos son objetos.'], ["'web'.length", 0, 'Da 3.'], ["!'texto'", 2, 'Un texto con contenido es verdadero y ! lo niega: da false.'], ['(12.5).toFixed(2)', 1, "Da '12.50', que es texto."], ["{ nombre: 'Ana' }", 4, 'Es un objeto con una propiedad.']])],
+    ['A programar', 'Primer programa', 'Tres retos con JavaScript.', 'Escribe el programa y mira la consola. Los mensajes de error también aparecen ahí.', web([
+      { t: 'Constantes y plantillas', guia: "Declara la constante evento con 'Feria' y la variable lugares con 40. Réstale 1 a lugares y muestra en consola: Feria: quedan 39 lugares", pista: 'Usa const y let. La plantilla va entre acentos graves con ${lugares}.', sol: "const evento = 'Feria';\nlet lugares = 40;\nlugares -= 1;\nconsole.log(`${evento}: quedan ${lugares} lugares`);", e: 'evento no cambia y por eso es const. lugares sí cambia.', usa: [[/const\s+evento/, 'Declara evento con const.'], [/`/, 'Usa una plantilla de texto con acentos graves.']],
+        pruebas: [["evento vale 'Feria'", () => evento === 'Feria'], ['lugares vale 39', () => lugares === 39], ['La consola muestra el mensaje exacto', () => salida.includes('Feria: quedan 39 lugares')]] },
+      { t: 'La caja que cobraba de más', guia: 'La papelería cobra 1501 en lugar de 151. Corrige el programa sin cambiar las dos primeras líneas.', ini: "const libreta = '150';\nconst lapiz = '1';\nconst total = libreta + lapiz;\nconsole.log(total);", pista: 'Convierte cada texto con Number().', sol: "const libreta = '150';\nconst lapiz = '1';\nconst total = Number(libreta) + Number(lapiz);\nconsole.log(total);", e: 'Los campos de un formulario entregan texto. Se convierten antes de sumar.',
+        pruebas: [['Los datos siguen siendo texto', () => libreta === '150' && lapiz === '1'], ['total es un número', () => typeof total === 'number'], ['total vale 151', () => total === 151]] },
+      { t: 'Cero no es lo mismo que nada', guia: "Escribe la función textoFaltas(f). Devuelve 'Sin dato' si f es null o undefined. En otro caso, devuelve el número seguido de la palabra faltas, por ejemplo '0 faltas'.", ini: 'function textoFaltas(f) {\n  \n}\nconsole.log(textoFaltas(0));\nconsole.log(textoFaltas(null));', pista: 'Puedes comparar con f === null || f === undefined. Con if (!f), el cero también entraría.', sol: "function textoFaltas(f) {\n  if (f === null || f === undefined) return 'Sin dato';\n  return `${f} faltas`;\n}\nconsole.log(textoFaltas(0));\nconsole.log(textoFaltas(null));", e: 'El cero es una respuesta válida. Por eso se compara con null y undefined, no con falso.',
+        pruebas: [["textoFaltas(3) da '3 faltas'", () => textoFaltas(3) === '3 faltas'], ["textoFaltas(0) da '0 faltas'", () => textoFaltas(0) === '0 faltas'], ["textoFaltas(null) da 'Sin dato'", () => textoFaltas(null) === 'Sin dato'], ["textoFaltas(undefined) da 'Sin dato'", () => textoFaltas(undefined) === 'Sin dato']] }])],
+    ['Reto final', 'Valores claros', 'Seis preguntas del subtema.', 'Ejecuta el código en tu cabeza.', cuestionario([
+      [['¿Qué muestra?', "console.log('4' + 2);"], '42', '6', 'NaN', 'Un error', 'Une los textos.'],
+      [['¿Qué muestra?', "console.log(5 === '5');"], 'false', 'true', '5', 'undefined', 'El valor se parece, pero el tipo es distinto.'],
+      [['¿Qué ocurre?', 'const n = 3;\nn = 4;'], 'Un error: n es constante', 'n vale 4', 'n vale 7', 'Nada, se ignora sin avisar', 'const no admite otra asignación.'],
+      [['¿Qué muestra?', 'const faltas = 0;\nconsole.log(faltas ?? 10);'], '0', '10', 'null', 'true', '?? solo usa el respaldo con null o undefined.'],
+      ['¿Por qué se evita var?', 'Ignora los bloques donde se declara', 'Ya no funciona', 'Es más larga', 'Solo guarda números', 'let y const respetan el bloque.'],
+      [['¿Qué muestra?', 'console.log(10 % 4);'], '2', '2.5', '0', '40', 'Es el residuo de la división.']])]] });
+})();
