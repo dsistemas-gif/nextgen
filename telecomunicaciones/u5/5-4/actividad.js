@@ -1,0 +1,31 @@
+/* Actividad 5.4 · Sala de cifras */
+(({ actividad, cuestionario, simular, laboratorio, tabla, svg, txt, lin, rec, R, K, L, P }) => {
+const AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', rot = (s, k) => [...s].map(c => { const i = AB.indexOf(c); return i < 0 ? c : AB[(i + k + 26) % 26]; }).join('');
+const ces = (claro, k, e, pista) => { const cif = rot(claro, k); return { t: 'Mensaje interceptado: ' + cif, guia: 'Mueve la clave hasta leer una frase con sentido.', c: [['k', 'Retrocede', 0, 25, 1, 0, 'letras']], ver: v => `<p class="nota">Con esta clave se lee:</p><p style="font:700 23px Consolas,monospace;overflow-wrap:anywhere">${rot(cif, -v.k)}</p>` + tabla([['Claves posibles', '26'], ['Claves de AES-128', '3.4 × 10³⁸']]), meta: v => v.k == k || 'Eso todavía no es español.', sol: { k }, pista, e }; };
+const pw = (b, e, m) => { let r = 1; for (let i = 0; i < e; i++) r = r * b % m; return r; };
+const dh = (p, g, B) => v => { const A = pw(g, v.a, p), S = pw(B, v.a, p); return svg(480, 170, rec(10, 20, 130, 130, P, L) + rec(340, 20, 130, 130, P, L) + txt(75, 48, 'Tú', { b: 800, z: 18 }) + txt(405, 48, 'Beto', { b: 800, z: 18 }) + txt(75, 84, 'Secreto: ' + v.a, { f: R, b: 700 }) + txt(405, 84, 'Secreto: ?', { f: R, b: 700 }) + txt(75, 124, 'Clave: ' + S, { b: 700 }) + txt(405, 124, 'Clave: ' + S, { b: 700 }) + lin('M150 60H330m-12-7l12 7l-12 7', K, 3) + lin('M330 115H150m12-7l-12 7l12 7', K, 3) + txt(240, 52, 'envías ' + A, { b: 700 }) + txt(240, 107, 'recibes ' + B, { b: 700 })) + tabla([['Público', `p = ${p}, g = ${g}`], ['Lo que envías', `${g} elevado a ${v.a}, módulo ${p} = ${A}`], ['Clave compartida', `${B} elevado a ${v.a}, módulo ${p} = ${S}`]]); };
+const O = [['nada', 'Sin protección'], ['sim', 'Cifrado autenticado con clave acordada'], ['firma', 'Firma digital'], ['hash', 'Solo un resumen publicado al lado'], ['propio', 'Algoritmo secreto inventado']];
+const prot = (t, nota, conf, sol, e) => ({ t, nota, e, sol: { h: sol }, g: [['h', 'Protección', O]], ver: s => { const c = s.h == 'sim', i = s.h == 'sim' || s.h == 'firma', a = s.h == 'firma' || s.h == 'sim', pub = s.h == 'firma'; return { filas: [['Oculta el contenido', c ? 'Sí' : 'No', conf ? c : undefined, 'Cualquiera podría leerlo.'], ['Descubre cambios maliciosos', i ? 'Sí' : 'No', i, 'Un atacante podría cambiar el contenido y, en su caso, el resumen.'], ['Cualquiera comprueba al autor', pub ? 'Sí' : 'No', conf ? undefined : pub, 'El público necesita comprobar quién lo emitió, sin compartir una clave.']] }; } });
+actividad({ id: "5.4", unidad: "Unidad V. Codificación y teoría de la información", tema: "Criptografía básica", titulo: "Sala de cifras",
+  intro: "Rompe un cifrado antiguo, acuerda una clave a la vista de todos y decide cómo proteger tres comunicaciones.",
+  logro: "Distingues qué protege cada herramienta y por qué la fuerza está en la clave.",
+  niveles: [
+['Rompe un César','Criptoanalista novel','Lee dos mensajes sin conocer la clave.','César desplaza cada letra el mismo número de posiciones.',laboratorio([
+ces('LA RADIO SALE A LAS SEIS',7,'Clave 7. Probar 26 opciones toma segundos: por eso ya no protege nada.','La primera palabra tiene dos letras y se repite mucho en español.'),
+ces('NUNCA REPITAS UNA CLAVE',19,'Clave 19. La seguridad no estaba en ocultar el método, sino en tener muchísimas claves.','Busca palabras de tres letras comunes.')])],
+['Acuerda en público','Diplomático de claves','Llega a tres claves compartidas.','Todos escuchan p, g y lo que se envía. Tu secreto nunca viaja.',laboratorio([
+{t:'Con p = 23 y g = 5, Beto te envía 19. Encuentra el secreto con el que envías 8.',guia:'Prueba exponentes: eso haría un espía.',c:[['a','Tu secreto',1,21,1,1,'']],ver:dh(23,5,19),meta:v=>pw(5,v.a,23)==8||'Envías '+pw(5,v.a,23)+', no 8.',sol:{a:6},pista:'Es el ejemplo del libro.',e:'5⁶ mod 23 = 8 y la clave compartida es 2.'},
+{t:'Con los mismos números, elige un secreto que produzca la clave 18.',guia:'Beto sigue enviando 19.',c:[['a','Tu secreto',1,21,1,6,'']],ver:dh(23,5,19),meta:v=>pw(19,v.a,23)==18||'La clave es '+pw(19,v.a,23)+'.',sol:{a:[...Array(21)].map((_,i)=>i+1).find(a=>pw(19,a,23)==18)},pista:'Recorre los valores.',e:'Con números tan pequeños se puede probar todo. En la práctica, los números tienen cientos de cifras.'}])],
+['Protege la comunicación','Consejero de seguridad','Decide tres casos.','Define primero qué se quiere proteger: contenido, cambios o autoría.',simular([
+prot('Expediente que viaja de la clínica al hospital','Nadie más debe leerlo ni modificarlo. Ambos sistemas pueden acordar una clave.',true,'sim','El cifrado autenticado, como AES-GCM, oculta y además detecta cambios.'),
+prot('Aviso oficial en el sitio de la cooperativa','Es público, pero todos deben poder comprobar quién lo emitió.',false,'firma','La firma protege autoría e integridad. No hace falta ocultar el aviso.'),
+prot('Órdenes a las bombas de agua por radio','No deben leerse ni alterarse. Los equipos ya comparten una clave.',true,'sim','Además conviene un contador para rechazar repeticiones. Un algoritmo secreto propio da falsa confianza.')])],
+['Reto final','Guardián de la sala','Responde seis preguntas.','Lee con calma. Al contestar verás la explicación.',cuestionario([
+['La seguridad de un buen sistema debe residir en:','La clave','El secreto del algoritmo','El idioma','El tamaño del archivo','Es el principio de Kerckhoffs.'],
+['El cifrado asimétrico se usa sobre todo para:','Acordar claves y firmar','Cifrar video en tiempo real','Comprimir','Corregir errores','Es lento para grandes volúmenes.'],
+['Un resumen SHA-256 publicado junto al archivo no basta contra un atacante porque:','Puede sustituir archivo y resumen','Es muy corto','Se puede descifrar','Cambia cada día','Hace falta una firma.'],
+['Grabar la señal de una cerradura y repetirla es un ataque de:','Repetición','Fuerza bruta','Enmascaramiento','Difracción','Se evita con un reto distinto cada vez.'],
+['«Guardar hoy para descifrar mañana» preocupa por:','Las futuras computadoras cuánticas','La falta de discos','La lluvia','El cifrado César','Por eso NIST publicó ML-KEM en 2024.'],
+['¿Cuál ya no debe usarse en sistemas nuevos?','MD5 para firmas','AES-256','SHA-256','ML-KEM','Se conocen colisiones prácticas.']])]
+] });
+})(TEL);
