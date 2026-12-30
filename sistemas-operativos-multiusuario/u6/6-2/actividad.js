@@ -1,0 +1,30 @@
+(() => {
+const { actividad, cuestionario, simular, encontrar, lineas } = DIN;
+actividad({ id: '6.2', unidad: 'Unidad VI. Mantenimiento y monitoreo de servidores', tema: 'Monitoreo', titulo: 'Lee las señales',
+  intro: 'El servidor habla con números y con renglones. Ajusta sus alertas y escucha lo que cuentan los registros.',
+  logro: 'Defines alertas útiles y encuentras pistas en un registro.',
+  niveles: [
+    ['Ni sordo ni alarmista', 'Oído fino', 'Ajusta tres alertas.', 'Elige umbral y duración. La gráfica muestra los datos del día y en rojo cuándo sonaría la alerta.', (() => {
+      const U = [['60', '60%', ''], ['80', '80%', ''], ['95', '95%', '']], D = [['1', 'De inmediato', ''], ['2', 'Durante 10 minutos', ''], ['6', 'Durante 30 minutos', '']];
+      // cada valor representa 5 minutos; real = intervalo del problema verdadero
+      const caso = (t, nota, v, real, tarde, sol, e) => ({ t, nota, e, sol, g: [['u', 'Umbral', U], ['d', 'Duración', D]],
+        ver: s => { let run = 0; const son = []; v.forEach((x, i) => { run = x >= +s.u ? run + 1 : 0; if (run === +s.d) son.push(i); }); const falsas = son.filter(i => !real || i < real[0] || i > real[1]).length, buena = real ? son.find(i => i >= real[0] && i <= real[1]) : null, ret = buena === undefined || buena === null ? null : (buena - real[0]) * 5;
+          const h = `<div style="display:flex;align-items:flex-end;gap:2px;height:110px;border-bottom:2px solid #2b2b2e;margin-bottom:6px;position:relative" aria-hidden="true"><i style="position:absolute;left:0;right:0;bottom:${s.u}%;border-top:2px dashed #5f6166"></i>${v.map((x, i) => `<span style="flex:1;height:${x}%;background:${son.includes(i) ? 'var(--rojo)' : '#b9bbc0'}"></span>`).join('')}</div><p class="nota">Cada barra son 5 minutos.${real ? '' : ' Hoy no hubo ningún problema real.'}</p>`;
+          return { html: h, filas: [['Falsas alarmas', falsas, falsas === 0, 'Suena por picos normales. Acabarán ignorándola.'], ...(real ? [['Aviso del problema real', ret === null ? 'No sonó' : 'A los ' + ret + ' min', ret !== null && ret <= tarde, ret === null ? 'El problema pasó sin aviso.' : 'El aviso llega demasiado tarde.']] : [])] }; } });
+      return simular([
+        caso('CPU con picos normales', 'Cada reporte dispara la CPU cinco minutos. A las 14:00 un proceso se atora. Avisa en 15 minutos como máximo.', [30, 35, 96, 32, 30, 36, 97, 34, 31, 30, 96, 35, 33, 97, 98, 97, 96, 98, 97, 98, 96, 97], [13, 21], 15, { u: '80', d: '2' }, 'Diez minutos sobre el umbral separan un reporte de un proceso atorado.'),
+        caso('Disco que se llena', 'El disco nunca baja solo. Pasó de 70% a lleno en la tarde. Avisa antes de que rebase 90%, sin molestar mientras esté en 70%.', [70, 70, 70, 71, 72, 74, 76, 78, 80, 82, 84, 86, 88, 91, 93, 95, 97, 99], [8, 18], 20, { u: '80', d: '1' }, 'En un disco no hay picos pasajeros. El umbral de 80% da tiempo de actuar.'),
+        caso('Día sin problemas', 'Una actualización ocupó la CPU 20 minutos y nadie notó nada. La alerta no debe sonar.', [40, 45, 42, 88, 90, 89, 87, 41, 40, 44, 43, 42, 40, 41, 45, 43], null, 0, { u: '80', d: '6' }, 'Con 30 minutos, un trabajo conocido no despierta a nadie. Un umbral de 95% también habría guardado silencio.')]); })()],
+    ['Detective de registros', 'Lector de bitácoras', 'Encuentra seis pistas.', 'Toca los renglones que merecen atención. Los demás son actividad normal.', encontrar([
+      { t: 'Accesos por SSH de anoche', bien: 'Es actividad normal.', html: lineas(['22:01 sshd: Accepted publickey for admin from 192.168.56.5', 'a:02:13 sshd: Failed password for root from 203.0.113.77 (412 veces)', '02:30 systemd: Finished respaldo.service', 'b:03:02 sshd: Accepted password for soporte from 203.0.113.77', 'c:03:04 sudo: soporte : COMMAND=/usr/sbin/useradd -o -u 0 ayuda', '06:00 systemd: Started apt-daily.service']),
+        fallas: { a: { n: 'Ataque de contraseñas', e: 'Cientos de intentos desde una sola dirección.' }, b: { n: 'El atacante entró', e: 'La misma dirección logró acceso con la cuenta soporte.' }, c: { n: 'Creó una cuenta con UID 0', e: 'Es una puerta trasera con el poder de root.' } } },
+      { t: 'Registro del servidor web y del sistema', bien: 'Es actividad normal.', html: lineas(['10:54 nginx: GET /index.html 200', 'a:10:55 nginx: GET /pedidos/ 502', 'b:10:55 kernel: Out of memory: Killed process 3120 (node)', '10:56 nginx: GET /logo.png 200', 'c:10:57 kernel: I/O error, dev sda, sector 81920', '10:58 nginx: GET /contacto 200']),
+        fallas: { a: { n: 'La aplicación no responde', e: 'El 502 es el síntoma que ve el cliente.' }, b: { n: 'Se agotó la memoria', e: 'El núcleo terminó la aplicación. Es la causa del 502.' }, c: { n: 'Error de lectura del disco', e: 'Puede anunciar una falla. Se revisa con smartctl y se confirma el respaldo.' } } }])],
+    ['Reto final', 'Vigía', 'Seis preguntas del subtema.', 'Los números dicen qué. Los registros dicen por qué.', cuestionario([
+      ['¿Qué significa el código 1 en un plugin de Nagios?', 'WARNING', 'OK', 'CRITICAL', 'UNKNOWN', '0 es OK, 1 WARNING, 2 CRITICAL y 3 UNKNOWN.'],
+      ['¿Qué es un disparador en Zabbix?', 'La condición que genera un problema', 'Un botón de apagado', 'Un usuario', 'Un tipo de disco', 'Por ejemplo, CPU promedio mayor que 85 en 10 minutos.'],
+      ['¿Qué causa la fatiga de alertas?', 'Demasiados avisos que no exigen acción', 'Pocos servidores', 'Registros cortos', 'Contraseñas largas', 'La gente deja de mirar, también lo importante.'],
+      ['¿Para qué sirve logrotate?', 'Para comprimir y eliminar registros antiguos', 'Para girar la pantalla', 'Para cambiar contraseñas', 'Para crear usuarios', 'Evita que los registros llenen el disco.'],
+      ['Un disco de 200 GB está al 60% y crece 4 GB al día. ¿Cuándo llega a 80%?', 'En 10 días', 'En 5 días', 'En 20 días', 'En 40 días', '20% de 200 son 40 GB. 40 / 4 = 10.'],
+      ['¿Qué es una línea base?', 'El comportamiento normal para comparar', 'La primera línea de un script', 'El cable de red', 'Un permiso', 'Sin ella no se sabe si 70% es mucho o poco.']])]] });
+})();
