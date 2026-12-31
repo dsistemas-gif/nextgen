@@ -1,0 +1,30 @@
+/* Actividad 2.2 · Del tiempo a la s */
+(({ actividad, calcular, clasificar, cuestionario, ordenar, labo, graf, num, tanque }) => {
+const Y0=(p,t)=>Math.abs(p)<.001?t:(Math.exp(p*t)-1)/p;
+actividad({ id: "2.2", unidad: "Unidad II. Modelado de sistemas lineales", tema: "Transformada de Laplace", titulo: "Del tiempo a la s",
+  intro: "Laplace cambia ecuaciones diferenciales por álgebra. Aprende a leer la respuesta sin resolverla.",
+  logro: "Reconoces señales por sus polos, sigues la solución completa y usas bien el valor final.",
+  niveles: [
+['El polo delata a la señal','Lector de polos','Relaciona nueve transformadas con su comportamiento.','Mira dónde se anula el denominador.',clasificar(['Se apaga|Polos con parte real negativa','Se mantiene|Constante o vaivén eterno','Crece|Algún polo con parte real positiva'],[
+['1/(s + 4)',0,'e^(−4t) se apaga.'],['1/s',1,'Es un escalón de valor 1.'],['1/(s − 2)',2,'e^(2t) crece sin límite.'],
+['3/(s² + 9)',1,'Es sen(3t): polos sobre el eje imaginario.'],['1/(s + 0.1)',0,'Se apaga, aunque despacio.'],['5/[(s + 1)(s + 3)]',0,'Los dos polos son negativos.'],
+['1/[(s + 5)(s − 1)]',2,'Basta un polo positivo.'],['1/s²',2,'Es la rampa t: polo doble en cero.'],['4/[(s + 1)² + 16]',0,'Oscila y se apaga: la parte real es −1.']])],
+['Arma la solución','Álgebra en orden','Ordena la solución del tanque.','El tanque empieza 0.4 m arriba y la entrada sube 0.1.',ordenar([
+['16·δh′ + δh = 0.8, con δh(0) = 0.4','La ecuación ya está en desviaciones.','δh(t) = 0.8 − 0.4e^(−t/16)','La condición inicial entra al transformar la derivada. Separar en fracciones es el paso anterior a volver al tiempo.',[['Transformar: 16[sH − 0.4] + H = 0.8/s','La derivada trae consigo el valor inicial.'],['Agrupar: (16s + 1)H = 0.8/s + 6.4','16 × 0.4 = 6.4.'],['Despejar H(s)','Se divide entre 16s + 1.'],['Separar en fracciones parciales','0.8/s − 0.4/(s + 1/16).'],['Volver al tiempo con la tabla','Constante y exponencial.'],['Comprobar en t = 0 y t grande','Da 0.4 y 0.8.']]]])],
+['Laboratorio de señales','Intérprete de s','Reconstruye una respuesta y pilla al teorema en una mentira.','Mueve los valores y compara lo que anuncia la fórmula con lo que hace la señal.',labo([
+{t:'Encuentra las fracciones parciales',guia:'La curva negra es la solución del nivel anterior. Halla A y B en A/s + B/(s + 1/16).',c:[['A','A',0,1.5,.1,.2],['B','B',-1,1,.1,.5]],ver(v){const p=Array.from({length:101},(_,i)=>i*.8),f=t=>v.A+v.B*Math.exp(-t/16),g=t=>.8-.4*Math.exp(-t/16),er=Math.max(...p.map(t=>Math.abs(f(t)-g(t))));return{html:graf({t:'Desviación del nivel (m)',xl:'minutos',x:[0,80],y:[-.5,2],s:[{n:'A + B·e^(−t/16)',p:p.map(t=>[t,f(t)])},{n:'Solución',p:p.map(t=>[t,g(t)]),d:1}]}),filas:[['Mayor diferencia',num(er)+' m',er<.02,'Las curvas todavía no coinciden.']]}},sol:{A:.8,B:-.4},pista:'A es el valor final. A + B es el valor inicial, 0.4.',e:'A = 0.8 es la respuesta forzada y B = −0.4 la parte que se borra.'},
+{t:'Atrapa al valor final diciendo la verdad',guia:'Y(s) = 1/[s(s − p)]. El teorema anuncia −1/p para cualquier polo. Busca un polo con el que la señal de verdad termine en 2.',c:[['p','Polo p',-2,1,.1,.5]],ver(v){const p=Array.from({length:121},(_,i)=>i/4),y=p.map(t=>[t,Y0(v.p,t)]),fin=Y0(v.p,30),an=Math.abs(v.p)<.001?NaN:-1/v.p,ok=v.p<-.001;return{html:graf({t:'y(t)',xl:'segundos',x:[0,30],y:[-3,6],s:[{n:'Señal',p:y.filter(q=>q[1]<7)}],h:isNaN(an)||Math.abs(an)>5.8?[]:[[an,'anuncia el teorema']]}),filas:[['Anuncia el teorema',isNaN(an)?'no existe':num(an)],['Señal a los 30 s',fin>999?'más de 999':num(fin)],['¿Se asienta?',ok?'Sí':'No',ok,'Con ese polo la señal crece y el teorema miente.'],['¿Termina en 2?',Math.abs(fin-2)<.05?'Sí':'No',Math.abs(fin-2)<.05,'Se asienta, pero en otro valor.']]}},sol:{p:-.5},pista:'Primero, el polo debe ser negativo. Después, −1/p = 2.',e:'Con p = 0.5 el teorema anunciaba −2 y la señal crecía sin límite. La fórmula no avisa: tú debes revisar los polos.'}])],
+['Cuentas en s','Calculador de Laplace','Resuelve cuatro cálculos.','Usa la tabla de la sección 2.2.',calcular([
+{t:'La transformada de una derivada',vista:'<p>f(0) = 3. La transformada de df/dt es sF(s) menos un número.</p>',pide:'¿Qué número se resta?',r:3,pista:'Es la condición inicial.',e:'sF(s) − f(0) = sF(s) − 3.'},
+{t:'Valor final',vista:'<p>Y(s) = 12 / [s(s + 4)]</p>',pide:'Valor final de y(t)',r:3,pista:'Multiplica por s y sustituye s = 0. El polo −4 lo permite.',e:'12 / 4 = 3.'},
+{t:'Constante de tiempo',vista:'<p>Un término de la respuesta tiene polo en s = −0.25.</p>',pide:'Constante de tiempo en segundos',r:4,pista:'τ = −1 / polo.',e:'1 / 0.25 = 4 s.'},
+{t:'Fracciones parciales',vista:'<p>10 / [s(s + 5)] = A/s + B/(s + 5)</p>',pide:'¿Cuánto vale A?',r:2,pista:'Cubre la s y evalúa lo demás en s = 0.',e:'10 / 5 = 2. Además, B = −2.'}])],
+['Preguntas de cierre','Traductor de Laplace','Responde seis preguntas.','Lee cada caso con calma.',cuestionario([
+['¿Qué ventaja da transformar una ecuación diferencial lineal?','Se resuelve con álgebra','Deja de tener condiciones iniciales','Se vuelve no lineal','Elimina los polos','Derivar se convierte en multiplicar por s.'],
+['Una señal tiene polos en −2 ± 5j. ¿Cómo se comporta?','Oscila y se apaga','Crece sin oscilar','Es constante','Oscila para siempre','La parte real apaga; la imaginaria hace oscilar.'],
+['Entre polos en −1 y −10, ¿cuál término dura más?','El de −1','El de −10','Duran lo mismo','Ninguno se apaga','Entre más cerca del eje, más lento.'],
+['¿Por qué no se usa el valor final con 1/(s² + 4)?','La señal oscila y nunca se asienta','No hay polos','El resultado sería negativo','Falta una condición inicial','Los polos están sobre el eje imaginario.'],
+['En la respuesta del tanque, ¿qué depende del nivel con el que empezó?','La respuesta natural','La respuesta forzada','La ganancia','La constante de tiempo','La forzada depende de la entrada.'],
+['¿A qué equivale en s dividir entre s?','A integrar en el tiempo','A derivar','A retrasar','A invertir la señal','Por eso el integrador se dibuja como 1/s.']])]
+] });
+})(SIM);
