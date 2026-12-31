@@ -1,0 +1,29 @@
+(() => {
+const { actividad, cuestionario, simular, N, azar, elige, seguido, capturar } = DIN;
+const COL = ['negro', 'café', 'rojo', 'naranja', 'amarillo', 'verde', 'azul', 'violeta', 'gris', 'blanco'], HEX = ['#111', '#7a4a21', '#d9261c', '#f07e13', '#f2c200', '#2e8b3d', '#1f5fbf', '#7b3fa0', '#8c8f94', '#fff'];
+const cuerpo = b => `<svg class="plano" viewBox="0 0 400 130" role="img" aria-label="Resistor con bandas"><path d="M10 65H390" stroke="#8b8d92" stroke-width="7"/><rect x="80" y="25" width="240" height="80" rx="26" fill="#ead9b5" stroke="#2b2b2e" stroke-width="2.5"/>${b.map((c, i) => `<rect x="${[112, 156, 200, 272][i]}" y="25" width="24" height="80" fill="${c === 'dorado' ? '#c79a2b' : c === null ? '#ead9b5' : HEX[c]}" stroke="${c === 9 ? '#8b8d92' : 'none'}"/>`).join('')}</svg>`;
+const ohm = v => v >= 1e6 ? N(v / 1e6) + ' MΩ' : v >= 1e3 ? N(v / 1e3) + ' kΩ' : N(v) + ' Ω';
+actividad({ id: '1.5', unidad: 'Unidad I. Conceptos básicos', tema: 'Resistores', titulo: 'Lector de bandas',
+  intro: 'Los colores son números. Arma resistores, léelos y elige el que sobrevive.',
+  logro: 'Lees el código de colores y eliges valor y potencia comerciales.',
+  niveles: [
+    ['Arma el resistor', 'Mano de color', 'Forma tres valores con bandas de colores.', 'Las dos primeras bandas son dígitos y la tercera dice cuántos ceros agregar.', (() => {
+      const op = l => l.map(k => [String(k), COL[k], '']), caso = (t, val, a, b, f, sol, e) => ({ t, e, sol, g: [['a', 'Primera banda', op(a)], ['b', 'Segunda banda', op(b)], ['f', 'Tercera banda', op(f)]], ver: ({ a, b, f }) => { const v = (+a * 10 + +b) * 10 ** +f; return { html: cuerpo([+a, +b, +f, 'dorado']), filas: [['Tu resistor', ohm(v) + ' ± 5%', v === val, v % 10 ** Math.floor(Math.log10(v)) === val % 10 ** Math.floor(Math.log10(val)) && String(v)[0] === String(val)[0] ? 'Los dígitos son correctos. Cambia el factor.' : `Se busca ${ohm(val)}. Revisa los dígitos y los ceros.`]] }; } });
+      return simular([
+        caso('Arma un resistor de 220 Ω', 220, [1, 2, 3, 4], [0, 2, 7, 8], [0, 1, 2, 3], { a: '2', b: '2', f: '1' }, '22 y un cero: rojo, rojo, café.'),
+        caso('Arma un resistor de 4.7 kΩ', 4700, [1, 3, 4, 5], [0, 2, 7, 8], [1, 2, 3, 4], { a: '4', b: '7', f: '2' }, '47 y dos ceros: amarillo, violeta, rojo.'),
+        caso('Arma un resistor de 1 MΩ', 1000000, [1, 2, 5, 9], [0, 1, 5, 6], [3, 4, 5, 6], { a: '1', b: '0', f: '5' }, '10 y cinco ceros: café, negro, verde.')]); })()],
+    ['Lee y elige', 'Comprador experto', 'Lee tres resistores al azar y elige componentes para tres diseños.', 'Escribe el valor en ohms.', seguido(capturar([0, 1, 2].map(() => () => { const E = elige([10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82]), f = azar(1, 4), a = Math.floor(E / 10), b = E % 10, v = E * 10 ** f; return { t: '¿Cuánto vale este resistor?', html: cuerpo([a, b, f, 'dorado']) + `<p class="nota">${COL[a]}, ${COL[b]}, ${COL[f]}, dorado</p>`, c: [['Valor (Ω)', v], ['Mínimo aceptable (Ω)', v * .95]], pista: `Dígitos ${a} y ${b}. Agrega ${f} ${f === 1 ? 'cero' : 'ceros'}. El mínimo es 95% del valor.`, e: `${E} × ${10 ** f} = ${ohm(v)}, con tolerancia de 5%.` }; })), (() => {
+      const caso = (t, nota, p, vals, w, sol, malo, e) => ({ t, nota, e, sol, g: [['r', 'Valor', vals.map(v => [String(v), ohm(v), ''])], ['w', 'Potencia nominal', w.map(x => [String(x), N(x) + ' W', ''])]], ver: ({ r, w }) => { const q = p(+r), m = malo(+r); return { filas: [['Corriente', N(q.i * 1000) + ' mA', !m, m], ['Potencia disipada', N(q.p) + ' W'], ['Potencia nominal', N(+w) + ' W', +w >= 2 * q.p, 'Elige al menos el doble de la potencia disipada.']] }; } });
+      return simular([
+        caso('Limita la corriente a 20 mA como máximo', 'La fuente es de 12 V y el resistor recibe todo el voltaje. Busca la corriente más cercana a 20 mA sin pasarte.', r => ({ i: 12 / r, p: 144 / r }), [470, 560, 680, 1000], [.125, .25, .5], { r: '680', w: '0.5' }, r => 12 / r > .02 ? 'La corriente pasa de 20 mA.' : r > 680 ? 'Cumple, pero hay un valor más cercano a 20 mA.' : '', 'Con 680 Ω circulan 17.6 mA y se disipan 0.21 W.'),
+        caso('Entre 9 y 11 mA con 5 V', 'El resistor recibe todo el voltaje.', r => ({ i: 5 / r, p: 25 / r }), [220, 330, 470, 680], [.125, .25, .5], { r: '470', w: '0.125' }, r => 5 / r > .011 ? 'La corriente pasa de 11 mA.' : 5 / r < .009 ? 'La corriente no llega a 9 mA.' : '', '5/470 = 10.6 mA. Disipa 0.05 W: cualquier tamaño de la lista cumple.'),
+        caso('Un calefactor pequeño de 1.4 a 1.5 W con 12 V', 'Elige valor y tamaño.', r => ({ i: 12 / r, p: 144 / r }), [47, 82, 100, 220], [1, 2, 3], { r: '100', w: '3' }, r => 144 / r > 1.5 ? 'Disipa más de 1.5 W.' : 144 / r < 1.4 ? 'Disipa menos de 1.4 W.' : '', '1.44 W exigen un resistor de 3 W.')]); })())],
+    ['Reto final', 'Gaveta en orden', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['La cuarta banda dorada significa', '±5%', '±10%', '×5', '±1%', 'La plateada indica ±10%.'],
+      ['Un resistor de 1 kΩ ± 5% mide 978 Ω. ¿Está bien?', 'Sí, cumple su tolerancia', 'No, está defectuoso', 'Solo si es de 1%', 'No, debe medir 1000', 'El rango va de 950 a 1050 Ω.'],
+      ['El código 472 en montaje superficial es', '4.7 kΩ', '472 Ω', '47 Ω', '4.72 kΩ', '47 y dos ceros.'],
+      ['La serie E12 tiene', 'Doce valores por década', 'Doce tolerancias', 'Doce potencias', 'Valores de 12 en 12', '10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68 y 82.'],
+      ['Se elige el doble de la potencia calculada para', 'Que el resistor trabaje tibio y con margen', 'Duplicar la corriente', 'Reducir el valor en ohms', 'Cumplir el código de colores', 'Trabajar al límite acorta su vida.'],
+      ['Un potenciómetro es', 'Un resistor ajustable de tres terminales', 'Un medidor de potencia', 'Un resistor de 1%', 'Una fuente variable', 'Se usa para volumen y calibración.']])]] });
+})();

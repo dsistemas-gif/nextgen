@@ -1,0 +1,24 @@
+(() => {
+const { actividad, cuestionario, rejilla, N, azar, explorar, capturar, esq } = DIN;
+const equi = (V, R, cg) => esq(9, 5, [['V', 1.8, 1, 1.8, 4, V + ' V', 'iz'], ['R', 1.8, 1, 6.4, 1, R + ' Ω'], ['W', [1.8, 4], [6.4, 4]], cg ? ['R', 6.4, 1, 6.4, 4, cg, 'de', '#e30613'] : ['O', 6.4, 1, 'a'], cg ? null : ['O', 6.4, 4, 'b']]);
+const nort = (I, R, cg) => esq(9.6, 5, [['I', 2.2, 4, 2.2, 1, I + ' A', 'iz'], ['W', [2.2, 1], [7.2, 1]], ['W', [2.2, 4], [7.2, 4]], ['R', 4.6, 1, 4.6, 4, R + ' Ω', 'de'], cg ? ['R', 7.2, 1, 7.2, 4, cg, 'de', '#e30613'] : ['O', 7.2, 1, 'a'], cg ? null : ['O', 7.2, 4, 'b']]);
+actividad({ id: '3.2', unidad: 'Unidad III. Teoremas y potencia', tema: 'Teorema de Norton', titulo: 'Dos caras',
+  intro: 'Una misma fuente se puede dibujar de dos maneras. La carga nunca nota la diferencia.',
+  logro: 'Conviertes entre Thévenin y Norton y compruebas la equivalencia.',
+  niveles: [
+    ['El otro retrato', 'Doble cara', 'Ajusta la versión de Norton en tres casos.', 'Tu modelo debe entregar a la carga la misma corriente que la fuente de Thévenin, con cualquier carga.', explorar([[12, 3, 4, 1, 3], [20, 5, 5, 6, 2], [18, 9, 9, 1, 4]].map(([V, R, , i0, r0], k) => { const L = [0, R, 3 * R]; return { t: `Fuente ${k + 1}: ${V} V en serie con ${R} Ω`, c: [['I', 'Corriente de Norton (A)', 1, 8, 1, i0], ['R', 'Resistencia de Norton (Ω)', 1, 12, 1, r0]], ver: v => equi(V, R) + nort(v.I, v.R) + rejilla(['Carga (Ω)', 'Thévenin (A)', 'Norton (A)'], L.map(x => [x === 0 ? '0 (corto)' : N(x), N(V / (R + x)), N(v.I * v.R / (v.R + x))]), i => i === 0), meta: v => v.I !== V / R ? 'Empieza por el cortocircuito. Ahí, toda la corriente de Norton pasa por el cable.' : v.R !== R ? 'El corto coincide. Ahora ajusta la resistencia para que coincidan las otras cargas.' : '', sol: { I: V / R, R }, e: `${V}/${R} = ${V / R} A en paralelo con los mismos ${R} Ω. Coinciden todas las cargas.` }; }))],
+    ['Ida y regreso', 'Traductor de fuentes', 'Resuelve seis conversiones y comprobaciones.', 'V = I·R relaciona las dos caras. La resistencia no cambia.', capturar([
+      () => { const i = azar(2, 9), r = azar(2, 9); return { t: `Convierte ${i * r} V en serie con ${r} Ω a Norton`, html: equi(i * r, r), c: [['I_N (A)', i], ['R_N (Ω)', r]], pista: 'Divide el voltaje entre la resistencia.', e: `${i * r}/${r} = ${i} A, en paralelo con ${r} Ω.` }; },
+      () => { const i = azar(2, 9), r = azar(2, 9); return { t: `Convierte ${i} A en paralelo con ${r} Ω a Thévenin`, html: nort(i, r), c: [['V_{Th} (V)', i * r], ['R_{Th} (Ω)', r]], pista: 'Con las terminales abiertas, toda la corriente pasa por el resistor.', e: `${i} × ${r} = ${i * r} V, en serie con ${r} Ω.` }; },
+      { t: 'Conecta 6 Ω a esta fuente de Norton', html: nort(6, 3, '6 Ω'), c: [['Corriente en la carga (A)', 2], ['Voltaje en la carga (V)', 12]], pista: 'Divisor de corriente: 6 × 3/(3 + 6).', e: '2 A y 2 × 6 = 12 V.' },
+      { t: 'Ahora la misma carga con la versión de Thévenin', html: equi(18, 3, '6 Ω'), c: [['Corriente en la carga (A)', 2], ['Voltaje en la carga (V)', 12]], pista: '18/(3 + 6).', e: 'La carga recibe exactamente lo mismo.' },
+      { t: 'Una caja da 10 V sin carga y 2.5 A en cortocircuito', nota: 'Es un cálculo en papel. No pongas en corto una fuente real.', c: [['R_N (Ω)', 4]], pista: 'R = V_{Th}/I_N.', e: '10/2.5 = 4 Ω.' },
+      { t: 'Dos fuentes de Norton en paralelo: 4 A con 6 Ω y 2 A con 3 Ω. Las dos flechas suben', c: [['Corriente total (A)', 6], ['Resistencia (Ω)', 2], ['Voltaje sin carga (V)', 12]], pista: 'Las corrientes se suman y los resistores quedan en paralelo.', e: '6 A con 2 Ω: 12 V. Por eso Norton conviene con varias ramas en paralelo.' }])],
+    ['Reto final', 'Norton sin dudas', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['El equivalente de Norton es', 'Una fuente de corriente en paralelo con un resistor', 'Una fuente de corriente en serie con un resistor', 'Una fuente de voltaje en paralelo con un resistor', 'Un solo resistor', 'Es la otra cara de Thévenin.'],
+      ['I_N es la corriente', 'Con las terminales en cortocircuito', 'Con las terminales abiertas', 'Con la fuente apagada', 'Dentro del resistor', 'V_{Th}/R_{Th}.'],
+      ['Comparadas, R_N y R_{Th} son', 'Iguales', 'Inversas', 'El doble una de la otra', 'De signo contrario', 'Es la misma resistencia vista desde las terminales.'],
+      ['30 V en serie con 6 Ω equivalen a', '5 A en paralelo con 6 Ω', '5 A en serie con 6 Ω', '180 A en paralelo con 6 Ω', '6 A en paralelo con 5 Ω', '30/6 = 5 A.'],
+      ['¿Qué se parece más a una fuente de corriente?', 'Un panel solar', 'Una pila nueva', 'Un contacto de pared', 'Un cargador USB', 'Su corriente depende de la luz.'],
+      ['Transformar fuentes varias veces sirve para', 'Reducir circuitos sin plantear ecuaciones', 'Aumentar la potencia', 'Eliminar la resistencia', 'Cambiar la carga', 'Cada cambio permite combinar resistores.']])]] });
+})();

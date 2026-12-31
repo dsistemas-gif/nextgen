@@ -1,0 +1,23 @@
+(() => {
+const { actividad, clasificar, cuestionario, rejilla, N, plano, curva, tramo, punto, explorar } = DIN;
+const FOCO = v => 1.75 * (v / 12) ** .55, LED = v => 10 * Math.exp((v - 2) / (.1 / Math.LN2));
+const verE = v => { const E = [['Resistor de 100 Ω', x => x * 10, 12, 120, 'mA', [2, 20], .01], ['Foco de 12 V', x => FOCO(x), 12, 2, 'A', [2, .5], .01], ['LED rojo', x => LED(x), 3, 40, 'mA', [.5, 10], .01]][v.e - 1], V = Math.min(v.V, E[0] === 'LED rojo' ? 2.2 : 12), i = E[1](V), a = E[4] === 'mA' ? i / 1000 : i; return `<p class="etq">${E[0]}</p>` + plano([0, E[2], 0, E[3]], [curva(E[1]), tramo([0, 0], [V, i], '#8b8d92', { guion: '5 4', w: 2 }), punto([V, i], '#2b2b2e')], { igual: false, paso: E[5], alto: 230 }) + rejilla(['V (V)', `I (${E[4]})`, 'V/I (Ω)'], [[N(V), N(i), a > 1e-9 ? N(V / a) : 'enorme']]); };
+actividad({ id: '1.11', unidad: 'Unidad I. Conceptos básicos', tema: 'Limitaciones de la ley de Ohm', titulo: '¿Óhmico o no?',
+  intro: 'Tres elementos pasan por el laboratorio. Solo uno obedece la recta.',
+  logro: 'Reconoces cuándo V = IR con R constante da resultados falsos.',
+  niveles: [
+    ['Curvas en el laboratorio', 'Explorador de curvas', 'Mide tres elementos.', 'La línea punteada une el origen con el punto medido. Si coincide con la curva, el elemento es óhmico.', explorar([
+      { t: 'Encuentra el elemento con V/I igual en todos los puntos', nota: 'Cambia de elemento y mueve el voltaje. Déjalo a 6 V o más.', c: [['e', 'Elemento: 1, 2 o 3', 1, 3, 1, 2], ['V', 'Voltaje (V)', .5, 12, .5, 3]], ver: verE, meta: v => v.e !== 1 ? 'En este elemento, V/I cambia con el voltaje.' : v.V < 6 ? 'Es el correcto. Compruébalo con 6 V o más.' : '', sol: { e: 1, V: 6 }, e: 'El resistor da 100 Ω en cualquier punto.' },
+      { t: 'Lleva el foco a una resistencia mayor que 6 Ω', c: [['e', 'Elemento: 1, 2 o 3', 1, 3, 1, 1], ['V', 'Voltaje (V)', .5, 12, .5, 1]], ver: verE, meta: v => v.e !== 2 ? 'Coloca el elemento 2, el foco.' : v.V / FOCO(v.V) <= 6 ? 'Todavía mide 6 Ω o menos. Sube el voltaje para calentarlo.' : '', sol: { e: 2, V: 12 }, e: 'El filamento caliente se opone mucho más que el frío.' },
+      { t: 'Haz que el LED lleve entre 9 y 11 mA', nota: 'Mueve el voltaje en pasos de 0.1 V.', c: [['e', 'Elemento: 1, 2 o 3', 1, 3, 1, 1], ['V', 'Voltaje (V)', 1, 2.2, .1, 1]], ver: verE, meta: v => v.e !== 3 ? 'Coloca el elemento 3, el LED.' : LED(v.V) > 11 ? 'Se pasó. Una décima de volt duplica la corriente.' : LED(v.V) < 9 ? 'Casi no conduce todavía.' : '', sol: { e: 3, V: 2 }, e: 'Con 2.1 V ya serían 20 mA. Por eso un LED se controla con corriente.' }])],
+    ['¿Confías en la ley?', 'Criterio propio', 'Clasifica nueve situaciones.', 'Decide si se puede usar V = IR con el valor de R medido una sola vez.', clasificar(['Sí|R es constante', 'Con ajuste|Hay que corregir', 'No|R cambia mucho'], [
+      ['Un resistor de 1 kΩ y 1/4 W a 5 V', 0, 'Disipa 25 mW: trabaja frío.'], ['Un foco incandescente, con la resistencia medida apagado', 2, 'Encendido mide más de diez veces más.'], ['Un LED entre 1.5 y 2.1 V', 2, 'Su corriente crece de golpe.'], ['Un cable de cobre que pasó de 20 a 60 °C', 1, 'Su resistencia aumentó cerca de 16%.'], ['Un termistor en un horno', 2, 'Cambia mucho con la temperatura. Se usa su tabla.'],
+      ['Un resistor de película metálica de 1%', 0, 'Es muy estable.'], ['Un devanado de motor caliente', 1, 'Se corrige con el coeficiente de temperatura.'], ['Un aislante sometido a miles de volts', 2, 'Puede perforarse y conducir de golpe.'], ['Tres resistores en serie dentro de su potencia', 0, 'Cada uno es óhmico y el conjunto también.']])],
+    ['Reto final', 'Límites claros', 'Seis preguntas del subtema.', 'Elige la mejor respuesta.', cuestionario([
+      ['La prueba de que un elemento es óhmico es', 'Una recta que pasa por el origen', 'Una curva suave', 'Que se caliente', 'Que brille', 'V/I es igual en todos los puntos.'],
+      ['Un LED lleva 10 mA a 2.0 V y 20 mA a 2.1 V. Su resistencia dinámica es', '10 Ω', '200 Ω', '105 Ω', '0.1 Ω', '0.1 V entre 10 mA.'],
+      ['Un foco se funde con frecuencia al encenderlo porque', 'En frío toma una corriente muy alta', 'El voltaje se duplica', 'Está húmedo', 'La luz lo desgasta', 'Es la corriente de arranque.'],
+      ['Foco de 12 V y 24 W. Su resistencia encendido es', '6 Ω', '2 Ω', '0.5 Ω', '288 Ω', '144/24 = 6 Ω.'],
+      ['Veinte servidores se encienden por turnos para', 'Evitar que se sumen sus corrientes de arranque', 'Ahorrar internet', 'Que se conozcan', 'Bajar el voltaje', 'El interruptor podría dispararse.'],
+      ['En corriente alterna, el papel de la resistencia lo toma', 'La impedancia', 'La energía', 'La frecuencia', 'La carga', 'Incluye el efecto de capacitores e inductores.']])]] });
+})();
