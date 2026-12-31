@@ -9,7 +9,7 @@ const pulso = u => { const s = [[.05, .13, .9], [.2, .27, .7], [.36, .45, 1]]; r
 const entiende = v => { const g = v.g * (1 - v.m / 100); const r = v.d <= 30 ? Math.max(0, g / 100 * .25) : g / 100; return Math.round(100 - r * 80); };
 const eco = v => { const g = v.g / 100 * (1 - v.m / 100), d = v.d / 400; return svg(480, 190, cur(pulso, 10, 55, 460, 42, '#77797f', 2, '', 900) + cur(u => g * pulso(u - d), 10, 140, 460, 42, R, 2, '', 900) + txt(12, 12, 'Voz directa', { a: 'start', z: 14, b: 700 }) + txt(12, 102, 'Eco', { a: 'start', z: 14, b: 700, f: R })) + tabla([['Camino adicional del eco', num(v.d * .34, 1) + ' m'], ['Fuerza del eco', num(g * 100, 0) + '%'], ['Claridad estimada', entiende(v) + '%', entiende(v) >= 80]]); };
 const sonEco = v => { const g = v.g / 100 * (1 - v.m / 100), s = t => { const k = Math.floor(t / .22), z = t - k * .22; return t < 0 || k > 4 || z > .12 ? 0 : Math.sin(2 * Math.PI * [330, 392, 262, 440, 349][k] * t) * Math.sin(Math.PI * z / .12); }; return { f: t => s(t) + g * s(t - v.d / 1000), seg: 1.5 }; };
-actividad({ id: "2.3", unidad: "Unidad II. Señales y sistemas", tema: "Sistemas lineales e invariantes en el tiempo", titulo: "Caja negra",
+actividad({ id: "2.3", unidad: "Unidad II. Teoría de señales y sistemas", tema: "Sistemas lineales e invariantes en el tiempo", titulo: "Caja negra",
   intro: "Descubre qué hace un sistema sin abrirlo, suma sus ecos y logra que una voz se entienda en el auditorio.",
   logro: "Pruebas linealidad e invariancia, calculas convoluciones y reduces ecos.",
   niveles: [

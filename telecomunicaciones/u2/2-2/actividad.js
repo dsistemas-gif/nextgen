@@ -8,7 +8,7 @@ const cuad = u => (u * 2) % 1 < .5 ? 1 : -1, tri = u => { const x = (u * 2) % 1;
 const son = v => ({ f: t => suma(v)(t * 110), seg: 1 });
 const mandos = arm.map(k => ['h' + k, k == 1 ? 'Fundamental, f' : 'Armónico ' + k + 'f', 0, 130, 1, 0, '%']);
 const tecla = (t, e) => ({ t: '¿Qué tecla se pulsó?', nota: 'Observa los dos picos y búscalos en la tabla de tonos.', previo: espectroTecla(t) + tablaTonos, e, sol: { f: String(tonos(t)[0]), c: String(tonos(t)[1]) }, g: [['f', 'Tono del renglón', [697, 770, 852, 941].map(x => [String(x), x + ' Hz'])], ['c', 'Tono de la columna', [1209, 1336, 1477].map(x => [String(x), x + ' Hz'])]], ver: s => { const i = [697, 770, 852, 941].indexOf(+s.f) * 3 + [1209, 1336, 1477].indexOf(+s.c), k = '123456789*0#'[i]; return { filas: [['Tecla que resulta', k], ['¿Coincide con el espectro?', k == t ? 'Sí' : 'No', k == t, 'Compara los picos con la tabla.']] }; } });
-actividad({ id: "2.2", unidad: "Unidad II. Señales y sistemas", tema: "Transformada de Fourier", titulo: "Detective de frecuencias",
+actividad({ id: "2.2", unidad: "Unidad II. Teoría de señales y sistemas", tema: "Transformada de Fourier", titulo: "Detective de frecuencias",
   intro: "Mira por dentro de las señales: construye una onda sumando tonos y descubre qué tecla pulsó alguien.",
   logro: "Relacionas forma y espectro, y descifras tonos de teclado.",
   niveles: [

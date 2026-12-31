@@ -3,7 +3,7 @@
 const PB = { luz: 'Luz del puerto', ip: 'Dirección IP', gw: 'Puerta de enlace', ext: 'Dirección externa', dns: 'Nombre de un sitio' };
 const pac = (t, r, capa, e) => ({ t, nota: 'Lee las pruebas de abajo hacia arriba. La primera que falla señala la capa.', previo: tabla(Object.entries(PB).map(([k, n]) => [n, r[k][1], r[k][0]])), e, sol: { c: capa }, g: [['c', '¿Dónde está la falla?', [['1', 'Capa 1, física'], ['2', 'Capa 2 o DHCP', 'No llega al servicio que asigna direcciones'], ['3', 'Capa 3, salida a internet'], ['7', 'Capa 7, resolución de nombres']]]], ver: s => ({ filas: [['¿Explica todas las pruebas?', s.c == capa ? 'Sí' : 'No', s.c == capa, 'Fíjate en la primera prueba que falla y en las que sí funcionan.']] }) });
 const si = x => [true, x], no = x => [false, x];
-actividad({ id: "6.4", unidad: "Unidad VI. Redes de telecomunicaciones", tema: "Modelos de referencia (OSI, TCP/IP)", titulo: "Doctor de capas",
+actividad({ id: "6.4", unidad: "Unidad VI. Introducción a redes de telecomunicaciones", tema: "Modelos de referencia (OSI, TCP/IP)", titulo: "Doctor de capas",
   intro: "Pon el estetoscopio en cada capa: envuelve un mensaje, coloca protocolos y encuentra dónde está la enfermedad.",
   logro: "Encapsulas, relacionas protocolos con capas y diagnosticas de abajo hacia arriba.",
   niveles: [

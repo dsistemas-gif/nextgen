@@ -3,7 +3,7 @@
 const cap = v => { const N = -174 + 10 * Math.log10(v.b * 1e6) + v.nf, S = v.p - N; return { N, S, C: v.b * Math.log2(1 + 10 ** (S / 10)) }; };
 const ver = v => { const { N, S, C } = cap(v), Y = d => 20 + (-40 - d) * 1.9, r = azar(7); let ru = ''; for (let i = 0; i <= 150; i++) ru += (i ? 'L' : 'M') + (10 + i * 3.06) + ' ' + (Y(N) - r() * 10).toFixed(1); const w = 40 + Math.log2(v.b / 5) * 55; return svg(480, 170, lin(ru, '#77797f', 2) + lin(`M10 ${Y(N)}H${240 - w / 2}L${240 - w / 2 + 8} ${Y(v.p)}H${240 + w / 2 - 8}L${240 + w / 2} ${Y(N)}H469`, R, 4) + txt(240, Y(v.p) - 6, num(v.p, 0) + ' dBm', { b: 700 }) + txt(14, Y(N) + 18, 'Ruido: ' + num(N) + ' dBm', { a: 'start', z: 14 })) + tabla([['SNR', num(S) + ' dB'], ['SNR como razón', num(10 ** (S / 10), 0)], ['Límite de Shannon', num(C, 0) + ' Mb/s'], ['Bits por segundo por hertz', num(C / v.b, 2)]]); };
 const c = (p, b, nf) => [['p', 'Potencia recibida', -100, -45, 1, p, 'dBm'], ['b', 'Ancho del canal', 5, 80, 5, b, 'MHz'], ['nf', 'Cifra de ruido del receptor', 1, 10, 1, nf, 'dB']];
-actividad({ id: "2.4", unidad: "Unidad II. Señales y sistemas", tema: "Ruido y su impacto en la transmisión", titulo: "El límite de Shannon",
+actividad({ id: "2.4", unidad: "Unidad II. Teoría de señales y sistemas", tema: "Ruido y su impacto en la transmisión", titulo: "El límite de Shannon",
   intro: "Toma los mandos de un enlace real, enfrenta el ruido y descubre hasta dónde se puede llegar.",
   logro: "Calculas ruido, SNR y capacidad, y diagnosticas por qué falla un enlace.",
   niveles: [

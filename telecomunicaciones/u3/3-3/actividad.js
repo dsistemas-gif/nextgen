@@ -5,7 +5,7 @@ const tdm = v => { let c = ''; const N = v.r, w = 460 / N; for (let i = 0; i < N
 const lf = n => { let s = 0; for (let i = 2; i <= n; i++) s += Math.log(i); return s; }, bin = (n, p, k) => Math.exp(lf(n) - lf(k) - lf(n - k) + k * Math.log(p) + (n - k) * Math.log(1 - p));
 const aten = v => { const c = Math.floor(v.c / 10); let s = 0; for (let k = 0; k <= Math.min(c, 20); k++) s += bin(20, v.p / 100, k); return s * 100; };
 const est = v => { const k0 = Math.floor(v.c / 10); let c = ''; for (let k = 0; k <= 12; k++) { const h = bin(20, v.p / 100, k) * 300; c += rec(20 + k * 35, 130 - h, 27, h, k > k0 ? R : '#77797f') + txt(33 + k * 35, 148, k, { z: 14 }); } return svg(480, 170, c + lin('M14 130H470', K) + txt(470, 165, 'personas activas a la vez', { a: 'end', z: 14, f: G })) + tabla([['Capacidad con turnos fijos', '200 Mb/s'], ['Capacidad comprada', v.c + ' Mb/s'], ['Tiempo en que alcanza', num(aten(v), 2) + '%', aten(v) >= 99]]) + '<p class="nota">En rojo, los momentos en que la demanda supera la capacidad.</p>'; };
-actividad({ id: "3.3", unidad: "Unidad III. Modulación y multiplexación", tema: "Multiplexación (FDM, TDM)", titulo: "Arquitecto de canales",
+actividad({ id: "3.3", unidad: "Unidad III. Modulación y demodulación", tema: "Multiplexación (FDM, TDM)", titulo: "Arquitecto de canales",
   intro: "Construye los planos de un canal: reparte frecuencias, organiza turnos y no compres de más.",
   logro: "Calculas bandas, tramas y ganancia estadística, y eliges cómo compartir.",
   niveles: [

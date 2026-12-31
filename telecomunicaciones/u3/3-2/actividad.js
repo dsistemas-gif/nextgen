@@ -9,7 +9,7 @@ const con = (m, s) => [['m', 'Modulación', 1, 3, 1, m, '', Mo], ['s', 'SNR', 0,
 const er = v => nube(2 ** v.m, v.s).e;
 const qp = { '00': [1, 1], '01': [-1, 1], '11': [-1, -1], '10': [1, -1] };
 const sim = (bits, e) => { const pares = bits.match(/../g); return { t: 'Envía ' + pares.join(' ') + ' en QPSK', nota: 'Elige el cuadrante de cada símbolo. El primer bit indica arriba (0) o abajo (1); el segundo, derecha (0) o izquierda (1).', previo: svg(480, 210, lin('M120 105H360M240 5V205', K) + Object.entries(qp).map(([b, [x, y]]) => cir(240 + x * 60, 105 - y * 55, 9) + txt(240 + x * 96, 111 - y * 55, b, { b: 800 })).join('')), e, sol: Object.fromEntries(pares.map((p, i) => ['s' + i, p])), g: pares.map((p, i) => ['s' + i, 'Símbolo ' + (i + 1) + ': bits ' + p, [['00', 'Arriba, derecha'], ['01', 'Arriba, izquierda'], ['11', 'Abajo, izquierda'], ['10', 'Abajo, derecha']]]), ver: s => ({ filas: pares.map((p, i) => ['Símbolo ' + (i + 1) + ' transporta', s['s' + i], s['s' + i] == p, `El símbolo ${i + 1} no lleva los bits ${p}.`]) }) }; };
-actividad({ id: "3.2", unidad: "Unidad III. Modulación y multiplexación", tema: "Modulación digital (ASK, FSK, PSK)", titulo: "Fábrica de símbolos",
+actividad({ id: "3.2", unidad: "Unidad III. Modulación y demodulación", tema: "Modulación digital (ASK, FSK, PSK)", titulo: "Fábrica de símbolos",
   intro: "Convierte bits en símbolos, observa cómo el ruido los mueve y decide cuántos bits se atreve a llevar cada enlace.",
   logro: "Lees constelaciones, relacionas ruido con errores y eliges la modulación.",
   niveles: [

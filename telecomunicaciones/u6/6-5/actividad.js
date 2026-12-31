@@ -6,7 +6,7 @@ const cp = (i, km, a) => [['i', 'Divisor', 0, 3, 1, i, '', x => '1:' + dv(x)], [
 const T3 = [['fib', 'Fibra al hogar', 'Capacidad de sobra', 20], ['rad', 'Radioenlace y Wi-Fi exterior', 'Hasta 100 Mb/s por sitio', 100], ['sat', 'Terminal LEO compartida', 'Hasta 100 Mb/s, pago mensual alto', 100]];
 const PL = { C: { fib: [700, 3], rad: [160, 4], sat: [30, 9] }, M: { fib: [1200, 3], rad: [180, 3], sat: [30, 9] }, L: { fib: [900, 2], rad: [150, 3], sat: [25, 4] } };
 const NOM = { C: 'Cumbres, 200 hogares', M: 'El Mirador, 60 hogares', L: 'La Cañada, 20 hogares' }, NEC = { C: 250, M: 82, L: 33 }, CAPA = { fib: 1000, rad: 100, sat: 100 };
-actividad({ id: "6.5", unidad: "Unidad VI. Redes de telecomunicaciones", tema: "Tecnologías de acceso a redes", titulo: "Última milla",
+actividad({ id: "6.5", unidad: "Unidad VI. Introducción a redes de telecomunicaciones", tema: "Tecnologías de acceso a redes", titulo: "Última milla",
   intro: "Lleva internet a la puerta: diseña una red de fibra compartida, compara accesos y conecta tres comunidades con el dinero disponible.",
   logro: "Dimensionas una PON, eliges tecnología de acceso y defiendes una inversión.",
   niveles: [

@@ -4,7 +4,7 @@ const dis = v => { const p = 204, ida = v.d / p, tot = 2 * ida + v.a; return svg
 const cd = (d, a, m) => [['d', 'Distancia de fibra', 100, 10000, 100, d, 'km'], ['a', 'Retardo del acceso', 5, 40, 1, a, 'ms'], ['m', 'Velocidad contratada', 50, 1000, 50, m, 'Mb/s']];
 const SV = [['m', 'Monterrey', [2, 14, 60]], ['c', 'Ciudad de México', [16, 4, 52]], ['e', 'Miami', [40, 38, 24]]], US = ['Usuarios de Nuevo León', 'Usuarios del centro', 'Usuarios de Florida'];
 const ubi = (t, nota, pesos, sol, e) => { const pro = k => SV.find(x => x[0] == k)[2].reduce((a, r, i) => a + r * pesos[i] / 100, 0), mn = Math.min(...SV.map(x => pro(x[0]))); return { t, nota, e, sol: { s: sol }, g: [['s', 'Ubicación del servidor', SV.map(x => [x[0], x[1]])]], ver: s => { const x = SV.find(z => z[0] == s.s); return { html: US.map((u, i) => barra(u + ', ' + pesos[i] + '%', x[2][i], 60, x[2][i] + ' ms', x[2][i] > 40)).join(''), filas: [['Retardo promedio por usuario', num(pro(s.s), 1) + ' ms'], ['¿Es el menor posible?', pro(s.s) == mn ? 'Sí' : 'No', pro(s.s) == mn, 'Hay una ubicación con menor retardo promedio.']] }; } }; };
-actividad({ id: "6.1", unidad: "Unidad VI. Redes de telecomunicaciones", tema: "Tipos de redes (LAN, WAN, MAN)", titulo: "Atlas de redes",
+actividad({ id: "6.1", unidad: "Unidad VI. Introducción a redes de telecomunicaciones", tema: "Tipos de redes (LAN, WAN, MAN)", titulo: "Atlas de redes",
   intro: "Recorre el atlas, del reloj de tu muñeca a los cables submarinos, y descubre por qué la distancia siempre se nota.",
   logro: "Clasificas redes por alcance y operador, y estimas retardos con la distancia.",
   niveles: [

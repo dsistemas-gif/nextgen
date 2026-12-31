@@ -10,7 +10,7 @@ const son = tonos => v => ({ f: t => tonos.reduce((s, [f, a]) => s + a * H(v, f)
 const A = [[60, .8, 0, 'Zumbido'], [440, 1, 1, 'Voz grave'], [1500, .7, 1, 'Voz aguda']], B = [[440, 1, 1, 'Voz grave'], [2500, .6, 1, 'Consonantes'], [9000, .7, 0, 'Silbido']], C = [[60, .8, 0, 'Zumbido'], [500, 1, 1, 'Voz grave'], [2500, .7, 1, 'Voz aguda'], [12000, .6, 0, 'Siseo']];
 const lo = ['lo', 'Corte pasaaltas', 1.3, 4.3, .02, 1.3, 'Hz', Fz], hi = ['hi', 'Corte pasabajas', 1.3, 4.3, .02, 4.3, 'Hz', Fz], n = (x) => ['n', 'Orden', 1, 4, 1, x, ''];
 const rc = v => { const f = 1 / (2 * Math.PI * v.r * 1000 * v.c * 1e-9); return svg(480, 130, lin('M30 40H150', K, 3) + rec(150, 28, 90, 24, '#fff', K) + txt(195, 20, num(v.r, 1) + ' kΩ', { b: 700 }) + lin('M240 40H440M330 40V66M306 66H354M306 78H354M330 78V108M30 108H440', K, 3) + txt(366, 78, num(v.c, 0) + ' nF', { a: 'start', b: 700 }) + txt(24, 80, 'entra', { a: 'start', z: 14, f: G }) + txt(456, 80, 'sale', { a: 'end', z: 14, f: G })) + tabla([['Frecuencia de corte', num(f, 0) + ' Hz'], ['Lo que pasa a 60 Hz', num(dB(pb(60, f, 1))) + ' dB'], ['Lo que pasa a 10 kHz', num(dB(pb(1e4, f, 1))) + ' dB']]); };
-actividad({ id: "2.5", unidad: "Unidad II. Señales y sistemas", tema: "Filtrado de señales", titulo: "Cirujano de señales",
+actividad({ id: "2.5", unidad: "Unidad II. Teoría de señales y sistemas", tema: "Filtrado de señales", titulo: "Cirujano de señales",
   intro: "Opera con precisión: conserva la voz, retira el ruido y diseña un filtro con dos componentes.",
   logro: "Eliges el tipo, el corte y el orden de un filtro según lo que quieres conservar.",
   niveles: [

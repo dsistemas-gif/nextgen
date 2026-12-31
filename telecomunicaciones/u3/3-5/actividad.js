@@ -9,7 +9,7 @@ const ojo = v => svg(480, 230, TR.map((s, k) => cur(u => vojo(s, .3 + u * 1.4) /
 const BK = [1, 1, 1, -1, -1, 1, -1], S = [-1, 1, -1, 1, 1, -1, 1, 1, 1, 1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1], S2 = [1, -1, -1, 1, -1, 1, 1, -1, 1, -1, 1, 1, 1, -1, -1, -1, -1, 1, 1, -1];
 const cor = (s, n) => BK.reduce((a, b, i) => a + b * s[n + i], 0);
 const busca = s => v => svg(480, 210, s.map((b, i) => { const d = i >= v.n && i < v.n + 7, ok = d && b == BK[i - v.n]; return rec(8 + i * 23.2, 14, 21, 34, d ? (ok ? '#1c6e3d' : R) : P, L) + txt(18.5 + i * 23.2, 37, b > 0 ? '+' : '−', { b: 800, f: d ? '#fff' : K }); }).join('') + BK.map((b, i) => txt(18.5 + (v.n + i) * 23.2, 72, b > 0 ? '+' : '−', { b: 800, f: G })).join('') + lin('M8 160H472', K) + Array.from({ length: v.n + 1 }, (_, k) => { const c = cor(s, k); return rec(10 + k * 23.2, c > 0 ? 160 - c * 10 : 160, 17, Math.abs(c) * 10, k == v.n ? R : '#b5b6ba'); }).join('')) + tabla([['Desplazamiento', v.n], ['Coincidencias menos diferencias', cor(s, v.n)]]) + '<p class="nota">Arriba, lo recibido. Debajo, el preámbulo + + + − − + −. Verde: coincide.</p>';
-actividad({ id: "3.5", unidad: "Unidad III. Modulación y multiplexación", tema: "Sincronización y detección", titulo: "En el momento justo",
+actividad({ id: "3.5", unidad: "Unidad III. Modulación y demodulación", tema: "Sincronización y detección", titulo: "En el momento justo",
   intro: "Ajusta el reloj de un receptor: frena una constelación, mide en el instante correcto y descubre dónde empieza el mensaje.",
   logro: "Reconoces y corriges las fallas de portadora, símbolo y trama.",
   niveles: [

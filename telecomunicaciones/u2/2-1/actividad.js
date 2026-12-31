@@ -8,7 +8,7 @@ const metaI = (A, f, p) => v => v.f != f ? 'Cuenta cuántos ciclos completos cab
 const sonI = v => ({ f: t => v.a / 6 * Math.sin(W * v.f * 200 * t), seg: .8 });
 const zum = v => reja(cur(on(3, 3, 40), 10, 65, 460, 90, '#77797f', 3) + cur(on(v.a, 3, v.p), 10, 130, 460, 90, K, 3) + cur(u => on(3, 3, 40)(u) + on(v.a, 3, v.p)(u), 10, 195, 460, 60, R, 4)) + '<p class="nota">Gris: zumbido. Negro: tu onda. Rojo: la suma.</p>' + tabla([['Amplitud de la suma', num(suma(v), 2) + ' V', suma(v) < .05]]);
 const suma = v => Math.hypot(3 * Math.cos(40 * W / 360) + v.a * Math.cos(v.p * W / 360), 3 * Math.sin(40 * W / 360) + v.a * Math.sin(v.p * W / 360));
-actividad({ id: "2.1", unidad: "Unidad II. Señales y sistemas", tema: "Tipos de señales y su representación", titulo: "Osciloscopio de bolsillo",
+actividad({ id: "2.1", unidad: "Unidad II. Teoría de señales y sistemas", tema: "Tipos de señales y su representación", titulo: "Osciloscopio de bolsillo",
   intro: "Usa un osciloscopio en tu pantalla: iguala ondas, lee periodos y apaga un zumbido con otra onda.",
   logro: "Lees amplitud, frecuencia y fase, y sabes cuándo dos ondas se cancelan.",
   niveles: [
