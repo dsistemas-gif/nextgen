@@ -1,0 +1,24 @@
+/* Actividad 3.1 · Detective de respuestas */
+(({ actividad, consulta, clasificar, cuestionario, dos, encontrar, ficha, cliente }) => {
+actividad({ id: "3.1", unidad: "Unidad III. Desarrollo de APIs RESTful", tema: "Introducción a las APIs RESTful", titulo: "Detective de respuestas",
+  intro: "Una API promete cosas. Descubre cuáles cumplen su palabra y cuáles dicen que todo está bien cuando no lo está.",
+  logro: "Reconoces las ideas de REST, detectas respuestas engañosas y consultas una API.",
+  niveles: [
+['Vocabulario en acción','Intérprete de APIs','Clasifica nueve frases.','Piensa en la campaña 2 de Colibrí.',clasificar(['Recurso|La cosa','Representación|Cómo se muestra','Verbo|Qué se hace','Estado|Qué resultó'],[
+['La campaña número 2',0,'Existe aunque nadie la consulte.'],['{ "id": 2, "nombre": "Feria del café" }',1,'Es una fotografía en JSON de cómo está ahora.'],['PATCH',2,'Pide cambiar una parte.'],['404',3,'No se encontró.'],
+['El mismo contenido en un PDF',1,'Otra representación del mismo recurso.'],['La lista de prospectos de la campaña 2',0,'Una colección también es un recurso.'],['201 Created',3,'Se creó algo nuevo.'],['DELETE',2,'Pide borrar.'],['503',3,'No está disponible por ahora.']])],
+['¿Dice la verdad?','Detectora de mentiras','Encuentra cuatro engaños.','Toca cada respuesta cuyo código contradice lo que pasó.',encontrar([
+{t:'Bitácora de una API',html:ficha([['Petición','Código','Cuerpo'],['GET /pedidos/7','200','{"id":7,"total":90}'],['GET /pedidos/999','a:200','a:{"error":"no existe"}'],['POST /pedidos','201','{"id":8}'],['POST /pedidos (cocina caída)','b:200','b:{"ok":false}'],['DELETE /pedidos/8','204','vacío'],['POST /pedidos con correo mal escrito','c:500','c:{"error":"correo no válido"}'],['GET /pedidos sin iniciar sesión','d:404','d:{"error":"inicia sesión"}']]),fallas:{a:{n:'Un 200 para algo que no existe',e:'Debió ser 404. El monitoreo creerá que todo va bien.'},b:{n:'Éxito que no lo es',e:'Un 503 permite reintentar y avisa al equipo.'},c:{n:'Culpa equivocada',e:'El dato malo viene del cliente: 422. Un 500 dispararía una alarma falsa.'},d:{n:'Falta identidad',e:'El código es 401: no sé quién eres.'}},bien:'Código y resultado coinciden.'}])],
+['Habla con Colibrí','Exploradora de APIs','Tres misiones de lectura.','La API simulada responde como la del libro. Revisa el código antes que el texto.',cliente([
+{t:'Solo buscador',guia:'Obtén únicamente las campañas cuyo canal es buscador.',sol:[{m:'GET',r:'/api/campanas?canal=buscador'}],meta:(h,S,x,p)=>x.estado==200&&Array.isArray(x.cuerpo)&&x.cuerpo.length===1&&x.cuerpo[0].canal==='buscador'||'La respuesta debe traer solo la campaña de buscador. Usa un parámetro de consulta.',pista:'Después de la ruta va ? y luego canal=buscador.',e:'El servidor filtró por ti: viajó un elemento y no cuatro.'},
+{t:'Comprueba que leer no cambia nada',guia:'Pide la campaña 2 dos veces seguidas y compara.',sol:[{m:'GET',r:'/api/campanas/2'},{m:'GET',r:'/api/campanas/2'}],meta:(h,S,x,p)=>h.length>1&&h.slice(-2).every(y=>y.p.m==='GET'&&y.p.r==='/api/campanas/2')||'Envía la misma petición dos veces seguidas a /api/campanas/2.',pista:'La ruta es /api/campanas/2. Presiona Enviar dos veces.',e:'Sin estado y sin sorpresas: misma pregunta, misma respuesta.'},
+{t:'Pide otro formato',guia:'Solicita la campaña 2 en XML con el encabezado Accept y descubre qué responde.',acepta:true,ini:{m:'GET',r:'/api/campanas/2'},sol:[{m:'GET',r:'/api/campanas/2',a:'xml'}],meta:(h,S,x,p)=>x.estado==406||'Cambia Accept a application/xml.',pista:'El menú Accept indica qué formato prefieres recibir.',e:'406 Not Acceptable: la API solo ofrece JSON y lo dice con claridad.'}])],
+['Reto final','Contrato comprendido','Responde seis preguntas.','Lee con calma. Al contestar verás la explicación.',cuestionario([
+['¿Quién describió REST?','Roy Fielding','Edgar Codd','Tim Cook','Peter Chen','También participó en la norma de HTTP.'],
+['¿Por qué una API ayuda a tener página y aplicación móvil?','Las reglas del negocio se escriben una vez','Se ahorra el servidor','No necesita base de datos','Evita HTTP','Los dos clientes usan el mismo contrato.'],
+['Que un sistema sea por capas permite:','Poner intermediarios sin que el cliente lo note','Usar siete lenguajes','Omitir la seguridad','Borrar la caché','Nginx es un ejemplo.'],
+['GraphQL se distingue porque:','El cliente pide los campos exactos','Solo funciona con XML','No usa servidor','Es una base de datos','Es otro estilo, con sus propias ventajas y costos.'],
+['Una API interna:','También necesita autenticación y documentación','No requiere cuidados','Debe ser pública','No usa HTTP','Muchos incidentes empiezan dentro.'],
+['¿Qué se revisa primero en una respuesta?','El código de estado','El color','El tamaño','La hora','Después el cuerpo.']])]
+] });
+})(PR);
