@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '1.2', unidad: "Unidad I. Electrostática", tema: "Campo eléctrico y distribuciones de carga", titulo: "Explorador de campos",
+  id: '1.2', unidad: "Unidad I. Electrostática", tema: "Campo eléctrico y líneas de campo", titulo: "Explorador de campos",
   intro: "El campo eléctrico existe aunque no haya nadie para sentirlo. Usa tu sonda para volverlo visible.",
   logro: "Calculas campos de cargas puntuales, interpretas sus líneas y distingues campo de fuerza.",
   niveles: [

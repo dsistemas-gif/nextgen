@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '4.1', unidad: "Unidad IV. Ecuaciones de Maxwell y ondas electromagnéticas", tema: "Corriente de desplazamiento", titulo: "El puente invisible",
+  id: '4.1', unidad: "Unidad IV. Ecuaciones de Maxwell", tema: "Corriente de desplazamiento", titulo: "El puente invisible",
   intro: "Entre las placas de un capacitor no cruza ningún electrón y, aun así, el campo magnético no nota la diferencia.",
   logro: "Calculas la corriente de desplazamiento y decides cuándo un material conduce o aísla.",
   niveles: [

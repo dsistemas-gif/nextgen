@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '2.4', unidad: "Unidad II. Magnetostática", tema: "Fuerza entre conductores paralelos", titulo: "Cables que se buscan",
+  id: '2.4', unidad: "Unidad II. Campos magnéticos estacionarios", tema: "Fuerza entre conductores paralelos", titulo: "Cables que se buscan",
   intro: "Dos cables con corriente se empujan o se atraen sin tocarse. En una subestación, esa fuerza puede doblar metal.",
   logro: "Predices si dos corrientes se atraen y calculas la fuerza por metro.",
   niveles: [

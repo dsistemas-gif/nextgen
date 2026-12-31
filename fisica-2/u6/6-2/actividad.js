@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '6.2', unidad: "Unidad VI. Aplicaciones avanzadas del electromagnetismo", tema: "Antenas y propagación de ondas", titulo: "Enlace a la vista",
+  id: '6.2', unidad: "Unidad VI. Aplicaciones electromagnéticas", tema: "Antenas y propagación de ondas", titulo: "Enlace a la vista",
   intro: "Tienes que unir dos lugares sin cables. Elige antena, ganancia y altura para que la señal llegue con margen.",
   logro: "Diseñas un dipolo, calculas un enlace y eliges la banda correcta.",
   niveles: [

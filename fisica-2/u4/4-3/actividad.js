@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '4.3', unidad: "Unidad IV. Ecuaciones de Maxwell y ondas electromagnéticas", tema: "Ondas y espectro electromagnético", titulo: "Sintoniza el espectro",
+  id: '4.3', unidad: "Unidad IV. Ecuaciones de Maxwell", tema: "Ondas y espectro electromagnético", titulo: "Sintoniza el espectro",
   intro: "Radio, wifi, luz y rayos X son la misma onda con distinto ritmo. Gira la perilla y recórrelos todos.",
   logro: "Relacionas frecuencia, longitud de onda y material, y reconoces cada región del espectro.",
   niveles: [

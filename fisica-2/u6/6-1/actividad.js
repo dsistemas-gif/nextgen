@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '6.1', unidad: "Unidad VI. Aplicaciones avanzadas del electromagnetismo", tema: "Motores y generadores eléctricos", titulo: "Ingeniería en movimiento",
+  id: '6.1', unidad: "Unidad VI. Aplicaciones electromagnéticas", tema: "Motores y generadores eléctricos", titulo: "Ingeniería en movimiento",
   intro: "Un motor en marcha también es un generador que se opone a su fuente. Entender esa batalla te permite controlarlo.",
   logro: "Calculas fuerza contraelectromotriz, eficiencia y deslizamiento, y eliges motores.",
   niveles: [

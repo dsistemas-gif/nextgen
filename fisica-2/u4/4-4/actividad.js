@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '4.4', unidad: "Unidad IV. Ecuaciones de Maxwell y ondas electromagnéticas", tema: "Energía y momento de las ondas electromagnéticas", titulo: "Navega con luz",
+  id: '4.4', unidad: "Unidad IV. Ecuaciones de Maxwell", tema: "Energía y momento de las ondas electromagnéticas", titulo: "Navega con luz",
   intro: "La luz calienta, ilumina y también empuja. Diseña una nave que viaje sin combustible.",
   logro: "Calculas intensidad, campo y presión de radiación.",
   niveles: [

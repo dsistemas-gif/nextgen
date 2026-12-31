@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '2.1', unidad: "Unidad II. Magnetostática", tema: "Campo magnético y fuerza magnética", titulo: "Piloto de partículas",
+  id: '2.1', unidad: "Unidad II. Campos magnéticos estacionarios", tema: "Campo y fuerza magnéticos", titulo: "Piloto de partículas",
   intro: "Un campo magnético no acelera ni frena: desvía. Toma el volante de un protón y llévalo a su destino.",
   logro: "Predices la dirección de la fuerza magnética y calculas trayectorias y fuerzas sobre cables.",
   niveles: [

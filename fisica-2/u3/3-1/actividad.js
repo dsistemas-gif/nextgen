@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '3.1', unidad: "Unidad III. Inducción electromagnética", tema: "Ley de inducción de Faraday y ley de Lenz", titulo: "Enciende el foco",
+  id: '3.1', unidad: "Unidad III. Inducción electromagnética", tema: "Flujo magnético y ley de Faraday", titulo: "Enciende el foco",
   intro: "No basta con tener un imán: hay que lograr que algo cambie. Enciende el foco con tus propias variaciones de flujo.",
   logro: "Calculas la fem inducida y reconoces qué cambio de flujo la produce.",
   niveles: [

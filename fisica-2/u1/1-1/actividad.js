@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '1.1', unidad: "Unidad I. Electrostática", tema: "Ley de Coulomb y propiedades de la carga eléctrica", titulo: "El laboratorio de las fuerzas",
+  id: '1.1', unidad: "Unidad I. Electrostática", tema: "Carga eléctrica y ley de Coulomb", titulo: "El laboratorio de las fuerzas",
   intro: "Aquí puedes hacer lo que un laboratorio real no permite: colocar cargas exactas y ver la fuerza en cada una.",
   logro: "Predices cómo cambia la fuerza eléctrica, sumas fuerzas y reconoces cómo se carga un objeto.",
   niveles: [

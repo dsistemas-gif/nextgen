@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '1.4', unidad: "Unidad I. Electrostática", tema: "Potencial eléctrico, energía y capacitancia", titulo: "Montaña de volts",
+  id: '1.4', unidad: "Unidad I. Electrostática", tema: "Potencial eléctrico y energía potencial", titulo: "Montaña de volts",
   intro: "El potencial es como la altura en una montaña: las cargas positivas ruedan cuesta abajo. Explora el paisaje.",
   logro: "Relacionas campo y potencial, y diseñas capacitores con la capacitancia pedida.",
   niveles: [

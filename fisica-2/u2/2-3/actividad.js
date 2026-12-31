@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '2.3', unidad: "Unidad II. Magnetostática", tema: "Ley de Ampere y sus aplicaciones", titulo: "Taller de solenoides",
+  id: '2.3', unidad: "Unidad II. Campos magnéticos estacionarios", tema: "Ley de Ampere y aplicaciones", titulo: "Taller de solenoides",
   intro: "Con una trayectoria bien elegida, una suma infinita se vuelve una multiplicación. Ponte el overol y enrolla cobre.",
   logro: "Aplicas la ley de Ampere y diseñas solenoides para un campo dado.",
   niveles: [

@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '2.2', unidad: "Unidad II. Magnetostática", tema: "Fuentes de campo magnético y ley de Biot-Savart", titulo: "Constructor de campos",
+  id: '2.2', unidad: "Unidad II. Campos magnéticos estacionarios", tema: "Ley de Biot-Savart", titulo: "Constructor de campos",
   intro: "Cada trocito de corriente produce un poco de campo. Súmalos con inteligencia y obtendrás el que necesitas.",
   logro: "Calculas campos de alambres y espiras, y sumas los de varias fuentes.",
   niveles: [

@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '4.2', unidad: "Unidad IV. Ecuaciones de Maxwell y ondas electromagnéticas", tema: "Ecuaciones de Maxwell en forma integral y diferencial", titulo: "El detective de Maxwell",
+  id: '4.2', unidad: "Unidad IV. Ecuaciones de Maxwell", tema: "Ecuaciones de Maxwell en forma integral y diferencial", titulo: "El detective de Maxwell",
   intro: "Cuatro ecuaciones explican casi toda la tecnología que usas. Reúne pistas y descubre cuál actúa en cada caso.",
   logro: "Interpretas las cuatro ecuaciones y verificas si un campo es posible.",
   niveles: [

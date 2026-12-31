@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '3.2', unidad: "Unidad III. Inducción electromagnética", tema: "Corrientes inducidas y campos magnéticos variables", titulo: "El árbitro Lenz",
+  id: '3.2', unidad: "Unidad III. Inducción electromagnética", tema: "Ley de Lenz", titulo: "El árbitro Lenz",
   intro: "Lenz es un árbitro muy estricto: toda corriente inducida se opone al cambio. Aprende a anticipar sus decisiones.",
   logro: "Predices el sentido de una corriente inducida y explicas frenos, hornos y blindajes.",
   niveles: [

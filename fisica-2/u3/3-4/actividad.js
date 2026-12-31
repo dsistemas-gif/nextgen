@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '3.4', unidad: "Unidad III. Inducción electromagnética", tema: "Inductancia, energía almacenada y transferencia de energía", titulo: "Vaivén de energía",
+  id: '3.4', unidad: "Unidad III. Inducción electromagnética", tema: "Energía magnética", titulo: "Vaivén de energía",
   intro: "La energía de una bobina vive en su campo. Aprende a guardarla, a transferirla y a dejarla columpiarse.",
   logro: "Calculas inductancias y energías, y describes la oscilación entre una bobina y un capacitor.",
   niveles: [

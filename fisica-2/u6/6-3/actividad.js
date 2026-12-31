@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '6.3', unidad: "Unidad VI. Aplicaciones avanzadas del electromagnetismo", tema: "Guías de onda y fibras ópticas", titulo: "Atrapa la luz",
+  id: '6.3', unidad: "Unidad VI. Aplicaciones electromagnéticas", tema: "Guías de onda y fibras ópticas", titulo: "Atrapa la luz",
   intro: "La luz quiere escapar. Usa el ángulo correcto, el vidrio correcto y un buen presupuesto para llevarla a donde quieras.",
   logro: "Calculas ángulo crítico, frecuencia de corte y pérdidas de un enlace óptico.",
   niveles: [

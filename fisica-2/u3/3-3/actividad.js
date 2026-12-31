@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '3.3', unidad: "Unidad III. Inducción electromagnética", tema: "Circuitos inductivos y constante de tiempo", titulo: "Doma la corriente",
+  id: '3.3', unidad: "Unidad III. Inducción electromagnética", tema: "Inductancia y circuitos inductivos", titulo: "Doma la corriente",
   intro: "Un inductor es terco: no permite que la corriente cambie de golpe. Convierte esa terquedad en una herramienta.",
   logro: "Calculas constantes de tiempo e interpretas el encendido y el apagado de un circuito RL.",
   niveles: [

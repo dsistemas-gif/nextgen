@@ -3,7 +3,7 @@ const { iniciar, cuestionario, clasificar, ordenar, encontrar, laboratorio, calc
 const r = String.raw;
 
 iniciar({
-  id: '6.4', unidad: "Unidad VI. Aplicaciones avanzadas del electromagnetismo", tema: "Aplicaciones del electromagnetismo en la medicina y la industria", titulo: "Sala de control",
+  id: '6.4', unidad: "Unidad VI. Aplicaciones electromagnéticas", tema: "Aplicaciones del electromagnetismo en la medicina y la industria", titulo: "Sala de control",
   intro: "Estás a cargo de una sala con equipos que curan, funden y separan. Cada perilla cuenta.",
   logro: "Calculas frecuencias y dosis, y eliges tecnología con criterios de seguridad.",
   niveles: [
